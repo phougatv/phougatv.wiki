@@ -1,5 +1,5 @@
 # Evolving Engineer
-Read about my experiences, thoughts on software development, and insights into various topics. My Hashnode blog: [Evolving Engineer](https://evolving-engineer.hashnode.dev/).
+Read about my experiences, thoughts on software development, and insights into various topics. And here is my Hashnode blog: [Evolving Engineer](https://evolving-engineer.hashnode.dev/).
 
 ### S.O.L.I.D. Principles
 - Applying Single Responsibility Principle to Real-World Code
