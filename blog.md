@@ -1,5 +1,5 @@
-# Evolving Engineer (GitHub Blog)
-Read about my experiences, thoughts on software development, and insights into various topics.
+# Evolving Engineer
+Read about my experiences, thoughts on software development, and insights into various topics. I have a [blog at Hashnode](https://evolving-engineer.hashnode.dev/) with similar name.
 
 ### S.O.L.I.D. Principles
 - Applying Single Responsibility Principle to Real-World Code
