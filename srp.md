@@ -255,7 +255,7 @@ Let's say a new requirement is introduced– the developer is now tasked with sa
 - **Before refactoring –** The `InvoiceMatchOrchestrator` class will be modified, which will lead to more complexity, making the code harder to maintain, test, and understand.
 - **After refactoring –** First, these matched invoices are a collection of type `Invoice` and `InvoiceService` is responsible for handling `Invoice` operations. So, to implement new requirement, we will first create a dedicated client/service – let's call it `MyApplicationNameOpenSearchClient` – responsible for actually saving data to `OpenSearch`. This client will then be injected into the `InvoiceService`, where the `SaveMatchAsync` method will call both `HasuraClient` and `MyApplicationNameOpenSearchClient` to save the matched invoices. Thus leaving the `InvoiceMatchOrchestrator` untouched.
 
-The key point here is that only the classes related to saving the matched invoices are modified, ensuring that changes are isolated to their specific classes while the overall workflow remains unchanged.
+The key point here is that only the class related to saving the matched invoices is modified, ensuring that changes are isolated to their specific classes while the overall workflow remains unchanged.
 
 # 8. Conclusion
 So, refactoring the orchestrator class by applying the SRP resulted in cleaner, readable, and testable design. By separating concerns – such as fetching invoices from PA and IA, performing the matching logic, and saving the matched invoices – each of these tasks are now handled by their respective classes. This approach allows the orchestrator to manage the workflow logic, while making future modifications easier and less risky.</br>
