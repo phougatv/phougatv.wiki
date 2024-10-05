@@ -4,6 +4,10 @@ The purpose of this post is to provide its readers with practical insights into 
 First, let's start with the SRP definition:
 > _A class should have only one reason to change_.</br>
 
+NOTE: For brevity I have omitted additional code such as
+- initializing `HttpClient` and `OpenSearchClient`,
+- further refactoring of specialized classes (if they are violating SRP).
+
 # 2. Understanding the Requirement
 Let's consider a class called: `InvoiceMatchOrchestrator` and as per the name, it is suppose to manage the invoice matching workflow logic. Now, you may ask, **what is invoice matching workflow logic?**
 > _It is the order in which the invoice matching mechanism (fetching, matching, and saving of invoices) is executed_.
