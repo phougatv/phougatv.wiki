@@ -9,7 +9,7 @@ First, let's start with the SRP definition:
 - further refactoring of specialized classes (if they are violating SRP).
 
 # 2. Understanding the Requirement
-Let's consider a class called: `InvoiceMatchOrchestrator` and as per the name, it is suppose to manage the invoice matching workflow logic. Now, you may ask, **what is invoice matching workflow logic?**
+Let's consider a class called: `InvoiceMatchOrchestrator` and as per the name, it is supposed to manage the invoice matching workflow logic. Now, you may ask, **what is invoice matching workflow logic?**
 > _It is the order in which the invoice matching mechanism (fetching, matching, and saving of invoices) is executed_.
 
 ## 2.1. Expected result
@@ -21,7 +21,7 @@ Let's say the developer is tasked with developing a service to perform matching 
 - **Programming language:** `C#`.
 
 ## 2.3. Initial approach
-Now, our developer only knows C# and .NET while rest others technologies are new to him and he needs to quickly develop the application for demo so, he takes an all-in-one approach during development. To implement the solution, he creates a class called: `InvoiceMatchOrchestrator` and this class handles the following tasks completely by itself:
+Now, our developer only knows C# and .NET while rest other technologies are new to him and he needs to quickly develop the application for demo so, he takes an all-in-one approach during development. To implement the solution, he creates a class called: `InvoiceMatchOrchestrator` and this class handles the following tasks completely by itself:
 - Fetching invoices from **PA** by creating and configuring an object of `HttpClient`.
 - Fetching invoices from **IA** by creating and configuring an object of `OpenSearchClient`.
 - The business logic to match the invoices (fetched in previous 2 points).
