@@ -1,8 +1,41 @@
 # 1. Introduction
-The purpose of this post is to provide its readers with practical insights into identifying, breaking down and refactoring a class that is performing multiple tasks, by applying **Single Responsibility Principle** (**SRP** from here).The goal is to restructure a real-world class, so it performs only the specific task that aligns with its name and purpose.</br>
+Ever wondered why some parts of your codebase become a tangled mess as your project grows? The answer often lies in how responsibilities are divided across your classes.
 
-First, let's start with the SRP definition:
-> _A class should have only one reason to change_.</br>
+This post will provide you with practical insights into identifying, breaking down and refactoring a class that is performing multiple tasks, by applying **Single Responsibility Principle** (**SRP** from here) to a real-world example. Let's start by looking at the project requirements that led to our initial approach.
+# 2. Requirements
+## 2.1. Expected Result
+## 2.2. Technical Details
+# 3. Development
+## 3.1. Initial Approach
+## 3.2. Initial Orchestrator Code
+## 3.3. Problem with Initial Orchestrator
+# 4. Refactor
+## 4.1. Identifying Separate Responsibilities
+## 4.2. Applying SRP
+## 4.3. Refactored Orchestrator
+# 5. Exercise
+# 6. Conclusion
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# 1. Introduction
+The **Single Responsibility Principle** (**SRP** from here) is key to writing clean and readable code. It ensures that each class or module has only one reason to change, making it easier to update, test, and debug code. And here is the official definition:
+> _A class should have only one reason to change_.
+
+The purpose of this post is to provide its readers with practical insights into identifying, breaking down and refactoring a class that is performing multiple tasks, by applying **Single Responsibility Principle** (**SRP** from here).The goal is to restructure a real-world class, so it performs only the specific task that aligns with its name and purpose.</br>
 
 **NOTE:** For brevity I have omitted additional code such as
 - initializing `HttpClient` and `OpenSearchClient`,
@@ -13,7 +46,7 @@ Let's consider a class called: `InvoiceMatchOrchestrator` and as per the name, i
 > _It is the order in which the invoice matching mechanism (fetching, matching, and saving of invoices) is executed_.
 
 ## 2.1. Expected result
-Let's say the developer is tasked with developing a service to perform matching of invoices, based on business logic, present in 2 different data sources (**PA** & **IA**). Then saving the matched invoices back to **PA**.
+Consider a developer is tasked with developing a service to perform matching of invoices, based on business logic, present in 2 different data sources (**PA** & **IA**). Then saving the matched invoices back to **PA**.
 
 ## 2.2. Technical details
 - **PA's data source:** `PostgreSQL`, accessed via a Hasura GraphQL layer.
@@ -61,7 +94,8 @@ public class InvoiceMatchOrchestrator
 }
 ```
 
-# 4. When requirements change
+# 4. Problem with Resulting Code
+
 At this point the matching logic was not fully identified as it was an initial version developed for the demo, it quickly became complex, error prone, and less adaptable to new requirements, such as:
 - The matched invoices should also be saved in **IA** (`OpenSearch`) along with **PA**.
 - The invoice matching should be done on field/property `x` (abstracted for confidentiality) instead of `y`.
