@@ -1,7 +1,7 @@
 # 1. Introduction
 Ever wondered why you found yourself modifying the same class to accommodate unrelated features? Imagine having a class responsible for processing invoices, but over time, it has become the go to class to fix issues related to database queries, business rules, and external API calls. This is a common issue when classes take on multiple responsibilities, leading to code that's difficult to maintain and extend.
 
-This post will provide you with practical insights into identifying, breaking down and refactoring a class (`InvoiceMatchOrchestrator`) that is performing multiple tasks, by applying **Single Responsibility Principle** (**SRP** from here) to a real-world example. First, let's start with the formal definition:
+This post will provide you with practical insights into identifying, breaking down and refactoring a class – `InvoiceMatchOrchestrator`, that is performing multiple tasks, by applying **Single Responsibility Principle** (**SRP** from here) to a real-world example. First, let's start with the formal definition:
 > _A class should have only one reason to change_.
 
 Now let's start by looking at the project requirements that led to our initial approach.
