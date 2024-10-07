@@ -76,7 +76,7 @@ To determine if a class is handling multiple responsibilities, ask these questio
 - **What is the primary purpose of the class?** In the case of InvoiceMatchOrchestrator, its main job is to manage workflow logic related to invoice matching.
 - **Should this class change when requirements unrelated to the workflow logic?** If the answer is "yes", the class likely has multiple responsibilities or named incorrectly. For `InvoiceMatchOrchestrator`, any change in data-fetching or saving operations would require modifications, which are not part of its workflow management role.
 
-Using these questions, let’s consider when the `InvoiceMatchOrchestrator` class should be modified if new requirements arise:
+Using the above-mentioned questions, let’s consider when the `InvoiceMatchOrchestrator` class should be modified if the following new requirements arise:
 1. How invoices should be fetched from **PA**? No ❌
 2. How invoices should be fetched from **IA**? No ❌
 3. How matched invoices should be saved to **PA**? No ❌
