@@ -11,7 +11,7 @@ A developer is tasked with building a service to match invoices from two distinc
 
 ## 2.1. Expected Workflow Logic
 A class named `InvoiceMatchOrchestrator` is responsible for managing the invoice matching workflow logic. **What is invoice matching workflow logic?**
-> _It is the order of steps—fetching invoices from both data sources, applying business logic to find matches, and saving matched invoices back to **PA**._
+> _It is the order of steps – fetching invoices from both data sources, applying business logic to find matches, and saving matched invoices back to **PA**._
 
 ## 2.2. Technical Details
 - **PA's data source:** `PostgreSQL`, accessed via a [Hasura GraphQL](https://hasura.io/docs/2.0/getting-started/how-it-works/index/) layer, which provides a GraphQL API for database interaction.
