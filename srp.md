@@ -64,19 +64,21 @@ public class InvoiceMatchOrchestrator
 ```
 
 ## 3.3. Challenges with Initial Orchestrator
-As development continued, this initial approach quickly became complex and hard to adapt. With each new requirement, such as:
-- Saving matched invoices to IA (OpenSearch) in addition to PA.
+As development progressed, this initial approach quickly became complex and hard to adapt. With each new requirement, such as:
+- Saving matched invoices to **IA** (`OpenSearch`) in addition to **PA**.
 - Adjusting the invoice matching criteria to use a different field, `x` (abstracted for confidentiality) instead of `y`.
 
-With increase in new requirements the `InvoiceMatchOrchestrator` class needed significant modifications, making it more error-prone and less flexible. This **Initial Approach** lacked separation of concerns, causing new requirements to impact unrelated areas of the code, and violating the SRP.
+the `InvoiceMatchOrchestrator` class required significant code changes, making it increasingly error-prone. This **Initial Approach** bundled multiple responsibilities within one class causing any new requirement to impact unrelated parts of the code, thus introducing risks and reducing reliability.
 
 # 4. Refactor
-With the challenges identified in the previous section, we’ll now focus on refactoring the `InvoiceMatchOrchestrator` class by applying the SRP. The goal is to make this class perform task that aligns with its name and delegate everything else to specialized classes by clearly separating responsibilities.
+After the demo, the developer should pause to evaluate how new requirements might impact the `InvoiceMatchOrchestrator` class. While the initial approach was suitable for meeting the deadline, it's now important to consider whether this design will continue to support future changes efficiently. And if he finds potential issues, like increased complexity or the need for frequent modifications, refactoring is necessary.
+
+It is also part of the developer's role to communicate and explain this to stakeholders, highlighting why _time for refactoring_ is needed, the long-term benefits it offers, and how it will make future changes quicker and easier.
 
 ## 4.1. Identifying Separate Responsibilities
-To determine if a class is handling multiple responsibilities, ask these questions:
-- **What is the primary purpose of the class?** In the case of InvoiceMatchOrchestrator, its main job is to manage workflow logic related to invoice matching.
-- **Should this class change when requirements unrelated to the workflow logic?** If the answer is "yes", the class likely has multiple responsibilities or named incorrectly. For `InvoiceMatchOrchestrator`, any change in data-fetching or saving operations would require modifications, which are not part of its workflow management role.
+With the challenges identified in the **Development** section, we’ll now focus on refactoring the `InvoiceMatchOrchestrator` class by applying the **SRP**. The goal is to make this class perform task that aligns with its name and delegate everything else to specialized classes by clearly separating responsibilities. To determine if a class is handling multiple responsibilities, ask these questions:
+- **What is the primary purpose of the class?** In the case of `InvoiceMatchOrchestrator`, its main job is to manage workflow logic related to invoice matching.
+- **Should this class change when requirements unrelated to the workflow logic?** If the answer is "yes", the class likely has multiple responsibilities or named incorrectly. For `InvoiceMatchOrchestrator`, any change to data-fetching or saving steps would require updates, even though these tasks aren't part of its main workflow management role.
 
 Using the above-mentioned questions, let’s consider when the `InvoiceMatchOrchestrator` class should be modified if the following new requirements arise:
 1. How invoices should be fetched from **PA**? No ❌
@@ -267,8 +269,8 @@ public class InvoiceMatchOrchestrator
 # 5. Exercise
 Let's say a new requirement is introduced and as per it – the matched invoices must also be saved in IA (OpenSearch) as well. The way this change can be incorporated:
 
-**Before refactoring –** The `InvoiceMatchOrchestrator` class will be modified, which will lead to more complexity, making the code harder to maintain, test, and understand.
-**After refactoring –** First, these matched invoices are a collection of type `Invoice` and `InvoiceService` is responsible for handling `Invoice` operations. So, to implement new requirement, we will first create a dedicated client/service – let's call it `MyApplicationNameOpenSearchClient` – responsible for actually saving data to `OpenSearch`. This client will then be injected into the `InvoiceService`, where the `SaveMatchAsync` method will call both `HasuraClient` and `MyApplicationNameOpenSearchClient` to save the matched invoices. Thus leaving the `InvoiceMatchOrchestrator` untouched.
+- **Before refactoring –** The `InvoiceMatchOrchestrator` class will be modified, which will lead to more complexity, making the code harder to maintain, test, and understand.
+- **After refactoring –** First, these matched invoices are a collection of type `Invoice` and `InvoiceService` is responsible for handling `Invoice` operations. So, to implement new requirement, we will first create a dedicated client/service – let's call it `MyApplicationNameOpenSearchClient` – responsible for actually saving data to `OpenSearch`. This client will then be injected into the `InvoiceService`, where the `SaveMatchAsync` method will call both `HasuraClient` and `MyApplicationNameOpenSearchClient` to save the matched invoices. Thus leaving the `InvoiceMatchOrchestrator` untouched.
 The key point here is that only the class related to saving the matched invoices is modified, ensuring that changes are isolated to their specific classes while the overall workflow remains unchanged.
 
 # 6. Conclusion
