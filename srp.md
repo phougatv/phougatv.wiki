@@ -275,6 +275,6 @@ Let's say a new requirement is introduced and as per it – the matched invoices
 The key point here is that only the class related to saving the matched invoices is modified, ensuring that changes are isolated to their specific classes while the overall workflow remains unchanged.
 
 # 6. Conclusion
-So, refactoring the orchestrator class by applying the SRP resulted in cleaner, readable, and testable design. By separating concerns – such as fetching invoices from PA and IA, performing the matching logic, and saving the matched invoices – each of these tasks are now handled by their respective classes. This approach allows the orchestrator to manage the workflow logic, while making future modifications easier and less risky.
+So, refactoring the orchestrator class by applying the **SRP** resulted in cleaner, readable, and testable design. By separating concerns – such as fetching invoices from **PA** and **IA**, performing the matching logic, and saving the matched invoices – each of these tasks are now handled by their respective classes. This approach allows the orchestrator to manage the workflow logic, while making future modifications easier and less risky.
 
-Since refactoring by applying SRP is an ongoing process, other classes withing the application, like PaInvoiceService, IaInvoiceService, etc, will be refactored as necessary, depending upon the frequency of changes and needs of the application.
+Since refactoring by applying **SRP** is an ongoing process, other classes withing the application, like `PaInvoiceService`, `IaInvoiceService`, etc, will be refactored as necessary, depending upon the frequency of changes and needs of the application.
