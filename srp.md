@@ -2,14 +2,20 @@
 
 ## Table of contents
 1. [Introduction](#1-introduction)
-2. Requirements
-  2.1.
-  2.2.
-3. Development
-4. Refactor
-5. Exercise
-6. Conclusion
-7. Feedback
+2. [Requirements](#2-requirements)
+  2.1. [Expected Workflow Logic](#21-expected-workflow-logic)
+  2.2. [Technical details](#22-technical-details)
+3. [Development](#3-development)
+  3.1. [Initial approach](#31-initial-approach)
+  3.2. [Initial Orchestrator code](#32-initial-orchestrator-code)
+  3.3. [Challenges with initial Orchestrator](#33-challenges-with-initial-orchestrator)
+4. [Refactor](#4-refactor)
+  4.1. [Identifying separate responsibilities](#41-identifying-separate-responsibilities)
+  4.2. [Applying SRP](#42-applying-srp)
+  4.3. [Refactored Orchestrator](#43-refactored-orchestrator)
+5. [Exercise](#5-exercise)
+6. [Conclusion](#6-conclusion)
+7. [Feedback](#7-feedback)
 
 ## 1. Introduction
 Ever wondered why you found yourself modifying the same class to accommodate unrelated features? Imagine having a class responsible for processing invoices, but over time, it has become the go to class to fix issues related to database queries, business rules, and external API calls. This is a common issue when classes take on multiple responsibilities, leading to code that's difficult to maintain and extend.
