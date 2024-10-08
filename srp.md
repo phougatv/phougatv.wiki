@@ -3,8 +3,8 @@
 ## Table of contents
 1. [Introduction](#1-introduction)
 2. [Requirements](#2-requirements)
-  2.1. [Expected Workflow Logic](#21-expected-workflow-logic)
-  2.2. [Technical details](#22-technical-details)
+    2.1. [Expected Workflow Logic](#21-expected-workflow-logic)
+    2.2. [Technical details](#22-technical-details)
 3. [Development](#3-development)
   3.1. [Initial approach](#31-initial-approach)
   3.2. [Initial Orchestrator code](#32-initial-orchestrator-code)
