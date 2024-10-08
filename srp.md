@@ -19,7 +19,7 @@ A class named `InvoiceMatchOrchestrator` is responsible for managing the invoice
 - **Programming language:** `C#`.
 
 # 3. Development
-Although the developer is proficient in C# and .NET, he is using some of the project's other technologies for the first time. With a tight deadline for an upcoming demo, he needs to develop the application quickly despite his unfamiliarity with these new technologies.
+Although the developer is proficient in `C#` and `.NET`, he is using some of the project's other technologies for the first time. With a tight deadline for an upcoming demo, he needs to develop the application quickly despite his unfamiliarity with these new technologies.
 
 ## 3.1. Initial Approach
 Since the developer is facing a tight deadline, he opts for a quick, all-in-one approach to get the application ready for the demo. This initial approach involves creating a single class called `InvoiceMatchOrchestrator` that handles the following tasks on its own:
