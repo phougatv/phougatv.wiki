@@ -1,21 +1,21 @@
 # SOLID Principles: Applying Single Responsibility Principle to Real-World Code
 
 ## Table of contents
-1. [Introduction](#1-introduction)
-2. [Requirements](#2-requirements)
- 2.1. [Expected Workflow Logic](#21-expected-workflow-logic)
- 2.2. [Technical details](#22-technical-details)
-3. [Development](#3-development)
-  3.1. [Initial approach](#31-initial-approach)
-  3.2. [Initial Orchestrator code](#32-initial-orchestrator-code)
-  3.3. [Challenges with initial Orchestrator](#33-challenges-with-initial-orchestrator)
-4. [Refactor](#4-refactor)
-  4.1. [Identifying separate responsibilities](#41-identifying-separate-responsibilities)
-  4.2. [Applying SRP](#42-applying-srp)
-  4.3. [Refactored Orchestrator](#43-refactored-orchestrator)
-5. [Exercise](#5-exercise)
-6. [Conclusion](#6-conclusion)
-7. [Feedback](#7-feedback)
+- [1. Introduction](#1-introduction)
+- [2. Requirements](#2-requirements)
+  - [2.1. Expected Workflow Logic](#21-expected-workflow-logic)
+  - [2.2. Technical details](#22-technical-details)
+- [3.Development](#3-development)
+  - [3.1. Initial approach](#31-initial-approach)
+  - [3.2. Initial Orchestrator code](#32-initial-orchestrator-code)
+  - [3.3. Challenges with initial Orchestrator](#33-challenges-with-initial-orchestrator)
+- [4. Refactor](#4-refactor)
+  - [4.1. Identifying separate responsibilities](#41-identifying-separate-responsibilities)
+  - [4.2. Applying SRP](#42-applying-srp)
+  - [4.3. Refactored Orchestrator](#43-refactored-orchestrator)
+- [5. Exercise](#5-exercise)
+- [6. Conclusion](#6-conclusion)
+- [7. Feedback](#7-feedback)
 
 ## 1. Introduction
 Ever wondered why you found yourself modifying the same class to accommodate unrelated features? Imagine having a class responsible for processing invoices, but over time, it has become the go to class to fix issues related to database queries, business rules, and external API calls. This is a common issue when classes take on multiple responsibilities, leading to code that's difficult to maintain and extend.
@@ -50,7 +50,7 @@ Since the developer is facing a tight deadline, he opts for a quick, all-in-one 
 
 ### 3.2. Initial Orchestrator Code
 After the initial developement phase, the code for `InvoiceMatchOrchestrator` looks as follows:
-```
+```csharp
 public class InvoiceMatchOrchestrator
 {
     // This method's job is to orchestrate the invoice matching process
@@ -110,7 +110,7 @@ These answers confirm that `InvoiceMatchOrchestrator` should delegate each of th
 ### 4.2. Applying SRP
 With the separate responsibilities identified, we'll apply SRP by delegating each task to its respective class:
 - Create `HasuraClient` to handle communication between the application and Hasura server.
-```
+```csharp
   //-------- Hasura Client --------
   public interface IHasuraClient
   {
@@ -138,7 +138,7 @@ With the separate responsibilities identified, we'll apply SRP by delegating eac
 ```
 
 - Create a `PaInvoiceService` to deal with invoices from PA using an injected `HasuraClient`.
-```
+```csharp
   //-------- Pa Invoice Service --------
   public interface IPaInvoiceService
   {
@@ -166,7 +166,7 @@ With the separate responsibilities identified, we'll apply SRP by delegating eac
 ```
 
 - Create an `IaInvoiceService` to deal with invoices from IA using an injected `OpenSearchClient`
-```
+```csharp
   //-------- Ia Invoice Service --------
   public interface IIaInvoiceService
   {
@@ -193,7 +193,7 @@ With the separate responsibilities identified, we'll apply SRP by delegating eac
 ```
 
 - Develop an `InvoiceMatchProcessor` class responsible for the invoice matching logic. This allows the matching rules to be isolated, making it easy to modify as the business logic evolves.
-```
+```csharp
   //-------- Invoice Match Processor --------
   public interface IMatchProcessor
   {
@@ -216,7 +216,7 @@ With the separate responsibilities identified, we'll apply SRP by delegating eac
 ```
 
 - Introduce an `InvoiceService` to handle saving the matched invoices to **PA**. This class will encapsulate the saving logic such as saving to additional data sources or adjusting to changing persistence requirements.
-```
+```csharp
   //-------- Matched Invoice Service --------
   public interface IInvoiceService
   {
@@ -247,7 +247,7 @@ By isolating each responsibility in a dedicated class, we ensure that changes to
 
 ### 4.3. Refactored Orchestrator
 After refactoring, the `InvoiceMatchOrchestrator` class now looks like this:
-```
+```csharp
 public class InvoiceMatchOrchestrator
 {
     private readonly IPaInvoiceService _paInvoiceService;
