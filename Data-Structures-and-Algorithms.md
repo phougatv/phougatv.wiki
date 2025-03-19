@@ -1,4 +1,4 @@
-## Arrays and Derived Structures
+## Arrays and derived structures
 - [List]()
 - [Bit Array]()
 - [Stack]()
@@ -6,7 +6,7 @@
 - [Dequeue]()
 - [Fenwick Tree]()
 
-## Linked Lists
+## Linked lists
 - [Singly Linked List]()
 - [Doubly Linked List]()
 - [Circular Doubly Linked List]()
@@ -42,12 +42,12 @@
 - [Weighted]()
 - [Unweighted]()
 
-## Hash-Based Data Structures
+## Hash-Based data structures
 - [Hash Tables]()
 - [Hash Sets]()
 - [HashMap]()
 - [Bloom Filter]()
 
-## Other Data Structures
+## Other data structures
 - [Disjoint Set]()
 - [Sparse Table]()
