@@ -1,5 +1,3 @@
-# SOLID Principles: Applying Single Responsibility Principle to Real-World Code
-
 ## Table of contents
 - [1. Introduction](#1-introduction)
 - [2. Requirements](#2-requirements)
