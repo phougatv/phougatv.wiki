@@ -1,4 +1,4 @@
-## Data Structures
+## DATA STRUCTURES
 ### Arrays and derived structures
 - [List]()
 - [Bit Array]()
@@ -55,4 +55,4 @@
 
 ---
 
-## Algorithms
+## ALGORITHMS
