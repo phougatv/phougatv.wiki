@@ -1,4 +1,4 @@
-Read about my experiences, thoughts on software development, and insights into various topics. And here is my Hashnode blog: [Evolving Engineer](https://evolving-engineer.hashnode.dev/).
+Read about my experiences, thoughts on software development, and insights into various topics.
 
 - [System Design](https://github.com/phougatv/phougatv/wiki/System-Design)
 - [Data Structures and Algorithms](https://github.com/phougatv/phougatv/wiki/Data-Structures-and-Algorithms)
