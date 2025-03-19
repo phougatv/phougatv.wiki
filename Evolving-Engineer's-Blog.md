@@ -4,9 +4,9 @@ Read about my experiences, thoughts on software development, and insights into v
 - [Data Structures and Algorithms](https://github.com/phougatv/phougatv/wiki/Data-Structures-and-Algorithms)
 - [Design Principles](https://github.com/phougatv/phougatv/wiki/Design-Principles)
 - Design Patterns
-  - [Creational](https://github.com/phougatv/phougatv/wiki/Design-Patterns---Creational)
-  - [Behavioral](https://github.com/phougatv/phougatv/wiki/Design-Patterns---Behavioral)
-  - [Structural](https://github.com/phougatv/phougatv/wiki/Design-Patterns---Structural)
+  - [Creational](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Creational)
+  - [Behavioral](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Behavioral)
+  - [Structural](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Structural)
 - [.NET](https://github.com/phougatv/phougatv/wiki/.NET)
 - [ASP.NET Core](https://github.com/phougatv/phougatv/wiki/ASP.NET-Core)
 
