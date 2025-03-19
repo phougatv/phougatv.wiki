@@ -1,6 +1,6 @@
 Read about my experiences, thoughts on software development, and insights into various topics. And here is my Hashnode blog: [Evolving Engineer](https://evolving-engineer.hashnode.dev/).
 
-## System Design
+## SYSTEM DESIGN
 ### Core System Design Concepts
   - Scalability
   - Availability and Fault Tolerance
@@ -55,7 +55,7 @@ Read about my experiences, thoughts on software development, and insights into v
   - Zomato
   - Uber Eats
 
-## Design Principles
+## DESIGN PRINCIPLES
 I will go through the S.O.L.I.D. principles by first explaining them and then applying them by refactoring the real-world code.
 
 - S.O.L.I.D.
@@ -67,7 +67,7 @@ I will go through the S.O.L.I.D. principles by first explaining them and then ap
 
 ---
 
-## Data Structures
+## DATA STRUCTURES
 - Arrays and Derived Structures
   - [List]()
   - [Bit Array]()
@@ -124,15 +124,15 @@ I will go through the S.O.L.I.D. principles by first explaining them and then ap
 
 ---
 
-## Algorithms
+## ALGORITHMS
 
 ---
 
-## White Papers
+## WHITE PAPERS
 
 ---
 
-## Books
+## BOOKS
 - [Software Engineering]()
 - [Career Growth]()
 - [Self Help]()
