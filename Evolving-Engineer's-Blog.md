@@ -13,6 +13,16 @@ I will go through the S.O.L.I.D. principles by first explaining them and then ap
 ---
 
 ## 2. Data Structures
+- [List]()
+- [LinkedList]()
+- [Stack]()
+- [Queue]()
+- []()
+- []()
+- []()
+- []()
+- []()
+- []()
 
 ---
 
