@@ -5,7 +5,6 @@
   - [Example: Use OpenTelemetry with OTLP and the standalone Aspire Dashboard](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-otlp-example)
   - [Example: Use OpenTelemetry with Prometheus, Grafana, and Jaeger](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-prgrja-example)
   - [Example: Use OpenTelemetry with Azure Monitor and Application Insights](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-applicationinsights)
-
 - [Resource Monitoring](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/diagnostic-resource-monitoring)
 - [App Health Checks](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/diagnostic-health-checks)
 - [Metrics](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/metrics)
@@ -15,7 +14,6 @@
      - [.NET Extensions Metrics](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/built-in-metrics-diagnostics)
      - [ASP.NET Core Metrics](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/built-in-metrics-aspnetcore)
      - [System.NET Metrics](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/built-in-metrics-system-net)
-
 - [Event Counters](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/event-counters)
   - [Well-Known Counters](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/available-counters)
   - [Tutorial: Measure Performance using `EventCounters` in .NET Core](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/event-counter-perf)
