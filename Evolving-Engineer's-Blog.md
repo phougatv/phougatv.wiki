@@ -7,31 +7,13 @@ Read about my experiences, thoughts on software development, and insights into v
   - [Creational](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Creational)
   - [Behavioral](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Behavioral)
   - [Structural](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Structural)
-- [C# .NET](https://github.com/phougatv/phougatv/wiki/C%23-.NET)
-- [ASP.NET Core](https://github.com/phougatv/phougatv/wiki/ASP.NET-Core)
-
-## DESIGN PRINCIPLES
-I will go through the S.O.L.I.D. principles by first explaining them and then applying them by refactoring the real-world code.
-
-
----
-
-## DATA STRUCTURES
-
----
-
-## ALGORITHMS
-
----
-
-## WHITE PAPERS
-
----
-
-## BOOKS
-- [Software Engineering]()
-- [Career Growth]()
-- [Self Help]()
-
----
-
+- Language and Frameworks
+  - [C# .NET](https://github.com/phougatv/phougatv/wiki/C%23-.NET)
+  - [ASP.NET Core](https://github.com/phougatv/phougatv/wiki/ASP.NET-Core)
+- Databases
+  - SQL
+    - MSSQL Server
+    - PostgreSQL
+  - NoSQL
+    - Azure CosmosDB
+    - MongoDB
