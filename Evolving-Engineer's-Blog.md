@@ -1,6 +1,6 @@
 Read about my experiences, thoughts on software development, and insights into various topics. And here is my Hashnode blog: [Evolving Engineer](https://evolving-engineer.hashnode.dev/).
 
-## 1. Design Principles
+## Design Principles
 I will go through the S.O.L.I.D. principles by first explaining them and then applying them by refactoring the real-world code.
 
 - S.O.L.I.D.
@@ -12,7 +12,7 @@ I will go through the S.O.L.I.D. principles by first explaining them and then ap
 
 ---
 
-## 2. Data Structures
+## Data Structures
 - Arrays and Derived Structures
   - [List]()
   - [Bit Array]()
@@ -69,15 +69,15 @@ I will go through the S.O.L.I.D. principles by first explaining them and then ap
 
 ---
 
-## 3. Algorithms
+## Algorithms
 
 ---
 
-## 4. White Papers
+## White Papers
 
 ---
 
-## 5. Books
+## Books
 - [Software Engineering]()
 - [Career Growth]()
 - [Self Help]()
