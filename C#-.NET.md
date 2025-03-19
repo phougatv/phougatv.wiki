@@ -1,1 +1,3 @@
-- [Guidelines]()
+- [Guidelines](https://github.com/phougatv/phougatv/wiki/Guidelines)
+- [Tools and Diagnostics](https://github.com/phougatv/phougatv/wiki/Tools-and-Diagnostics)
+- [Tutorials]()
