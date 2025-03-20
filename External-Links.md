@@ -174,6 +174,7 @@
 - [Master Advanced Breakpoints](https://learn.microsoft.com/en-us/shows/visual-studio/master-advanced-breakpoints-in-visual-studio)
 
 ## ADVANCED C# .NET
+- [Deep .NET Playlist](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oX8eqDkSw4hH9cSehrGgdr1)
 - [C# Advanced](https://learn.microsoft.com/en-us/shows/c-advanced/)
 - Security and Identity
   - [.NET Security](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oVIWiDzzwzOo8-Om_ew-Fi-)
@@ -196,15 +197,23 @@
   - [Pipelines - a guided tour of the new IO API in .NET, part 1](https://blog.marcgravell.com/2018/07/pipe-dreams-part-1.html)
   - [Exploring Spans and Pipelines](https://timiskhakov.github.io/posts/exploring-spans-and-pipelines)
   - [Exploring Spans and Pipelines Revisited](https://timiskhakov.github.io/posts/exploring-spans-and-pipelines-revisited)
-- [Deep .NET Playlist](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oX8eqDkSw4hH9cSehrGgdr1)
+
+## ASP.NET Core
+- [ASP.NET Core Architecture Series](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oUDW57sHWGT9Cfp9lAEx3lU)
+
+## EF CORE
 - [.NET Data and EF Core](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oX0ObHwBrJ0vJpZ7PiYMqeA)
 
 ## CLOUD
 - [Enterprise App Patterns: Reliable Web App Pattern - .NET](https://learn.microsoft.com/en-us/shows/enterprise-app-patterns-reliable-web-app-pattern-dotnet/)
 
-## OTHERS
+## DEVOPS
 - [DevOps Fundamentals](https://learn.microsoft.com/en-us/shows/devops-fundamentals/)
+
+## BASH & POWERSHELL
 - [Bash for Beginners](https://learn.microsoft.com/en-us/shows/bash-for-beginners/)
 - [Advanced Powershell Scripts](https://learn.microsoft.com/en-us/shows/gurupowershell/)
+
+## OTHER
 
 ---
