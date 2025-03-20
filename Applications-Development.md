@@ -1,6 +1,6 @@
 ## C# .NET
 - [Important Links](https://github.com/phougatv/phougatv/wiki/Important-Links)
-- [Memory issues in production]()
+- [Debug memory issues in production]()
 - []()
 
 ## ASP.NET Core
