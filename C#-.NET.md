@@ -167,14 +167,13 @@
     - [Custom native ETW heap events](https://learn.microsoft.com/en-us/visualstudio/profiling/custom-native-etw-heap-events)
     - [Analyze hot path to root in the Memory Usage tool](https://learn.microsoft.com/en-us/visualstudio/profiling/hot-path-to-root)
 
-## TUTORIALS
-### Visual Studio toolbox
+## VISUAL STUDIO TOOLBOX
 - [Basics of Debugging](https://learn.microsoft.com/en-us/shows/visual-studio-toolbox/basics-of-debugging)
 - [Getting Started with GitHub Copilot (The Redo)](https://learn.microsoft.com/en-us/shows/visual-studio-toolbox/getting-started-with-github-copilot-the-redo)
 - [Coding Standards Made Easy](https://learn.microsoft.com/en-us/shows/visual-studio/coding-standards-made-easy-in-visual-studio)
 - [Master Advanced Breakpoints](https://learn.microsoft.com/en-us/shows/visual-studio/master-advanced-breakpoints-in-visual-studio)
 
-### Advanced C# .NET
+## ADVANCED C# .NET
 - [C# Advanced](https://learn.microsoft.com/en-us/shows/c-advanced/)
 - Security and Identity
   - [.NET Security](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oVIWiDzzwzOo8-Om_ew-Fi-)
@@ -200,10 +199,10 @@
 - [Deep .NET Playlist](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oX8eqDkSw4hH9cSehrGgdr1)
 - [.NET Data and EF Core](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oX0ObHwBrJ0vJpZ7PiYMqeA)
 
-### Cloud
+## CLOUD
 - [Enterprise App Patterns: Reliable Web App Pattern - .NET](https://learn.microsoft.com/en-us/shows/enterprise-app-patterns-reliable-web-app-pattern-dotnet/)
 
-### Others
+## OTHERS
 - [DevOps Fundamentals](https://learn.microsoft.com/en-us/shows/devops-fundamentals/)
 - [Bash for Beginners](https://learn.microsoft.com/en-us/shows/bash-for-beginners/)
 - [Advanced Powershell Scripts](https://learn.microsoft.com/en-us/shows/gurupowershell/)
