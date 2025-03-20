@@ -8,3 +8,4 @@ Read about my experiences, thoughts on software development, and insights into v
   - [Behavioral](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Behavioral)
   - [Structural](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Structural)
 - [Applications Development](https://github.com/phougatv/phougatv/wiki/Applications-Development)
+- [External Links](https://github.com/phougatv/phougatv/wiki/External-Links)
