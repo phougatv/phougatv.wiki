@@ -1,5 +1,5 @@
 ## C# .NET
-- [Important Links](https://github.com/phougatv/phougatv/wiki/Important-Links)
+- [Important Links](https://github.com/phougatv/phougatv/wiki/.NET-Links)
 - [Debug memory issues in production]()
 - []()
 
