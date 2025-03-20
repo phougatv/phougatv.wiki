@@ -131,11 +131,43 @@
 
 ---
 
-## TUTORIALS
-### Profiling tools
+## PROFILING GUIDE
 - [PerfView Tutorial](https://learn.microsoft.com/en-us/shows/perfview-tutorial/)
 - [dotnet-monitor Fundamentals](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oUrIpaRjU9gG1fKb64izSF-)
+- Overview
+  - [First look at profiling tools](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour)
+  - [What is a code profiler?](https://learn.microsoft.com/en-us/visualstudio/profiling/what-is-a-profiler)
+  - [Which performance tool should I use?](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool)
+  - [Run profiling tools on release or debug builds](https://learn.microsoft.com/en-us/visualstudio/profiling/running-profiling-tools-with-or-without-the-debugger)
+  - Case Study
+    - [Beginner's guide to optimizing code and reducing compute costs](https://learn.microsoft.com/en-us/visualstudio/profiling/optimize-code-using-profiling-tools)
+    - [Isolate a performance issue](https://learn.microsoft.com/en-us/visualstudio/profiling/isolate-performance-issue)
+- Tutorials
+  - [Measure application performance by analyzing CPU utilization](https://learn.microsoft.com/en-us/visualstudio/profiling/beginners-guide-to-performance-profiling)
+  - [Measure memory usage in Visual Studio](https://learn.microsoft.com/en-us/visualstudio/profiling/memory-usage)
+- Concepts
+  - [Understand profiler performance collection methods](https://learn.microsoft.com/en-us/visualstudio/profiling/understanding-performance-collection-methods-perf-profiler)
+  - [Optimizing Profiler settings](https://learn.microsoft.com/en-us/visualstudio/profiling/optimize-profiler-settings)
+  - [Using multiple profiler tools simultaneously](https://learn.microsoft.com/en-us/visualstudio/profiling/use-multiple-profiler-tools-simultaneously)
+- How-to Guides
+  - CPU Usage
+    - [Analyze performance by using CPU profiling in the Performance Profiler](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage)
+    - [Identify hot paths with a flame graph](https://learn.microsoft.com/en-us/visualstudio/profiling/flame-graph)
+    - [Understanding the call tree](https://learn.microsoft.com/en-us/visualstudio/profiling/understand-call-tree-data)
+    - [Diagnose high latency with CPU Insights](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-insights)
+  - Memory Usage
+    - [Choose a memory analysis tool in Visual Studio](https://learn.microsoft.com/en-us/visualstudio/profiling/analyze-memory-usage)
+    - [Analyze memory usage by using the .NET Object Allocation tool](https://learn.microsoft.com/en-us/visualstudio/profiling/dotnet-alloc-tool)
+    - Performance Insights
+      - [Excessive LOH allocations triggering Gen2 GCs](https://learn.microsoft.com/en-us/visualstudio/profiling/perf-insights-loh-allocations)
+      - [Excessive induced GCs](https://learn.microsoft.com/en-us/visualstudio/profiling/perf-insights-excessive-induced-gcs)
+      - [High LOH Fragmentation](https://learn.microsoft.com/en-us/visualstudio/profiling/perf-insights-high-loh-fragmentation)
+      - [Zero-length array allocations](https://learn.microsoft.com/en-us/visualstudio/profiling/performance-insights-zero-length-array-allocations)
+    - [Analyze memory usage in release builds](https://learn.microsoft.com/en-us/visualstudio/profiling/memory-usage-without-debugging2)
+    - [Custom native ETW heap events](https://learn.microsoft.com/en-us/visualstudio/profiling/custom-native-etw-heap-events)
+    - [Analyze hot path to root in the Memory Usage tool](https://learn.microsoft.com/en-us/visualstudio/profiling/hot-path-to-root)
 
+## TUTORIALS
 ### Visual Studio toolbox
 - [Basics of Debugging](https://learn.microsoft.com/en-us/shows/visual-studio-toolbox/basics-of-debugging)
 - [Getting Started with GitHub Copilot (The Redo)](https://learn.microsoft.com/en-us/shows/visual-studio-toolbox/getting-started-with-github-copilot-the-redo)
@@ -143,18 +175,35 @@
 - [Master Advanced Breakpoints](https://learn.microsoft.com/en-us/shows/visual-studio/master-advanced-breakpoints-in-visual-studio)
 
 ### Advanced C# .NET
-- [A Complete .NET Developer's Guide to Span](https://www.youtube.com/watch?v=5KdICNWOfEQ&list=PLdo4fOcmZ0oX8eqDkSw4hH9cSehrGgdr1&index=5)
-- [Working with Spans and Strings](https://learn.microsoft.com/en-us/shows/visual-studio-toolbox/working-with-spans-and-strings)
+- [C# Advanced](https://learn.microsoft.com/en-us/shows/c-advanced/)
+- Security and Identity
+  - [.NET Security](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oVIWiDzzwzOo8-Om_ew-Fi-)
+  - [Microsoft Identity for .NET](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oV59kcZm0sHAEGSz0qKnt27)
+- `Memory<T>` and `Span<T>`
+  - [`Memory<T>` and `Span<T>` usage guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines)
+  - [All About Span: Exploring a New .NET Mainstay](https://learn.microsoft.com/en-us/archive/msdn-magazine/2018/january/csharp-all-about-span-exploring-a-new-net-mainstay)
+  - [A Complete .NET Developer's Guide to Span](https://www.youtube.com/watch?v=5KdICNWOfEQ)
+  - [C# 7.2: Understanding Span](https://learn.microsoft.com/en-in/shows/visual-studio-connect-event-2017/t125)
+  - [Working with Spans and Strings](https://learn.microsoft.com/en-us/shows/visual-studio-toolbox/working-with-spans-and-strings)
+  - [Span by Adam Sitnik](https://adamsitnik.com/Span/)
+  - [Span by Krzysztof Cwalina](https://github.com/dotnet/corefxlab/blob/archive/docs/specs/span.md)
+  - [An Introduction to Optimizing Code Using `Span<T>`](https://www.stevejgordon.co.uk/an-introduction-to-optimising-code-using-span-t)
+- `System.IO.Pipeline`
+  - [High performance IO with `System.IO.Pipelines`](https://learn.microsoft.com/en-us/shows/on-dotnet/high-performance-io-with-systemiopipelines)
+  - [`System.IO.Pipelines`: High performance IO in .NET](https://devblogs.microsoft.com/dotnet/system-io-pipelines-high-performance-io-in-net/)
+  - [`System.IO.Pipelines` in .NET](https://learn.microsoft.com/en-us/dotnet/standard/io/pipelines)
+  - [C# for High-Performance Systems](https://www.codemag.com/Article/2403091/C#-for-High-Performance-Systems) by Oren Eini
+  - [Writing High-performance C# and .NET code](https://www.youtube.com/watch?v=g8MYUfplpt8) by Steve Gordon
+  - [Pipelines - a guided tour of the new IO API in .NET, part 1](https://blog.marcgravell.com/2018/07/pipe-dreams-part-1.html)
+  - [Exploring Spans and Pipelines](https://timiskhakov.github.io/posts/exploring-spans-and-pipelines)
+  - [Exploring Spans and Pipelines Revisited](https://timiskhakov.github.io/posts/exploring-spans-and-pipelines-revisited)
 - [Deep .NET Playlist](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oX8eqDkSw4hH9cSehrGgdr1)
+- [.NET Data and EF Core](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oX0ObHwBrJ0vJpZ7PiYMqeA)
 
 ### Cloud
 - [Enterprise App Patterns: Reliable Web App Pattern - .NET](https://learn.microsoft.com/en-us/shows/enterprise-app-patterns-reliable-web-app-pattern-dotnet/)
 
 ### Others
-- [C# Advanced](https://learn.microsoft.com/en-us/shows/c-advanced/)
-- [.NET Security](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oVIWiDzzwzOo8-Om_ew-Fi-)
-- [Microsoft Identity for .NET](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oV59kcZm0sHAEGSz0qKnt27)
-- [.NET Data and EF Core](https://www.youtube.com/playlist?list=PLdo4fOcmZ0oX0ObHwBrJ0vJpZ7PiYMqeA)
 - [DevOps Fundamentals](https://learn.microsoft.com/en-us/shows/devops-fundamentals/)
 - [Bash for Beginners](https://learn.microsoft.com/en-us/shows/bash-for-beginners/)
 - [Advanced Powershell Scripts](https://learn.microsoft.com/en-us/shows/gurupowershell/)
