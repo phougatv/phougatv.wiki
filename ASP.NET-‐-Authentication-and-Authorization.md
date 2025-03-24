@@ -1,64 +1,162 @@
-## Authentication Middleware
-### Overview
-Authentication is the process of determining a user's identity. <br>
-**Authentication** middleware is placed after **Routing** and before **Authorization** and **Endpoint** middleware. _The main job of this middleware is to set the_ `HttpContext.User` _property based on the authentication scheme in use_.
+## 1. Introduction
 
-### Adding Authentication
-Here is how one can add authentication:
+---
+
+## 2. Routing
+### 2.1 Configuring Routing middleware in the HTTP request pipeline in `Program.cs`
 ```csharp
-public class Program
-{
-    public static void Main(String[] args)
-    {
-        var builder = WebApplication.CreateBuilder(args);
-        // -------------------------- Add services to the container  --------------------------
+var builder = WebApplication.CreateBuilder(args);
+// ------------------ Configure services ------------------
+// Services left out for simplicity
 
-        builder.Services
-            .AddAuthentication(options =>
-            {
-	        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-            })
-            .AddJwtBearer(options =>
-            {
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-		    ValidateIssuer = true,
-		    ValidateAudience = true,
-		    ValidateLifetime = true,
-		    ValidateIssuerSigningKey = true,
-		    ValidIssuer = "https://localhost",
-		    ValidAudience = "https://localhost"
-                };
-            });
+var app = builder.Build();
+// ------------------ Configure HTTP request pipeline ------------------
 
-        // add other services
+app.UseRouting();        // ← Adding Routing middleware to the HTTP request pipeline
+```
+### 2.2 What happens under the hood
+When the request reaches the routing middleware (`UseRouting()`), it begins processing the request by:
+- **Matching the request to an endpoint:**
+  - The middleware checks the request's URL path and HTTP method against all registered endpoints.
+  - It validates route constraints (e.g., `{id:int}`) and discard routes with invalid constraints.
+- **Extracting route values:**
+  - Upon successful matching, parameters are parsed and stored as route values.
+- **Attaching data to the request:**
+  - The middleware stores 2 key pieces of information to [request feature](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/request-features?view=aspnetcore-9.0) on the request's `HttpContext`:
+  - **Matched endpoint**, accessed via `HttpContext.GetEndpoint()`.
+  - **Route values**, accessed via `HttpContext.Request.RouteValues`.
 
-        var app = builder.Build();
-        // -------------------------- Configure the HTTP request pipeline  --------------------------
+---
 
-        if (app.Environment.IsDevelopment())
-        {
-            // add middlewares that will only be used in DEV environment
-        }
-        else
-        {
-            // add middlewares that will be used in NON-DEV environments
-        }
+## 3. Authentication
+As per MSDN:
+> _Authentication is the process of determining a user's identity_.
+> - Authentication Service, `IAuthenticationService`, uses registered authentication handlers to complete authentication-related actions, such as:
+>   - Authenticating a user.
+>   - Responding when an unauthenticated user tries to access a restricted resources.
+> - [Authentication Scheme](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/?view=aspnetcore-9.0#authentication-scheme), is a name such as, `"Bearer"` and `"Cookie"`, that corresponds to:
+>   - An authentication handler such as, `JwtBearerHandler` and `CookieAuthenticationHandler`.
+>   - Options for configuring that specific instance of the handler.
+> - [Authentication Handler](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/?view=aspnetcore-9.0#authentication-handler)
+>   - Has the primary responsibility to authenticate users.
+>   - Is a type that implements the behavior of a scheme.
+>   - Construct [AuthenticationTicket](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.authenticationticket) objects representing the user's identity if authentication is successful.
+>   - Return 'no result' or 'failure' if authentication is unsuccessful.
 
-        app.UseAuthentication();
+### 3.1 Adding authentication service to the container
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+// ------------------ Configure services ------------------
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme,
+        options => builder.Configuration.Bind("JwtSettings", options))
+    .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme,
+        options => builder.Configuration.Bind("CookieSettings", options));
 
-        // add other middlewares
+var app = builder.Build();
+// ------------------ Configure HTTP request pipeline ------------------
+//app.UseAuthentication();        // ← Adding Authentication middleware to the HTTP request pipeline
+
+app.Run();
+```
+
+- **`AddAuthentication(JwtBearerDefaults.AuthenticationScheme)`**
+  - It configures `JwtBearerDefaults.AuthenticationScheme` (`"Bearer"`) as the default scheme for the application.
+  - Registers core authentication services into the dependency injection (DI) container, such as:
+    - `IAuthenticationService`
+      - Orchestrates authentication tasks such as `AuthenticateAsync`, `ChallengeAsync` etc.
+      - Resolves handlers and delegates work to them.
+    - `IAuthenticationHandlerProvider`
+      - Creates instances of authentication handlers such as, `JwtBearerHandler`, `CookieAuthenticationHandler`.
+      - Initializes handlers with their scheme-specific options such as, token validation parameters, cookie settings.
+    - `IAuthenticationSchemeProvider`
+      - Provides access to registered schemes such as, `"Bearer"`, `"Cookies"`.
+      - Retrieves the default scheme, `GetDefaultAuthenticateSchemeAsync()`.
+- **`AddJwtBearer`**
+  - Registers the `JwtBearerHandler` under the `"Bearer"` scheme along with the `JwtBearerOptions`.
+  - Maps settings from the `"JwtSettings"` configuration section (e.g., Issuer, Audience, SigningKey) to the `JwtBearerOptions` object.
+- **`AddCookie`**
+  - Registers the `CookieAuthenticationHandler` under the `"Cookie"` scheme.
+  - Maps settings from the `"CookieSettings"` configuration section to `CookieAuthenticationOptions` object.
+
+### 3.2 Adding authentication middleware to the HTTP pipeline in `Program.cs`
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+// ------------------ Configure services ------------------
+//builder.Services
+//    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+//    .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme,
+//        options => builder.Configuration.Bind("JwtSettings", options))
+//    .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme,
+//        options => builder.Configuration.Bind("CookieSettings", options));
+
+var app = builder.Build();
+// ------------------ Configure HTTP request pipeline ------------------
+
+app.UseAuthentication();        // ← Adding Authentication middleware to the HTTP request pipeline
+
+app.Run();
+```
+
+>💡 In short, the job of `UseAuthentication`, is to authenticate the incoming request using the:
+> - Authentication Service,
+> - Authentication Scheme, and
+> - Authentication Handler
+>
+> and if the authentication is successful, then set the request's `HttpContext.User` property.
+
+We will now walk through the source code of [Authentication Middleware (`UseAuthentication`)](https://github.com/dotnet/aspnetcore/blob/df0c4597422b0e7592118cb9c7e40fa820d2ce0a/src/Security/Authentication/Core/src/AuthenticationMiddleware.cs#L40) and see what it does.
+
+#### 3.2.1 Tracks original request path
+The middleware initializes the `IAuthenticationFeature` on the `HttpContext` to track the original request path. This is used for redirects (e.g., returning to the original URL after login).
+```csharp
+context.Features.Set<IAuthenticationFeature>(new AuthenticationFeature {
+    OriginalPath = context.Request.Path,
+    OriginalPathBase = context.Request.PathBase
+});
+```
+
+#### 3.2.2 Check for request-handling schemes
+The middleware checks if any registered schemes implement `IAuthenticationRequestHandler`. These handlers can _short-circuit the pipeline_ (e.g., redirect to a login page or handle OAuth callbacks).
+```csharp
+var handlers = context.RequestServices.GetRequiredService<IAuthenticationHandlerProvider>();
+foreach (var scheme in await Schemes.GetRequestHandlerSchemesAsync()) {
+    var handler = await handlers.GetHandlerAsync(context, scheme.Name) as IAuthenticationRequestHandler;
+    if (handler != null && await handler.HandleRequestAsync()) {
+        return; // Stop processing (e.g., redirect to login)
     }
 }
 ```
 
+#### 3.2.3 Authenticates using the default scheme
+If no handler short-circuits the request, the middleware uses the _default authentication scheme_ (e.g., `"Bearer"`) to authenticate the request:
+```csharp
+var defaultAuthenticate = await Schemes.GetDefaultAuthenticateSchemeAsync();
+if (defaultAuthenticate != null) {
+    // Use IAuthenticationService to authenticate the request
+    var result = await context.AuthenticateAsync(defaultAuthenticate.Name);
+    if (result?.Principal != null) {
+        context.User = result.Principal; // ← Set the authenticated user
+    }
+}
+```
+- `context.AuthenticateAsync()` internally uses `IAuthenticationService`, which:
+  - Resolves the handler for the scheme such as, `JwtBearerHandler` for `"Bearer"` scheme.
+  - Invokes the handler's `AuthenticateAsync()` method to validate the credentials, such as JWT token, cookie etc.
+- `context.AuthenticateAsync()` returns [AuthenticationTicket](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.authenticationticket) objects representing the user's identity if authentication is successful.
+
+---
+
+## 4. Authorization
 
 
-### How authentication middleware processes an incoming request?
-As the middleware is invoked for an incoming request
-
-As the incoming request steps in the middleware, it invokes the `IAuthenticationService`
-To authenticate an incoming request authentication middleware processes it and checks if 
-
-### Custom authentication scheme
-
+## References
+- [Overview of ASP.NET Core authentication](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/)
+- [JwtBearerHandler](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authentication/JwtBearer/src/JwtBearerHandler.cs)
+- [CookieAuthenticationHandler](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authentication/Cookies/src/CookieAuthenticationHandler.cs)
+- Extension methods
+  - [`AddAuthentication`](https://github.com/dotnet/aspnetcore/blob/df0c4597422b0e7592118cb9c7e40fa820d2ce0a/src/Security/Authentication/Core/src/AuthenticationServiceCollectionExtensions.cs#L19)
+  - [`AddAuthenticationCore`](https://github.com/dotnet/aspnetcore/blob/main/src/Http/Authentication.Core/src/AuthenticationCoreServiceCollectionExtensions.cs#L19)
+  - [`AddJwtBearer`](https://github.com/dotnet/aspnetcore/blob/df0c4597422b0e7592118cb9c7e40fa820d2ce0a/src/Security/Authentication/JwtBearer/src/JwtBearerExtensions.cs#L75)
+  - [`AddCookie`](https://github.com/dotnet/aspnetcore/blob/df0c4597422b0e7592118cb9c7e40fa820d2ce0a/src/Security/Authentication/Cookies/src/CookieExtensions.cs#L77)
