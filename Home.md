@@ -11,9 +11,9 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
 - C# .NET
   - [Debug memory issues in production]()
 - ASP.NET Core
-  - [Authentication and Authorization](https://github.com/phougatv/phougatv/wiki/ASP.NET-%E2%80%90-Authentication-and-Authorization)
   - Request Pipeline
     - [Middleware]()
+    - [Authentication and Authorization](https://github.com/phougatv/phougatv/wiki/ASP.NET-%E2%80%90-Authentication-and-Authorization)
     - [MVC Filter Pipeline]()
 - EF Core
 - Databases
