@@ -13,7 +13,7 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
 - ASP.NET Core
   - HTTP Request Pipeline
     - [Middleware]()
-    - [Authentication and Authorization](https://github.com/phougatv/phougatv/wiki/ASP.NET-%E2%80%90-Authentication-and-Authorization)
+    - [ASP.NET Core Security Simplified: How Routing, Authentication, and Authorization Work Together](https://github.com/phougatv/phougatv/wiki/ASP.NET-Core-Security-Simplified:-How-Routing,-Authentication,-and-Authorization-Work-Together)
     - [CORS - Cross Origin Resource Sharing]()
     - [MVC Filter Pipeline]()
 - EF Core
