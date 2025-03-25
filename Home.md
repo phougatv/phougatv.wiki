@@ -11,9 +11,10 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
 - C# .NET
   - [Debug memory issues in production]()
 - ASP.NET Core
+  - Security
+    - [ASP.NET Core Security Simplified: How Routing, Authentication, and Authorization Work Together](https://github.com/phougatv/phougatv/wiki/ASP.NET-Core-Security-Simplified:-How-Routing,-Authentication,-and-Authorization-Work-Together)
   - HTTP Request Pipeline
     - [Middleware]()
-    - [ASP.NET Core Security Simplified: How Routing, Authentication, and Authorization Work Together](https://github.com/phougatv/phougatv/wiki/ASP.NET-Core-Security-Simplified:-How-Routing,-Authentication,-and-Authorization-Work-Together)
     - [CORS - Cross Origin Resource Sharing]()
     - [MVC Filter Pipeline]()
 - EF Core
