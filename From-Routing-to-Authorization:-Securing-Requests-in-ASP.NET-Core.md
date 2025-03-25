@@ -1,4 +1,29 @@
 ## 1. Introduction
+### 1.1 Purpose
+This blog post is a guide to understanding how ASP.NET Core keeps our application secure. It answers questions like:
+- How does the app know **where** an incoming request is going? (_Routing_)
+- How does it confirms **who** the user is? (_Authentication_)
+- How does it decide **what** the user is allowed to do? (_Authorization_)
+
+### 1.2 Scope
+We’ll cover three key parts of ASP.NET Core security:
+- **Routing:** How the app maps URLs to code (like finding a house using an address).
+- **Authentication:** How the app verifies user identities (like checking an ID card).
+- **Authorization:** How the app enforces rules like:
+  - **Roles:** _“Only admins can access this page.”_
+  - **Claims:** _“Users with a ‘SecurityClearance’ badge can view confidential data.”_
+  - **Policies:** _“Access is allowed only on weekdays.”_
+
+### 1.3 Example
+Imagine an employee trying to access a company’s payroll system:
+- **Routing:** The app directs the request to the `/payroll` endpoint.
+- **Authentication:** The app checks the employee’s login token (like a digital ID card).
+- **Authorization:** The app verifies:
+  - **Role:** Is the user an _HR Manager_?
+  - **Claim:** Do they have _SecurityClearance_?
+  - **Policy:** Is the request made during work hours?
+
+If all checks pass, access is granted. If not, the app blocks the request.
 
 ---
 
@@ -99,12 +124,7 @@ app.UseAuthentication();        // ← Adding Authentication middleware to the H
 app.Run();
 ```
 
->💡 In short, the job of `UseAuthentication`, is to authenticate the incoming request using the:
-> - Authentication Service,
-> - Authentication Scheme, and
-> - Authentication Handler
->
-> and if the authentication is successful, then set the request's `HttpContext.User` property.
+>💡 In short, the job of `UseAuthentication`, is to authenticate the incoming request using the `Authentication Service`, `Authentication Scheme`, and `Authentication Handler` and if the authentication is successful, then set the request's `HttpContext.User` property.
 
 We will now walk through the source code of [Authentication Middleware (`UseAuthentication`)](https://github.com/dotnet/aspnetcore/blob/df0c4597422b0e7592118cb9c7e40fa820d2ce0a/src/Security/Authentication/Core/src/AuthenticationMiddleware.cs#L40) and see what it does.
 
