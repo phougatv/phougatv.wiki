@@ -12,7 +12,7 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
   - [Debug memory issues in production]()
 - ASP.NET Core
   - Security
-    - [ASP.NET Core Request Processing via Routing, Authentication, and Authorization Middleware](https://github.com/phougatv/phougatv/wiki/ASP.NET-Core-Request-Processing-via-Routing,-Authentication,-and-Authorization-Middleware)
+    - [ASP.NET Core Request Processing: Routing, Authentication, and Authorization Middleware](https://github.com/phougatv/phougatv/wiki/ASP.NET-Core-Request-Processing:-Routing,-Authentication,-and-Authorization-Middleware)
   - HTTP Request Pipeline
     - [Middleware]()
     - [CORS - Cross Origin Resource Sharing]()
