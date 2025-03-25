@@ -169,7 +169,9 @@ if (defaultAuthenticate != null) {
 ---
 
 ## 4. Authorization
-
+### 4.1 Role-based authorization
+### 4.2 Claim-based authorization
+### 4.3 Policy-based authorization
 
 ## References
 - [Routing basics](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-9.0#routing-basics)
