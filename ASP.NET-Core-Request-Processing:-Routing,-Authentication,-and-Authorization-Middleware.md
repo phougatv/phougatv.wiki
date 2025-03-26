@@ -169,9 +169,122 @@ if (defaultAuthenticate != null) {
 ---
 
 ## 4. Authorization
+In previous parts of this post we observed that
+- Routing middleware stores the details of the endpoint, that will be accessed by the incoming request, in the `HttpContext` of the request.
+- Authentication middleware sets the value of `HttpContext.User` once the request is authenticated.
+
+In this part we will see how authorization middleware uses these details to authorize an incoming request. We will also see how `Roles` and `Claims` are assigned to the user and how `Policy` is used to combine multiple roles and/or claims to elevate the control. In this part we will use JWT token to demonstrate authorization.
+
 ### 4.1 Role-based authorization
+A **Role** is a named group representing a set of permissions. Users are assigned roles such as `"Admin"`, `"Manager"`, to control access to resources based on their responsibilities. Roles are a **coarse-grained** authorization mechanism. For example:
+- `Admin`: Full system access (e.g., manage users, delete data, change role for other users)
+- `Editor`: Modify (e.g., edit articles, publish posts)
+- `Viewer`: Read-only access (e.g. view articles or reports)
+
+During login process, when a user logs in using username/password, the roles for that user are set in the token generated after successful authentication. Consider `JwtTokenGenerator.cs`, a user-defined class:
+```csharp
+public static class JwtTokenGenerator
+{
+    public static String GenerateToken(User user)
+    {
+        var claims = new List<Claim>
+        {
+            new Claim(ClaimTypes.Name, username),
+            new Claim(ClaimTypes.Role, "Admin"),    // ← Add 'Admin' role claim
+            new Claim(ClaimTypes.Role, "Manager"),  // ← Add 'Manager' role claim
+        };
+
+        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        var token = new JwtSecurityToken(
+            issuer: "your-issuer",
+            audience: "your-audience",
+            claims: claims,
+            signingCredentials: creds
+        );
+
+        return new JwtSecurityTokenHandler().WriteToken(token);
+    }
+}
+```
+
+In `Program.cs` file we will set `RoleClaimType = ClaimTypes.Role`, since we are using JWT token.
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+// ------------------ Configure services ------------------
+
+// Authentication setup
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(
+        RoleClaimType = ClaimTypes.Role  // ← Map the "role" claim in the JWT to ClaimsPrincipal.Roles
+        //... set other properties
+    )
+
+// Authorization setup
+builder.Services
+    .AddAuthorization();
+
+var app = builder.Build();
+// ------------------ Configure HTTP request pipeline ------------------
+//app.UseAuthentication();        // ← Adding Authentication middleware to the HTTP request pipeline
+
+app.Run();
+```
+
+Now we will apply role-based authorization:
+```csharp
+[Authorize(Roles = "Admin")]    // Users must have 'Admin' role
+[HttpGet("salary-slip")]
+public IActionResult GetSalarySlip() => Ok("Accessible only by users with 'Admin' role");
+```
+
+For multiple roles (**logical OR**):
+```csharp
+[Authorize(Roles = "Admin,Manager")]    // Users must have either be 'Admin' or 'Manager' role
+```
+
+For multiple roles (**logical AND**):
+```csharp
+[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Auditor")]
+public IActionResult DeleteSalaryInfo() => Ok("Deleted");  // User must have both `Admin` and `Auditor` roles to access this endpoint.
+```
+
 ### 4.2 Claim-based authorization
+A Claim is key-value pair (e.g., Email: "alice@example.com") representing a user’s attribute. Claims enable fine-grained authorization by validating specific user properties. For example:
+- `DateOfBirth: "2000-01-01"` → Age verification.
+- `Department: "Finance"` → Department-specific access.
+- `EmailVerified: "true"` → Restrict unverified emails.
+
+Similar to role assignment, the claims are also set in the token when user successfully login in using the correct username/password. Consider `JwtTokenGenerator.cs`, a user-defined class:
+```csharp
+public static class JwtTokenGenerator
+{
+    public static String GenerateToken(User user)
+    {
+        // Add claims during token generation after successful authentication
+        var claims = new List<Claim>
+        {
+            new Claim(ClaimTypes.Email, "alice@example.com"),  // Adds claim → Email: "Finance"
+            new Claim("Department", "Finance"),    // Adds claim → Department: "Finance"
+            new Claim("EmailVerified", "true"),    // Adds claim → EmailVerified: "true"
+        };
+
+        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        var token = new JwtSecurityToken(
+            issuer: "your-issuer",
+            audience: "your-audience",
+            claims: claims,
+            signingCredentials: creds
+        );
+
+        return new JwtSecurityTokenHandler().WriteToken(token);
+    }
+}
+```
+
 ### 4.3 Policy-based authorization
+
 
 ## References
 - [Routing basics](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-9.0#routing-basics)
