@@ -86,7 +86,7 @@ var app = builder.Build();
 app.Run();
 ```
 
-- **`AddAuthentication(JwtBearerDefaults.AuthenticationScheme)`**
+- **`AddAuthentication(JwtBearerDefaults.AuthenticationScheme)`** is implemented in [`AuthenticationServiceCollectionExtensions`](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authentication/Core/src/AuthenticationServiceCollectionExtensions.cs#L42) class
   - It configures `JwtBearerDefaults.AuthenticationScheme` (`"Bearer"`) as the default scheme for the application.
   - Registers core authentication services into the dependency injection (DI) container, such as:
     - `IAuthenticationService`
@@ -123,8 +123,6 @@ app.UseAuthentication();        // ← Adding Authentication middleware to the H
 
 app.Run();
 ```
-
->💡 In short, the job of `UseAuthentication`, is to authenticate the incoming request using the `Authentication Service`, `Authentication Scheme`, and `Authentication Handler` and if the authentication is successful, then set the request's `HttpContext.User` property.
 
 We will now walk through the source code of [Authentication Middleware (`UseAuthentication`)](https://github.com/dotnet/aspnetcore/blob/df0c4597422b0e7592118cb9c7e40fa820d2ce0a/src/Security/Authentication/Core/src/AuthenticationMiddleware.cs#L40) and see what it does.
 
@@ -166,6 +164,8 @@ if (defaultAuthenticate != null) {
   - Invokes the handler's `AuthenticateAsync()` method to validate the credentials, such as JWT token, cookie etc.
 - `context.AuthenticateAsync()` returns [AuthenticationTicket](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.authenticationticket) objects representing the user's identity if authentication is successful.
 
+>💡 _In short, the job of_ `UseAuthentication`, _is to authenticate the incoming request using the_ `Authentication Service`, `Authentication Scheme`, _and_ `Authentication Handler` _and if the authentication is successful, then set the request's_ `HttpContext.User` _property_.
+
 ---
 
 ## 4. Authorization
@@ -181,7 +181,8 @@ A **Role** is a named group representing a set of permissions. Users are assigne
 - `Editor`: Modify (e.g., edit articles, publish posts)
 - `Viewer`: Read-only access (e.g. view articles or reports)
 
-During login process, when a user logs in using username/password, the roles for that user are set in the token generated after successful authentication. Consider `JwtTokenGenerator.cs`, a user-defined class:
+During login process, when a user logs in using username/password, the roles for that user are embedded in the token generated after successful authentication.
+#### 4.1.1 Using `JwtTokenGenerator.cs`, a user-defined class to generate JWT tokens:
 ```csharp
 public static class JwtTokenGenerator
 {
@@ -207,7 +208,7 @@ public static class JwtTokenGenerator
 }
 ```
 
-In `Program.cs` file we will set `RoleClaimType = ClaimTypes.Role`, since we are using JWT token.
+#### 4.1.2 In `Program` class set `RoleClaimType = ClaimTypes.Role`, since we are using JWT token.
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 // ------------------ Configure services ------------------
@@ -231,27 +232,28 @@ var app = builder.Build();
 app.Run();
 ```
 
-Now we will apply role-based authorization:
-```csharp
-[Authorize(Roles = "Admin")]    // Users must have 'Admin' role
-[HttpGet("salary-slip")]
-public IActionResult GetSalarySlip() => Ok("Accessible only by users with 'Admin' role");
-```
+#### 4.1.3 Apply role-based authorization:
+- Applying `Admin` role to the API:
+  ```csharp
+  [Authorize(Roles = "Admin")]    // Users must have 'Admin' role
+  [HttpGet("salary-slip")]
+  public IActionResult GetSalarySlip() => Ok("Accessible only by users with 'Admin' role");
+  ```
 
-For multiple roles (**logical OR**):
-```csharp
-[Authorize(Roles = "Admin,Manager")]    // Users must have either be 'Admin' or 'Manager' role
-```
+- **Logical OR**, user is only authorized to access the API when it has at least one role:
+  ```csharp
+  [Authorize(Roles = "Admin,Manager")]    // Users must either be 'Admin' or 'Manager'
+  ```
 
-For multiple roles (**logical AND**):
-```csharp
-[Authorize(Roles = "Admin")]
-[Authorize(Roles = "Auditor")]
-public IActionResult DeleteSalaryInfo() => Ok("Deleted");  // User must have both `Admin` and `Auditor` roles to access this endpoint.
-```
+- **Logical AND**, user is only authorized to access the API when it has all the roles:
+  ```csharp
+  [Authorize(Roles = "Admin")]
+  [Authorize(Roles = "Auditor")]
+  public IActionResult DeleteSalaryInfo() => Ok("Deleted");  // User must have both `Admin` and `Auditor` roles to access this endpoint.
+  ```
 
 ### 4.2 Claim-based authorization
-A Claim is key-value pair (e.g., Email: "alice@example.com") representing a user’s attribute. Claims enable fine-grained authorization by validating specific user properties. For example:
+A Claim is key-value pair (e.g., Email: "alice@example.com") representing a user’s attribute. Claims enable **fine-grained** authorization by validating specific user properties. For example:
 - `DateOfBirth: "2000-01-01"` → Age verification.
 - `Department: "Finance"` → Department-specific access.
 - `EmailVerified: "true"` → Restrict unverified emails.
@@ -282,6 +284,8 @@ public static class JwtTokenGenerator
     }
 }
 ```
+
+
 
 ### 4.3 Policy-based authorization
 
