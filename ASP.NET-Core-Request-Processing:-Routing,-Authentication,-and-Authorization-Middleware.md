@@ -104,7 +104,7 @@ app.Run();
   - Registers the `CookieAuthenticationHandler` under the `"Cookie"` scheme.
   - Maps settings from the `"CookieSettings"` configuration section to `CookieAuthenticationOptions` object.
 
-### 3.2 Adding authentication middleware to the HTTP pipeline in `Program.cs`
+### 3.2 Add authentication middleware to the HTTP pipeline in `Program.cs`
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 // ------------------ Configure services ------------------
@@ -124,44 +124,43 @@ app.Run();
 ```
 
 We will now walk through the source code of [Authentication Middleware (`UseAuthentication`)](https://github.com/dotnet/aspnetcore/blob/df0c4597422b0e7592118cb9c7e40fa820d2ce0a/src/Security/Authentication/Core/src/AuthenticationMiddleware.cs#L40) and see what it does.
+- **Tracks original request path**
+  The middleware initializes the `IAuthenticationFeature` on the `HttpContext` to track the original request path. This is used for redirects (e.g., returning to the original URL after login).
+  ```csharp
+  context.Features.Set<IAuthenticationFeature>(new AuthenticationFeature {
+      OriginalPath = context.Request.Path,
+      OriginalPathBase = context.Request.PathBase
+  });
+ ```
 
-#### 3.2.1 Tracks original request path
-The middleware initializes the `IAuthenticationFeature` on the `HttpContext` to track the original request path. This is used for redirects (e.g., returning to the original URL after login).
-```csharp
-context.Features.Set<IAuthenticationFeature>(new AuthenticationFeature {
-    OriginalPath = context.Request.Path,
-    OriginalPathBase = context.Request.PathBase
-});
-```
+- **Check for request-handling schemes**
+  The middleware checks if any registered schemes implement `IAuthenticationRequestHandler`. These handlers can _short-circuit the pipeline_ (e.g., redirect to a login page or handle OAuth callbacks).
+  ```csharp
+  var handlers = context.RequestServices.GetRequiredService<IAuthenticationHandlerProvider>();
+  foreach (var scheme in await Schemes.GetRequestHandlerSchemesAsync()) {
+      var handler = await handlers.GetHandlerAsync(context, scheme.Name) as IAuthenticationRequestHandler;
+      if (handler != null && await handler.HandleRequestAsync()) {
+          return; // Stop processing (e.g., redirect to login)
+      }
+  }
+  ```
 
-#### 3.2.2 Check for request-handling schemes
-The middleware checks if any registered schemes implement `IAuthenticationRequestHandler`. These handlers can _short-circuit the pipeline_ (e.g., redirect to a login page or handle OAuth callbacks).
-```csharp
-var handlers = context.RequestServices.GetRequiredService<IAuthenticationHandlerProvider>();
-foreach (var scheme in await Schemes.GetRequestHandlerSchemesAsync()) {
-    var handler = await handlers.GetHandlerAsync(context, scheme.Name) as IAuthenticationRequestHandler;
-    if (handler != null && await handler.HandleRequestAsync()) {
-        return; // Stop processing (e.g., redirect to login)
-    }
-}
-```
-
-#### 3.2.3 Authenticates using the default scheme
-If no handler short-circuits the request, the middleware uses the _default authentication scheme_ (e.g., `"Bearer"`) to authenticate the request:
-```csharp
-var defaultAuthenticate = await Schemes.GetDefaultAuthenticateSchemeAsync();
-if (defaultAuthenticate != null) {
-    // Use IAuthenticationService to authenticate the request
-    var result = await context.AuthenticateAsync(defaultAuthenticate.Name);
-    if (result?.Principal != null) {
-        context.User = result.Principal; // ← Set the authenticated user
-    }
-}
-```
-- `context.AuthenticateAsync()` internally uses `IAuthenticationService`, which:
-  - Resolves the handler for the scheme such as, `JwtBearerHandler` for `"Bearer"` scheme.
-  - Invokes the handler's `AuthenticateAsync()` method to validate the credentials, such as JWT token, cookie etc.
-- `context.AuthenticateAsync()` returns [AuthenticationTicket](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.authenticationticket) objects representing the user's identity if authentication is successful.
+- **Authenticates using the default scheme**
+  If no handler short-circuits the request, the middleware uses the _default authentication scheme_ (e.g., `"Bearer"`) to authenticate the request:
+  ```csharp
+  var defaultAuthenticate = await Schemes.GetDefaultAuthenticateSchemeAsync();
+  if (defaultAuthenticate != null) {
+      // Use IAuthenticationService to authenticate the request
+      var result = await context.AuthenticateAsync(defaultAuthenticate.Name);
+      if (result?.Principal != null) {
+          context.User = result.Principal; // ← Set the authenticated user
+      }
+  }
+  ```
+  - `context.AuthenticateAsync()` internally uses `IAuthenticationService`, which:
+    - Resolves the handler for the scheme such as, `JwtBearerHandler` for `"Bearer"` scheme.
+    - Invokes the handler's `AuthenticateAsync()` method to validate the credentials, such as JWT token, cookie etc.
+  - `context.AuthenticateAsync()` returns [AuthenticationTicket](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.authenticationticket) objects representing the user's identity if authentication is successful.
 
 >💡 _In short, the job of_ `UseAuthentication`, _is to authenticate the incoming request using the_ `Authentication Service`, `Authentication Scheme`, _and_ `Authentication Handler` _and if the authentication is successful, then set the request's_ `HttpContext.User` _property_.
 
