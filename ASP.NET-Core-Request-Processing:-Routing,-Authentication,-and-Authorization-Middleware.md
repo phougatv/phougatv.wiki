@@ -67,7 +67,7 @@ As per MSDN:
 >   - Construct [AuthenticationTicket](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.authenticationticket) objects representing the user's identity if authentication is successful.
 >   - Return 'no result' or 'failure' if authentication is unsuccessful.
 
-### 3.1 Adding authentication service to the container
+### 3.1 Add authentication service to the container
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 // ------------------ Configure services ------------------
@@ -85,7 +85,7 @@ var app = builder.Build();
 app.Run();
 ```
 
-- **`AddAuthentication(JwtBearerDefaults.AuthenticationScheme)`** is implemented in [`AuthenticationServiceCollectionExtensions`](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authentication/Core/src/AuthenticationServiceCollectionExtensions.cs#L42) class
+- `AddAuthentication(JwtBearerDefaults.AuthenticationScheme)` is implemented in [`AuthenticationServiceCollectionExtensions`](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authentication/Core/src/AuthenticationServiceCollectionExtensions.cs#L42) class
   - It configures `JwtBearerDefaults.AuthenticationScheme` (`"Bearer"`) as the default scheme for the application.
   - Registers core authentication services into the dependency injection (DI) container, such as:
     - `IAuthenticationService`
