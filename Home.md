@@ -25,5 +25,4 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
   - NoSQL
     - Azure CosmosDB
     - MongoDB
-- [Applications Development](https://github.com/phougatv/phougatv/wiki/Applications-Development)
 - [External Links](https://github.com/phougatv/phougatv/wiki/External-Links)
