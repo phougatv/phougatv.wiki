@@ -134,6 +134,7 @@ We will now walk through the source code of [Authentication Middleware (`UseAuth
  ```
 
 - **Check for request-handling schemes.** The middleware checks if any registered schemes implement `IAuthenticationRequestHandler`. These handlers can _short-circuit the pipeline_ (e.g., redirect to a login page or handle OAuth callbacks).
+
   ```csharp
   var handlers = context.RequestServices.GetRequiredService<IAuthenticationHandlerProvider>();
   foreach (var scheme in await Schemes.GetRequestHandlerSchemesAsync()) {
