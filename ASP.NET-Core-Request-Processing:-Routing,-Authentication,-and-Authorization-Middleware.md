@@ -6,7 +6,7 @@ This blog post is a guide to understanding how ASP.NET Core keeps our applicatio
 - How does it decide **what** the user is allowed to do? (_Authorization_)
 
 ### 1.2 Scope
-We’ll cover three key parts of ASP.NET Core security:
+We’ll try to explain three key parts of ASP.NET Core security work together:
 - **Routing:** How the app maps URLs to code (like finding a house using an address).
 - **Authentication:** How the app verifies user identities (like checking an ID card).
 - **Authorization:** How the app enforces rules like:
@@ -28,28 +28,27 @@ If all checks pass, access is granted. If not, the app blocks the request.
 ---
 
 ## 2. Routing
-### 2.1 Configuring Routing middleware in the HTTP request pipeline in `Program.cs`
-```csharp
-var builder = WebApplication.CreateBuilder(args);
-// ------------------ Configure services ------------------
-// Services left out for simplicity
+- Adding routing middleware in the HTTP request pipeline in `Program.cs`
+  ```csharp
+  var builder = WebApplication.CreateBuilder(args);
+  // ------------------ Configure services ------------------
+  // Services left out for simplicity
 
-var app = builder.Build();
-// ------------------ Configure HTTP request pipeline ------------------
+  var app = builder.Build();
+  // ------------------ Configure HTTP request pipeline ------------------
 
-app.UseRouting();        // ← Adding Routing middleware to the HTTP request pipeline
-```
-### 2.2 What happens under the hood
-When the request reaches the routing middleware (`UseRouting()`), it begins processing the request by:
-- **Matching the request to an endpoint:**
-  - The middleware checks the request's URL path and HTTP method against all registered endpoints.
-  - It validates route constraints (e.g., `{id:int}`) and discard routes with invalid constraints.
-- **Extracting route values:**
-  - Upon successful matching, parameters are parsed and stored as route values.
-- **Attaching data to the request:**
-  - The middleware stores 2 key pieces of information to [request feature](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/request-features?view=aspnetcore-9.0) on the request's `HttpContext`:
-  - **Matched endpoint**, accessed via `HttpContext.GetEndpoint()`.
-  - **Route values**, accessed via `HttpContext.Request.RouteValues`.
+  app.UseRouting();        // ← Adding Routing middleware to the HTTP request pipeline
+  ```
+- When the request reaches the routing middleware (`UseRouting()`), it begins processing the request by:
+  - **Matching the request to an endpoint:**
+    - The middleware checks the request's URL path and HTTP method against all registered endpoints.
+    - It validates route constraints (e.g., `{id:int}`) and discard routes with invalid constraints.
+  - **Extracting route values:**
+    - Upon successful matching, parameters are parsed and stored as route values.
+  - **Attaching data to the request:**
+    - The middleware stores 2 key pieces of information to [request feature](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/request-features?view=aspnetcore-9.0) on the request's `HttpContext`:
+    - **Matched endpoint**, accessed via `HttpContext.GetEndpoint()`.
+    - **Route values**, accessed via `HttpContext.Request.RouteValues`.
 
 ---
 
@@ -284,8 +283,6 @@ public static class JwtTokenGenerator
     }
 }
 ```
-
-
 
 ### 4.3 Policy-based authorization
 
