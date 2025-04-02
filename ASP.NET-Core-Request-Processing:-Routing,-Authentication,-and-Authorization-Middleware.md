@@ -67,6 +67,9 @@ As per MSDN:
 >   - Construct [AuthenticationTicket](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.authenticationticket) objects representing the user's identity if authentication is successful.
 >   - Return 'no result' or 'failure' if authentication is unsuccessful.
 
+In short
+>💡 _The job of_ `UseAuthentication`, _is to authenticate the incoming request using the_ `Authentication Service`, `Authentication Scheme`, _and_ `Authentication Handler` _and if the authentication is successful, then set the request's_ `HttpContext.User` _property_.
+
 ### 3.1 Add authentication service to the container
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -124,8 +127,7 @@ app.Run();
 ```
 
 We will now walk through the source code of [Authentication Middleware (`UseAuthentication`)](https://github.com/dotnet/aspnetcore/blob/df0c4597422b0e7592118cb9c7e40fa820d2ce0a/src/Security/Authentication/Core/src/AuthenticationMiddleware.cs#L40) and see what it does.
-- **Tracks original request path**
-  The middleware initializes the `IAuthenticationFeature` on the `HttpContext` to track the original request path. This is used for redirects (e.g., returning to the original URL after login).
+- **Tracks original request path:** The middleware initializes the `IAuthenticationFeature` on the `HttpContext` to track the original request path. This is used for redirects (e.g., returning to the original URL after login).
   ```csharp
   context.Features.Set<IAuthenticationFeature>(new AuthenticationFeature {
       OriginalPath = context.Request.Path,
@@ -133,8 +135,7 @@ We will now walk through the source code of [Authentication Middleware (`UseAuth
   });
   ```
 
-- **Check for request-handling schemes.** The middleware checks if any registered schemes implement `IAuthenticationRequestHandler`. These handlers can _short-circuit the pipeline_ (e.g., redirect to a login page or handle OAuth callbacks).
-
+- **Check for request-handling schemes:** The middleware checks if any registered schemes implement `IAuthenticationRequestHandler`. These handlers can _short-circuit the pipeline_ (e.g., redirect to a login page or handle OAuth callbacks).
   ```csharp
   var handlers = context.RequestServices.GetRequiredService<IAuthenticationHandlerProvider>();
   foreach (var scheme in await Schemes.GetRequestHandlerSchemesAsync()) {
@@ -161,8 +162,6 @@ We will now walk through the source code of [Authentication Middleware (`UseAuth
     - Resolves the handler for the scheme such as, `JwtBearerHandler` for `"Bearer"` scheme.
     - Invokes the handler's `AuthenticateAsync()` method to validate the credentials, such as JWT token, cookie etc.
   - `context.AuthenticateAsync()` returns [AuthenticationTicket](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.authenticationticket) objects representing the user's identity if authentication is successful.
-
->💡 _In short, the job of_ `UseAuthentication`, _is to authenticate the incoming request using the_ `Authentication Service`, `Authentication Scheme`, _and_ `Authentication Handler` _and if the authentication is successful, then set the request's_ `HttpContext.User` _property_.
 
 ---
 
@@ -256,32 +255,57 @@ A Claim is key-value pair (e.g., Email: "alice@example.com") representing a user
 - `Department: "Finance"` → Department-specific access.
 - `EmailVerified: "true"` → Restrict unverified emails.
 
-Similar to role assignment, the claims are also set in the token when user successfully login in using the correct username/password. Consider `JwtTokenGenerator.cs`, a user-defined class:
-```csharp
-public static class JwtTokenGenerator
-{
-    public static String GenerateToken(User user)
-    {
-        // Add claims during token generation after successful authentication
-        var claims = new List<Claim>
-        {
-            new Claim(ClaimTypes.Email, "alice@example.com"),  // Adds claim → Email: "Finance"
-            new Claim("Department", "Finance"),    // Adds claim → Department: "Finance"
-            new Claim("EmailVerified", "true"),    // Adds claim → EmailVerified: "true"
-        };
+Similar to role assignment, the claims are also set in the token when user successfully login in using the correct username/password.
+- **Add claims during login:** Claims are added to the user's identity when they log in.
+  ```csharp
+  [HttpPost("login")]
+  public IActionResult Login([FromBody] LoginRequest request)
+  {
+      // Validate user credentials
+      var user = _userService.Authenticate(request.Email, request.Password);
+      if (user == null) return Unauthorized();
 
-        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-        var token = new JwtSecurityToken(
-            issuer: "your-issuer",
-            audience: "your-audience",
-            claims: claims,
-            signingCredentials: creds
-        );
+      // Create claims (including roles and custom claims)
+      var claims = new List<Claim>
+      {
+          new Claim(ClaimTypes.Email, user.Email),
+          new Claim("Department", user.Department),  // Custom claim
+          new Claim(ClaimTypes.Role, "Editor")       // Role claim
+      };
 
-        return new JwtSecurityTokenHandler().WriteToken(token);
-    }
-}
-```
+      // Generate JWT token with claims
+      var token = new JwtSecurityToken(
+          issuer: _config["Jwt:Issuer"],
+          audience: _config["Jwt:Audience"],
+          claims: claims,
+          signingCredentials: /* ... */
+      );
+
+      return Ok(new { Token = new JwtSecurityTokenHandler().WriteToken(token) });
+  }
+  ```
+- **Define a policy requiring the claim:** In `Program.cs`, define a policy that checks for the `Department` claim:
+  ```csharp
+  builder.Services.AddAuthorization(options =>
+  {
+      options.AddPolicy("FinanceOnly", policy =>
+          policy.RequireClaim("Department", "Finance"));    // Requires Department = Finance
+
+      // Combine claims and roles
+      options.AddPolicy("FinanceEditor", policy =>
+          policy.RequireClaim("Department", "Finance")
+                .RequireRole("Editor"));
+  });
+  ```
+- **Apply the policy to an endpoint:** Use the policy in the `[Authorize]` attribute.
+  ```csharp
+  [Authorize(Policy = "FinanceOnly")]
+  public IActionResult FinanceDashboard()
+  {
+      // Only accessible if the user has the "Department = Finance" claim
+      return Ok();
+  }
+  ```
 
 ### 4.3 Policy-based authorization
 
