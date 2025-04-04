@@ -53,6 +53,8 @@ If all checks pass, access is granted. If not, the app blocks the request.
 ---
 
 ## 3. Authentication
+In short, the job of `UseAuthentication`, is to authenticate the incoming request using the `Authentication Service`, `Authentication Scheme`, and `Authentication Handler` and if the authentication is successful, then set the request's `HttpContext.User` property.
+
 As per MSDN:
 > _Authentication is the process of determining a user's identity_.
 > - Authentication Service, `IAuthenticationService`, uses registered authentication handlers to complete authentication-related actions, such as:
@@ -67,13 +69,10 @@ As per MSDN:
 >   - Construct [AuthenticationTicket](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.authenticationticket) objects representing the user's identity if authentication is successful.
 >   - Return 'no result' or 'failure' if authentication is unsuccessful.
 
-In short
->💡 _The job of_ `UseAuthentication`, _is to authenticate the incoming request using the_ `Authentication Service`, `Authentication Scheme`, _and_ `Authentication Handler` _and if the authentication is successful, then set the request's_ `HttpContext.User` _property_.
-
 ### 3.1 Add authentication service to the container
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
-// ------------------ Configure services ------------------
+// -------------- Configure services into the container -------------
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme,
@@ -82,7 +81,7 @@ builder.Services
         options => builder.Configuration.Bind("CookieSettings", options));
 
 var app = builder.Build();
-// ------------------ Configure HTTP request pipeline ------------------
+// -------------- Configure HTTP request pipeline ---------------
 //app.UseAuthentication();        // ← Adding Authentication middleware to the HTTP request pipeline
 
 app.Run();
