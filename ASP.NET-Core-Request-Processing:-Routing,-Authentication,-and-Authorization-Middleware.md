@@ -28,32 +28,50 @@ If all checks pass, access is granted. If not, the app blocks the request.
 ---
 
 ## 2. Routing
-- Adding routing middleware in the HTTP request pipeline in `Program.cs`
-  ```csharp
-  var builder = WebApplication.CreateBuilder(args);
-  // ------------------ Configure services ------------------
-  // Services left out for simplicity
+The routing middleware (`UseRouting`) directs incoming requests to the correct endpoint, e.g., a controller's action method or minimal API. It is added to the HTTP request pipeline in `Program.cs`.
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+// registration of service to the DI container is left out for simplicity
 
-  var app = builder.Build();
-  // ------------------ Configure HTTP request pipeline ------------------
+var app = builder.Build();
+app.UseRouting();        // ← Routing middleware
+app.Run();
+```
 
-  app.UseRouting();        // ← Adding Routing middleware to the HTTP request pipeline
-  ```
-- When the request reaches the routing middleware (`UseRouting()`), it begins processing the request by:
-  - **Matching the request to an endpoint:**
-    - The middleware checks the request's URL path and HTTP method against all registered endpoints.
-    - It validates route constraints (e.g., `{id:int}`) and discard routes with invalid constraints.
-  - **Extracting route values:**
-    - Upon successful matching, parameters are parsed and stored as route values.
-  - **Attaching data to the request:**
-    - The middleware stores 2 key pieces of information to [request feature](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/request-features?view=aspnetcore-9.0) on the request's `HttpContext`:
-    - **Matched endpoint**, accessed via `HttpContext.GetEndpoint()`.
-    - **Route values**, accessed via `HttpContext.Request.RouteValues`.
+### 2.a How routing works
+When a request arrives, the routing middleware:
+- **Matches the request URL to an endpoint:**
+  - It casts a wide net, gathering all potentially matching registered endpoints and their route templates. For an incoming request with route `/users/list`, the following registered routes will be matched: `/users/list`, `/users/{id:int}`, and `/users/{name}`
+  - Applies route constraints to filter out invalid matches.
+    - `/users/list`: Remains ✅.
+    - `/users/{id:int}`: Rejected ❌, because "list" isn't an integer.
+    - `/users/{name}`: Remains ✅, because "list" is a valid string.
+  - Selects the best match based on the precedence rules, in this case literal routes like `/users/list` are prioritized over parameterized routes like `/users/{name}`.
+- **Attaches data to the `HttpContext`:** It stores the _matched-endpoint_ and _route-values_ in the request's `HttpContext` for later use.
+  - **Matched endpoint**, accessed via `HttpContext.GetEndpoint()`.
+  - **Route values**, accessed via `HttpContext.Request.RouteValues["route_key"]`.
+
+As per MSDN and for people looking for more technical explanation:
+> The routing middleware (`UseRouting`) **matches the request URL to an endpoint**. The URL matching occurs in phases and each phase returns a collection of matches, which is narrowed down further by the next phase.
+> - _First phase_ processes the URL path against the set of endpoints and their route templates, collecting all of the matches.
+> - _Second phase_ takes the preceding list and removes matches that fail with route constraints applied.
+> - _Third phase_ takes the preceding list and removes matches that fail the set of [MatcherPolicy](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.routing.matcherpolicy) instances.
+> - _Fourth phase_ uses the [EndpointSelector](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.routing.matching.endpointselector) to make a final decision from the preceding list.
+
+Here is the visual flow of the request
+```
+🌐 Request → 🗺️ URL Matching → 🔍 Constraint Checks → ✅ Endpoint Selection → 📌 Attach to HttpContext
+```
+
+### 2.b Learn more
+- [Routing basics](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing#routing-basics)
+- [Best URL matching](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing#urlm)
+- [Route template precedence and endpoint selection order](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing#route-template-precedence-and-endpoint-selection-order)
 
 ---
 
 ## 3. Authentication
-In short, the job of `UseAuthentication`, is to authenticate the incoming request using the `Authentication Service`, `Authentication Scheme`, and `Authentication Handler` and if the authentication is successful, then set the request's `HttpContext.User` property.
+In short, the job of authentication middleware (`UseAuthentication`), is to authenticate the incoming request using the `Authentication Service`, `Authentication Scheme`, and `Authentication Handler`. If the authentication is successful, then set the request's `HttpContext.User` property.
 
 As per MSDN:
 > _Authentication is the process of determining a user's identity_.
