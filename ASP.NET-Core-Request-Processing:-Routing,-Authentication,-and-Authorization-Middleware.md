@@ -58,7 +58,7 @@ As per MSDN and for people looking for more technical explanation:
 > - _Third phase_ takes the preceding list and removes matches that fail the set of [MatcherPolicy](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.routing.matcherpolicy) instances.
 > - _Fourth phase_ uses the [EndpointSelector](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.routing.matching.endpointselector) to make a final decision from the preceding list.
 
-Here is the visual flow of the request
+Here is the visual flow of the request within the routing middleware:
 ```
 🌐 Request → 🗺️ URL Matching → 🔍 Constraint Checks → ✅ Endpoint Selection → 📌 Attach to HttpContext
 ```
