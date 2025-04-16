@@ -1,6 +1,8 @@
 ## Welcome to My Wiki
 Welcome to my wiki! This is a collection of my work, including blog posts, personal projects, my CV, and more. Read about my experiences, thoughts on software development, and insights into various topics.
 
+- [Book shelf](https://github.com/phougatv/phougatv/wiki/Bookshelf)
+- [Paper shelf](https://github.com/phougatv/phougatv/wiki/Papershelf)
 - [System Design](https://github.com/phougatv/phougatv/wiki/System-Design)
 - [Data Structures and Algorithms](https://github.com/phougatv/phougatv/wiki/Data-Structures-and-Algorithms)
 - Design Principles
