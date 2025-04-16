@@ -4,6 +4,12 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
 - [System Design](https://github.com/phougatv/phougatv/wiki/System-Design)
 - [Data Structures and Algorithms](https://github.com/phougatv/phougatv/wiki/Data-Structures-and-Algorithms)
 - [Design Principles](https://github.com/phougatv/phougatv/wiki/Design-Principles)
+  - S.O.L.I.D.
+    - [Single Responsibility Principle](https://github.com/phougatv/phougatv/wiki/Single-Responsibility-Principle)
+    - [Open-Closed Principle](https://github.com/phougatv/phougatv/wiki/Open%E2%80%90Closed-Principle)
+    - [Liskov's Substitution Principle](https://github.com/phougatv/phougatv/wiki/Liskov's-Substitution-Principle)
+    - [Interface Segregation Principle](https://github.com/phougatv/phougatv/wiki/Interface-Segregation-Principle)
+    - [Dependency Inversion Principle](https://github.com/phougatv/phougatv/wiki/Dependency-Inversion-Principle)
 - Design Patterns
   - [Creational](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Creational)
   - [Behavioral](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Behavioral)
