@@ -3,7 +3,7 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
 
 - [System Design](https://github.com/phougatv/phougatv/wiki/System-Design)
 - [Data Structures and Algorithms](https://github.com/phougatv/phougatv/wiki/Data-Structures-and-Algorithms)
-- [Design Principles](https://github.com/phougatv/phougatv/wiki/Design-Principles)
+- Design Principles
   - S.O.L.I.D.
     - [Single Responsibility Principle](https://github.com/phougatv/phougatv/wiki/Single-Responsibility-Principle)
     - [Open-Closed Principle](https://github.com/phougatv/phougatv/wiki/Open%E2%80%90Closed-Principle)
