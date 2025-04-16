@@ -12,11 +12,9 @@
 - [System Design Interview - An Insider's Guide: Volume 1](https://www.goodreads.com/book/show/54109255-system-design-interview-an-insider-s-guide) by Alex Xu and Sahn Lam
 - [System Design Interview - An Insider's Guide: Volume 2](https://www.goodreads.com/book/show/60631342-system-design-interview-an-insider-s-guide) by Alex Xu and Sahn Lam -->
 
-## Professional Growth
+## Personal Growth
+- Awaken the Giant Within by Tony Robbins
 - Deep Work by Cal Newport
 - Atomic Habits by James Clear
 - The 7 Habits of Highly Effective People by Stephen R. Covey
 - Those Who Live Without Discipline Die Without Honor
-
-## Personal Growth
-- Awaken the Giant Within by Tony Robbins
