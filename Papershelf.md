@@ -22,3 +22,5 @@
     - [Part 3: Using Triggers on Schemaless](https://www.uber.com/en-IN/blog/schemaless-part-three-datastore-triggers/)
   - [Evolving Schemaless into a Distributed SQL Database](https://www.uber.com/en-IN/blog/schemaless-sql-database/)
 - [Attribute-Based Access Control](https://www.uber.com/en-IN/blog/attribute-based-access-control-at-uber/)
+- [Uber’s Real-Time Document Check](https://www.uber.com/en-IN/blog/ubers-real-time-document-check/)
+- [DeepETA: How Uber Predicts Arrival Times Using Deep Learning](https://www.uber.com/en-IN/blog/deepeta-how-uber-predicts-arrival-times/)
