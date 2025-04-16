@@ -15,3 +15,7 @@
 ## Thoughtworks
 
 ## Uber
+- Schemaless
+  - [Part 1: Designing Schemaless](https://www.uber.com/en-IN/blog/schemaless-part-one-mysql-datastore/)
+  - [Part 2: The Architecture of Schemaless](https://www.uber.com/en-IN/blog/schemaless-part-two-architecture/)
+  - [Part 3: Using Triggers on Schemaless](https://www.uber.com/en-IN/blog/schemaless-part-three-datastore-triggers/)
