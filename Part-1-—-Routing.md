@@ -18,15 +18,16 @@ app.Run();
 ## 2. How routing works
 When a request arrives, the routing middleware executes these phases:
 - **URL matching:**
-    - Gathers all endpoints with templates that potentially match the request path. Example, for an incoming request with route `/users/list`, the following registered routes will be matched: `/users/list`, `/users/{id:int}`, and `/users/{name}`
-    - Applies route constraints to filter out invalid matches.
-        - `/users/list`: Remains ✅.
-        - `/users/{id:int}`: Rejected ❌, because "list" isn't an integer.
-        - `/users/{name}`: Remains ✅, because "list" is a valid string.
-    - Selects the best match based on the precedence rules, in this case literal routes like `/users/list` are prioritized over parameterized routes like `/users/{name}`.
+  - _Gathers all endpoints with templates that potentially match the request path_. Example, for an incoming request with route `/users/list`, the following registered routes will be matched: `/users/list`, `/users/{id:int}`, and `/users/{name}`
+  - _Applies route constraints to filter out invalid matches_.
+    - `/users/list`: Remains ✅.
+    - `/users/{id:int}`: Rejected ❌, because "list" isn't an integer.
+    - `/users/{name}`: Remains ✅, because "list" is a valid string.
+  - _Selects the best match based on the precedence rules_, in this case literal routes like `/users/list` are prioritized over parameterized routes like `/users/{name}`.
 - **Attaches data to the `HttpContext`:** It stores the matched-endpoint and route-values in the request's `HttpContext` for later use.
-    - Matched endpoint, accessed via `HttpContext.GetEndpoint()`.
-    - Route values, accessed via `HttpContext.Request.RouteValues["route_key"]`.
+  - Matched endpoint, accessed via `HttpContext.GetEndpoint()`.
+  - Route values, accessed via `HttpContext.Request.RouteValues["route_key"]`.
+  - Metadata: Authorization policies (`[Authorize]`), CORS rules, etc. are attached to the endpoint.
 
 As per MSDN:
 > The routing middleware (`UseRouting`) _matches the request URL to an endpoint_. The URL matching occurs in phases and each phase returns a collection of matches, which is narrowed down further by the next phase.
@@ -62,7 +63,11 @@ public class SalaryController
   public IActionResult GetSalarySlip() => Ok("Get");
 }
 ```
-Routing attaches all attributes (`[Authorize(Roles = "Employee")]`, `[AllowAnonymous]`) as the metadata to the endpoint (`controller/action-method`). This metadata is then used by authorization middleware to authorize the request.
+Routing attaches all attributes (`[Authorize(Roles = "Employee")]`, `[AllowAnonymous]`) as the metadata to the endpoint (`controller/action-method`). This metadata is then used by authorization middleware to authorize the request. That's why order matters:
+```csharp
+app.UseRouting();  
+app.UseAuthorization();  // ← Reads endpoint metadata set by routing
+```
 
 ## 4. Learn more
 - [Routing basics](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing#routing-basics)
