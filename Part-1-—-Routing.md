@@ -1,5 +1,10 @@
 ## 1. Role of routing
-The routing middleware (`UseRouting`) has 2 main jobs directs incoming requests to the correct endpoint, e.g., a controller's action method or minimal API. It is added to the HTTP request pipeline in `Program` class.
+The routing middleware (`UseRouting`) does the following 2 jobs,
+- 
+
+
+
+directs incoming requests to the correct endpoint, e.g., a controller's action method or minimal API. It is added to the HTTP request pipeline in `Program` class.
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 // ---------- Configure services to the container ----------
