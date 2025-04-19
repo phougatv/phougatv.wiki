@@ -21,9 +21,9 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
 - ASP.NET Core
   - Security
     - [ASP.NET Core Request Processing: Routing, Authentication, and Authorization Middleware](https://github.com/phougatv/phougatv/wiki/ASP.NET-Core-Request-Processing:-Routing,-Authentication,-and-Authorization-Middleware)
-      - [Part 1—Routing]()
-      - [Part 2—Authentication](https://github.com/phougatv/phougatv/wiki/Part-2-%E2%80%94-Authentication)
-      - [Part 3—Authorization]()
+      - [Part 1 — Routing]()
+      - [Part 2 — Authentication](https://github.com/phougatv/phougatv/wiki/Part-2-%E2%80%94-Authentication)
+      - [Part 3 — Authorization]()
   - HTTP Request Pipeline
     - [Middleware]()
     - [CORS - Cross Origin Resource Sharing]()
