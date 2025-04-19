@@ -1,9 +1,11 @@
-## 1. Role of Authentication
+## 1. Role of authentication
 The authentication works in 2 parts,
-- First we use `AddAuthentication` extension method, in the `Startup` class, to add default schemes for various authentication actions (e.g., `Authenticate`, `Challenge`, `Forbid`, etc.) and core authentication services to the DI container.
-- Second we add the authentication middleware by using `UseAuthentication`. The middleware is invoked for every incoming request and its role is to establish identity for an incoming request. Once the identity is established, it sets the `HttpContext.User` property to a `ClaimsPrincipal` object representing the authenticated user.
+- First, we use `AddAuthentication` extension method, in the `Startup` class which,
+  - adds default schemes for various authentication actions (e.g., `Authenticate`, `Challenge`, `Forbid`, etc.) and
+  - register core authentication services to the DI container.
+- Second, we add the authentication middleware by using `UseAuthentication`. The middleware is invoked for every incoming request and its role is to establish identity for the request. Once the identity is established, it sets the `HttpContext.User` property to a `ClaimsPrincipal` object representing the authenticated user.
 
-## 2. Register Services Using `AddAuthentication`
+## 2. Register services using `AddAuthentication`
 The `AddAuthentication` is an extension method which is called in the `Startup.cs` file of the application. It basically configures various default schemes and registers core authentication service in the DI container which later will be used by the authentication middleware to authenticate an incoming request.
 
 ### 2.i. Configure authentication schemes
