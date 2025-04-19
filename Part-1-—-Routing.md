@@ -1,10 +1,9 @@
 ## 1. Role of routing
-The routing middleware (`UseRouting`) does the following 2 jobs,
-- 
+The routing middleware (`UseRouting`) performs 2 tasks:
+- **Endpoint matching:** Directs incoming requests to the correct endpoint (`controller/action-method`)
+- **Metadata attachment:** Attaches endpoint-specific metadata (e.g. authorization policies) to `HttpContext` for later use by authorization middleware.
 
-
-
-directs incoming requests to the correct endpoint, e.g., a controller's action method or minimal API. It is added to the HTTP request pipeline in `Program` class.
+It is added to the HTTP request pipeline in `Program` class as follows:
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 // ---------- Configure services to the container ----------
@@ -16,10 +15,10 @@ app.UseRouting();        // ← Routing middleware
 app.Run();
 ```
 
-## 2. How routing works?
-When a request arrives, the routing middleware:
-- **Matches the request URL to an endpoint:**
-    - It gathers all potentially matching registered endpoints and their route templates. For an incoming request with route `/users/list`, the following registered routes will be matched: `/users/list`, `/users/{id:int}`, and `/users/{name}`
+## 2. How routing works
+When a request arrives, the routing middleware executes these phases:
+- **URL matching:**
+    - Gathers all endpoints with templates that potentially match the request path. Example, for an incoming request with route `/users/list`, the following registered routes will be matched: `/users/list`, `/users/{id:int}`, and `/users/{name}`
     - Applies route constraints to filter out invalid matches.
         - `/users/list`: Remains ✅.
         - `/users/{id:int}`: Rejected ❌, because "list" isn't an integer.
