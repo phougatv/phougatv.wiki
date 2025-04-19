@@ -1,13 +1,13 @@
 ## 1. Role of Authentication
 The authentication works in 2 parts,
-- First we use AddAuthentication extension method, in the Startup class, to add default schemes for various authentication actions (e.g., Authenticate, Challenge, Forbid, etc.) and core authentication services to the DI container.
-- Second we add the authentication middleware by using UseAuthentication. The middleware is invoked for every incoming request and its role is to establish identity for an incoming request. Once the identity is established, it sets the  HttpContext.User property to a ClaimsPrincipal object representing the authenticated user.
+- First we use `AddAuthentication` extension method, in the `Startup` class, to add default schemes for various authentication actions (e.g., `Authenticate`, `Challenge`, `Forbid`, etc.) and core authentication services to the DI container.
+- Second we add the authentication middleware by using `UseAuthentication`. The middleware is invoked for every incoming request and its role is to establish identity for an incoming request. Once the identity is established, it sets the `HttpContext.User` property to a `ClaimsPrincipal` object representing the authenticated user.
 
-## 2. Register Services Using AddAuthentication
-This is an extension method which is called in the Startup.cs file of the application. It basically configures various default schemes and registers core authentication service in the DI container which later will be used by the authentication middleware to authenticate an incoming request.
+## 2. Register Services Using `AddAuthentication`
+This is an extension method which is called in the `Startup.cs` file of the application. It basically configures various default schemes and registers core authentication service in the DI container which later will be used by the authentication middleware to authenticate an incoming request.
 
 ### 2.i. Configure authentication schemes
-The following code sets the DefaultScheme to "Bearer". This scheme is used for all authentication actions (e.g., Authenticate, SignIn, SignOut, Challenge, Forbid etc.) unless explicitly overridden.
+The following code sets the `DefaultScheme` to `"Bearer"`. This scheme is used for all authentication actions (e.g., `Authenticate`, `Challenge`, `Forbid` etc.) unless explicitly overridden.
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -32,10 +32,11 @@ builder.Services
   })
   .AddJwtBearer()
   .AddCookie();
-
 ```
 
-As you can see the DefaultScheme is set to "Bearer" and DefaultSignInScheme is set to "Cookie". So, whenever the application receives a request to perform sign-in, then it will use "Cookie", because that's the default sign-in scheme. For authentication, the middleware uses the DefaultAuthenticateScheme. If it's not explicitly configured, the DefaultScheme acts as a fallback. In this example, since DefaultAuthenticateScheme is not set, the application uses the DefaultScheme ("Bearer") to authenticate requests.
+As you can see the `DefaultScheme` is set to `"Bearer"` and `DefaultSignInScheme` is set to `"Cookie"`. So, whenever the application receives sign-in request, it will use `"Cookie"`, because that's the default sign-in scheme. For authentication, the middleware uses the `DefaultAuthenticateScheme`. If it's not explicitly configured, the `DefaultScheme` acts as a fallback.
+
+In this example, since `DefaultAuthenticateScheme` is not set, the application uses the `DefaultScheme` (`"Bearer"`) to authenticate requests.
 
 ### 2.ii. Register core authentication services
 During the execution of the AddAuthentication statement in the Startup class, various services are registered in the DI container behind the scenes. But for the bounds of this blog post, we will only concern ourselves with the following 3:
