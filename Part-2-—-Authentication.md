@@ -99,7 +99,7 @@ Default Authentication
 ### 3.i. What happens when authentication fails?
 The authentication middleware sets `HttpContext.User` only if `AuthenticateResult.Principal` is not null. If authentication fails:
 - `HttpContext.User` remains unchanged—typically `null` if no prior identity was set.
-- The request proceeds to the next middleware, the authorization, which enforces access policies (e.g., returning a 401 Unauthorized response). 
+- The request proceeds to the next middleware, the authorization, which enforces access policies (e.g., returning a `401 Unauthorized` response). 
 
 ## 4. Learn More
 - Source code of
