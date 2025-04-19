@@ -44,12 +44,11 @@ In this example, since `DefaultAuthenticateScheme` is not set, the application u
 During the execution of the `AddAuthentication` statement in the `Startup` class, various services are registered in the DI container behind the scenes. But for the bounds of this blog post, we will only concern ourselves with the following 3:
 
 - [Authentication Service](https://github.com/dotnet/aspnetcore/blob/main/src/Http/Authentication.Core/src/AuthenticationService.cs#L63) orchestrates authentication actions such as `AuthenticateAsync`, `ChallengeAsync`, and `ForbidAsync`. These actions use `HttpContext` and the scheme name to resolve the appropriate [Authentication Handler](https://github.com/dotnet/aspnetcore/blob/main/src/Servers/HttpSys/src/AuthenticationHandler.cs#L9) to authenticate the incoming request.
-    Note: The `AuthenticateAsync` method of authentication service is indirectly called by authentication middleware to authenticate the incoming request.
 - [Authentication Scheme Provider](https://github.com/dotnet/aspnetcore/blob/main/src/Http/Authentication.Core/src/AuthenticationSchemeProvider.cs#L13) manages registered [Authentication Schemes](https://github.com/dotnet/aspnetcore/blob/main/src/Http/Authentication.Abstractions/src/AuthenticationScheme.cs#L12) (e.g., retrieving schemes by name).
 - [Authentication Handler Provider](https://github.com/dotnet/aspnetcore/blob/main/src/Http/Authentication.Core/src/AuthenticationHandlerProvider.cs#L12) resolves the appropriate [Authentication Handler](https://github.com/dotnet/aspnetcore/blob/main/src/Servers/HttpSys/src/AuthenticationHandler.cs#L9) for a scheme (e.g., `JwtBearerHandler` for `"Bearer"`). The [Authentication Handler](https://github.com/dotnet/aspnetcore/blob/main/src/Servers/HttpSys/src/AuthenticationHandler.cs#L9) has the primary responsibility to authenticate the user. This is where the actual logic of authentication actions (e.g., Authenticate, Challenge, Forbid etc.) is written. It is derived either from `IAuthenticationHandler` or `AuthenticationHandler<TOptions>`. Based on the scheme configuration and `HttpContext` of the request,
-  - It constructs an object of AuthenticationTicket which contains an object of `ClaimPrincipal` with authenticated user identities.
+  - It constructs an object of [Authentication Ticket] which contains an object of `ClaimPrincipal` with authenticated user identities.
   - It returns no result or failure if authentication is unsuccessful.
-  - It has Challenge and Forbid action for when user attempts to access resources:
+  - It has `Challenge` and `Forbid` action for when user attempts to access resources:
     - they are authenticated but not authorized to access — `Forbid`
     - when they are unauthenticated — `Challenge`
 
@@ -104,7 +103,7 @@ The authentication middleware sets `HttpContext.User` only if `AuthenticateResul
 
 ## 4. Learn More
 - Source code of
-    - [AddAuthentication—Extension Method](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authentication/Core/src/AuthenticationServiceCollectionExtensions.cs#L12)
+    - [AddAuthentication—Extension Method][1]
     - [AddAuthentication—Core Extension Method](https://github.com/dotnet/aspnetcore/blob/main/src/Http/Authentication.Core/src/AuthenticationCoreServiceCollectionExtensions.cs#L19)
     - [UseAuthentication—Authentication Middleware](https://github.com/dotnet/aspnetcore/blob/df0c4597422b0e7592118cb9c7e40fa820d2ce0a/src/Security/Authentication/Core/src/AuthenticationMiddleware.cs#L13)
     - [Authentication Http Context Extensions](https://github.com/dotnet/aspnetcore/blob/main/src/Http/Authentication.Abstractions/src/AuthenticationHttpContextExtensions.cs#L31)
@@ -115,3 +114,5 @@ The authentication middleware sets `HttpContext.User` only if `AuthenticateResul
     - [Authentication Handler](https://github.com/dotnet/aspnetcore/blob/main/src/Servers/HttpSys/src/AuthenticationHandler.cs#L9)
     - [Authentication Ticket](https://github.com/dotnet/aspnetcore/blob/main/src/Http/Authentication.Abstractions/src/AuthenticationTicket.cs#L11)
 - [Overview of ASP.NET core authentication](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/)
+
+[1]:https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authentication/Core/src/AuthenticationServiceCollectionExtensions.cs#L12
