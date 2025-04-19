@@ -36,7 +36,7 @@ builder.Services
   .AddCookie();
 ```
 
-As you can see the `DefaultScheme` is set to `"Bearer"` and `DefaultSignInScheme` is set to `"Cookie"`. So, whenever the application receives sign-in request, it will use `"Cookie"`, because that's the default sign-in scheme. For authentication, the middleware uses the `DefaultAuthenticateScheme`. If it's not explicitly configured, the `DefaultScheme` acts as a fallback.
+As you can see the `DefaultScheme` is set to `"Bearer"` and `DefaultSignInScheme` is set to `"Cookie"`. So, whenever the application receives sign-in request, it will use `"Cookie"`, because that's the default sign-in scheme. To `Authenticate`, the middleware uses the `DefaultAuthenticateScheme` and if it's not explicitly configured, the `DefaultScheme` acts as a fallback.
 
 In this example, since `DefaultAuthenticateScheme` is not set, the application uses the `DefaultScheme` (`"Bearer"`) to authenticate requests.
 
