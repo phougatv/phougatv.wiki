@@ -1,5 +1,5 @@
 ## 1. Role of authentication
-The authentication works in 2 parts,
+The authentication answers the question **"Who are you?"**. It works in 2 parts,
 - First, we use `AddAuthentication` extension method, in the `Startup` class which,
   - adds default schemes for various authentication actions (e.g., `Authenticate`, `Challenge`, `Forbid`, etc.) and
   - register core authentication services to the DI container.
