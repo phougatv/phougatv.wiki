@@ -154,7 +154,11 @@ It combines roles, claims, and custom logic into reusable policies for granular 
   ```
 
 ## 3. How authorization works
-### 3.i `[Authorize]` attribute
+### 3.i Role of `[Authorize]` attribute
+- Attaches authorization metadata: It marks the endpoints (`controllers/action-methods`) as requiring authorization
+- Specifies Policies/Roles/Claims: Defines what requirements a request must satisfy (e.g., `[Authorize(Roles = "Admin")]`).
+
+
 ### 3.ii `AddAuthorization`—Configuring services
 ### 3.iii `UseAuthorization`—Middleware workflow
 
