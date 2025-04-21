@@ -160,7 +160,10 @@ It combines roles, claims, and custom logic into reusable policies for granular 
 
 
 ### 3.ii `AddAuthorization`—Registering services and policies
-
+The `AddAuthorization` method is called in the `ConfigureServices` method (or `Program.cs` in newer versions) to set up authorization services and register policies in the dependency injection (DI) container.
+- **Registers Authorization Services:** Calling `services.AddAuthorization()` adds essential authorization services to the DI container, such as
+  - IAuthorizationService
+  - 
 
 ### 3.iii `UseAuthorization`—Middleware workflow
 The authorization middleware is where the actual authorization of the incoming request takes place. This middleware uses the metadata of the authorize attribute and policies & services registered during `AddAuthorization` extension method.
@@ -210,7 +213,7 @@ The authorization middleware is where the actual authorization of the incoming r
   }
   ```
 
-- Finally, when the authorization is successful, the following code is executed and the execution is passed to the next middleware in the pipeline:
+- Finally, If all requirements are met, the user is authorized, and the request proceeds to the next middleware. If any requirement fails, the middleware returns an appropriate response (e.g., 401 Unauthorized or 403 Forbidden), handled by [Authorization Middleware Result Handler](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Policy/src/AuthorizationMiddlewareResultHandler.cs#L12):
   ```csharp
   await authorizationMiddlewareResultHandler.HandleAsync(_next, context, policy, authorizeResult);
   ```
