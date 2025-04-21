@@ -160,6 +160,50 @@ It combines roles, claims, and custom logic into reusable policies for granular 
 
 
 ### 3.ii `AddAuthorization`—Configuring services
+
 ### 3.iii `UseAuthorization`—Middleware workflow
+The authorization middleware is where the actual authorization of the incoming request takes place. This middleware uses the policies and services registered during the execution of `AddAuthorization` extension method.
+
+- The policies registered during the call to `AddAuthorization` extension medthod, are fetch by [Authorization Policy Provider](https://github.com/dotnet/aspnetcore/blob/a452f87d89b0ca70f5850a0e433604874b3fd651/src/Security/Authorization/Core/src/DefaultAuthorizationPolicyProvider.cs#L15), which retrieves them from the [Authorization Options]() in the DI container, during the constructor call of [Authorization Middleware](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Policy/src/AuthorizationMiddleware.cs#L47C5-L53C6):
+  ```csharp
+  public AuthorizationMiddleware(RequestDelegate next, IAuthorizationPolicyProvider policyProvider)
+  {
+    _next = next ?? throw new ArgumentNullException(nameof(next));
+    _policyProvider = policyProvider ?? throw new ArgumentNullException(nameof(policyProvider));
+    _canCache = false;
+  }
+  ```
+
+- The metadata of `[Authorize]` attribute, applied to the endpoints, is fetched as follows:
+  ```csharp
+   var authorizeData = endpoint?.Metadata.GetOrderedMetadata<IAuthorizeData>() ?? Array.Empty<IAuthorizeData>();
+  ```
+
+- Here the middleware combines all the authorization data and policies into a single [Authorization Policy](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Core/src/AuthorizationPolicy.cs#L17) using:
+  ```csharp
+  policy = await AuthorizationPolicy.CombineAsync(_policyProvider, authorizeData, policies);
+  ```
+
+- The following code handles , which allows adding custom requirements:
+  ```csharp
+  var requirementData = endpoint?.Metadata?.GetOrderedMetadata<IAuthorizationRequirementData>() ?? Array.Empty<IAuthorizationRequirementData>();
+  if (requirementData.Count > 0)
+  {
+    var reqPolicy = new AuthorizationPolicyBuilder();
+    foreach (var rd in requirementData)
+    {
+      foreach (var r in rd.GetRequirements())
+      {
+        reqPolicy.AddRequirements(r);
+      }
+    }
+
+    // Combine policy with requirements or just use requirements if no policy
+    policy = (policy is null)
+      ? reqPolicy.Build()
+      : AuthorizationPolicy.Combine(policy, reqPolicy.Build());
+  }
+  ```
+
 
 ## 4. Learn more
