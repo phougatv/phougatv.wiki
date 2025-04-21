@@ -1,5 +1,14 @@
 ## Software Engineering
-- [Test Driven Development: By Example](https://www.goodreads.com/book/show/387190.Test_Driven_Development) by Kent Beck
+- Test-Driven Development (TDD)
+  - [Test Driven Development: By Example](https://www.goodreads.com/book/show/387190.Test_Driven_Development) by Kent Beck
+  - [Agile Principles, Patterns, and Practices in C#]() by Robert C. Martin
+- Domain-Driven Design (DDD)
+  - []()
+  - []()
+  - []()
+  - []()
+  - []()
+
 - [Implementation Patterns](https://www.goodreads.com/book/show/781559.Implementation_Patterns) by Kent Beck
 - [CLR via C#, 4th Edition](https://www.goodreads.com/book/show/16033480-clr-via-c) by Jeffrey Richter
 - [Designing Data-Intensive Applications](https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications) by Martin Kleppmann
@@ -13,8 +22,48 @@
 - [System Design Interview - An Insider's Guide: Volume 2](https://www.goodreads.com/book/show/60631342-system-design-interview-an-insider-s-guide) by Alex Xu and Sahn Lam -->
 
 ## Personal Growth
-- Awaken the Giant Within by Tony Robbins
-- Deep Work by Cal Newport
-- Atomic Habits by James Clear
-- The 7 Habits of Highly Effective People by Stephen R. Covey
-- Those Who Live Without Discipline Die Without Honor
+- [Deep Work](https://www.goodreads.com/book/show/25744928-deep-work) by Cal Newport
+- [Mindset](https://www.goodreads.com/book/show/40745.Mindset) by Dr Carol S. Dweck
+- [Grit](https://www.goodreads.com/book/show/27213329-grit) by Angela Duckworth
+- [Atomic Habits](https://www.goodreads.com/book/show/40121378-atomic-habits) by James Clear
+- [Thinking, Fast and Slow]() by Daniel Kahneman
+- [Can't Hurt Me](https://www.goodreads.com/book/show/41721428-can-t-hurt-me) by David Goggins
+- [The 7 Habits of Highly Effective People](https://www.goodreads.com/book/show/2250.The_7_Habits_of_Highly_Effective_People) by Stephen R. Covey
+- [Radical Candor]() by Kim Scott
+- [Radical Respect](https://radicalrespectbook.com/the-book) by Kim Scott
+- [Man’s Search for Meaning]()
+- [The Almanack of Naval Ravikant]()
+
+
+<!--
+- [Extreme Ownership](https://www.goodreads.com/book/show/23848190-extreme-ownership) by Jocko Willink
+- [Those Who Live Without Discipline Die Without Honor](https://www.goodreads.com/book/show/223309960-those-who-live-without-discipline-die-without-honor) by Modern Arjuna
+- [Leaders Eat Last](https://www.goodreads.com/book/show/16144853-leaders-eat-last) by Simon Sinek
+- [Awaken the Giant Within](https://www.goodreads.com/book/show/180116.Awaken_the_Giant_Within) by Tony Robbins
+- [The Practicing Mind](https://www.goodreads.com/book/show/335864.The_Practicing_Mind) by Thomas M. Sterner
+- [Building a Second Brain](https://www.goodreads.com/book/show/59616977-building-a-second-brain) by Tiago Forte
+- [Radical Candor](https://www.goodreads.com/book/show/29939161-radical-candor) by Kim Scott
+- [Exactly What to Say](https://www.goodreads.com/book/show/35414701-exactly-what-to-say) by Phil M. Jones
+- [The Decision Book](https://www.goodreads.com/book/show/9793361-the-decision-book) by Mikael Krogerus
+- [Hyperfocus](https://www.goodreads.com/book/show/36959766-hyperfocus) by Chris Bailey
+- [Rewire](https://www.goodreads.com/book/show/156739318-rewire) by Nicole Vignola
+- [The Art of Laziness](https://www.goodreads.com/book/show/203150088-the-art-of-laziness) by Library Mindset
+- [The Communication Book. 44 Ideas For Better Conversation Everyday](https://www.goodreads.com/book/show/45894164-the-communication-book) by Mikael Krogerus
+- [Eat That Frog](https://www.goodreads.com/book/show/32471928-eat-that-frog-action-workbook) by Brian Tracey
+- [Ikigai](https://www.goodreads.com/book/show/124950497-ikigai) by Francesc Garcia
+- [Dopamine Detox](https://www.goodreads.com/book/show/58503121-dopamine-detox) by Thibaut Meurisse
+- [The Power of Discipline](https://www.goodreads.com/book/show/53500087-the-power-of-discipline) by Daniel Walter
+- [Finish What You Start](https://www.goodreads.com/book/show/39322175-finish-what-you-start) by Peter Hollins
+- [Power of Your Subconscious Mind](https://www.goodreads.com/book/show/68984.The_Power_of_Your_Subconscious_Mind) by Dr. Joseph Murphy
+- [Practicing the Power of Now](https://www.goodreads.com/book/show/6709.Practicing_the_Power_of_Now) by Eckhart Tolle
+- [Drive](https://www.goodreads.com/book/show/6452796-drive) by Daniel H. Pink
+- [How to Finish Everything You Start](https://www.goodreads.com/book/show/45421955-how-to-finish-everything-you-start) by Jan Yager
+- [Make Your Bed](https://www.goodreads.com/book/show/31423133-make-your-bed) by William H. McRaven
+- [The Subtle Art of Not Giving A F*ck](https://www.goodreads.com/book/show/28257707-the-subtle-art-of-not-giving-a-f-ck) by Mark Manson
+- [The Almanak of Naval Ravikant](https://www.goodreads.com/book/show/54898389-the-almanack-of-naval-ravikant) by Eric Jorgenson
+- [Zero to One](https://www.goodreads.com/book/show/18050143-zero-to-one) by Peter Thiel
+- [Focus on What Matters](https://www.goodreads.com/book/show/230254696-focus-on-what-matters) by Darius Foroux
+- [Do It Today](https://www.goodreads.com/book/show/40601527-do-it-today) by Darius Foroux
+- [The Art of Letting Go](https://www.goodreads.com/book/show/166819698-the-art-of-letting-go) by Nick Trenton
+- [Think Straight](https://www.goodreads.com/book/show/36640169-think-straight) by Darius Foroux
+-->
