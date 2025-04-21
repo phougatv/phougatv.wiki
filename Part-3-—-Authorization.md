@@ -5,7 +5,7 @@ The authorization answers "Is this user allowed to access this resource?". It wo
 
 ## 2. Types of authorization
 ### 2.i Role-based authorization (for coarse-grained control)
-Upon successful log in, we are assigned one or more roles (e.g., `Admin`, `Manager`, `Employee`), these roles are predefined and access to resources is granted based on them. Roles are a _coarse-grained_ authorization mechanism.
+Upon successful log in, we are assigned one or more roles (e.g., `Admin`, `Manager`, `Employee`), these roles are predefined and access to resources is granted based on them. Role-based authorization is ideal for _coarse-grained_ control in structured hierarchies.
 
 Fixed roles and static permissions work better in corporate hierarchies such as `TeamMember`, `TeamLead`, `TeamManager`, `ProjectManager` etc.
 
@@ -98,7 +98,7 @@ A Claim is key-value pair (e.g., `Email: alice@example.com`, `Permission: Delete
   }
   ```
 ### 2.iii Policy-based authorization
-It combines roles, claims, and custom logic into reusable policies for granular control. The policy-based authorization suits complex scenarios requiring multiple checks (e.g., financial systems).
+It combines roles, claims, and custom logic into reusable policies for granular control. The Policy-based authorization is highly flexible, making it ideal for complex applications like financial systems requiring multiple checks.
 
 - Add claims after successful login
   ```csharp
@@ -159,12 +159,13 @@ It combines roles, claims, and custom logic into reusable policies for granular 
 - Specifies Policies/Roles/Claims: Defines what requirements a request must satisfy (e.g., `[Authorize(Roles = "Admin")]`).
 
 
-### 3.ii `AddAuthorization`—Configuring services
+### 3.ii `AddAuthorization`—Registering services and policies
+
 
 ### 3.iii `UseAuthorization`—Middleware workflow
 The authorization middleware is where the actual authorization of the incoming request takes place. This middleware uses the metadata of the authorize attribute and policies & services registered during `AddAuthorization` extension method.
 
-- The policies registered during the call to `AddAuthorization` extension medthod, are fetch by [Authorization Policy Provider](https://github.com/dotnet/aspnetcore/blob/a452f87d89b0ca70f5850a0e433604874b3fd651/src/Security/Authorization/Core/src/DefaultAuthorizationPolicyProvider.cs#L15), which retrieves them from the [Authorization Options]() in the DI container, during the constructor call of [Authorization Middleware](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Policy/src/AuthorizationMiddleware.cs#L47C5-L53C6):
+- The policies registered during the call to `AddAuthorization` extension method are fetch by [Authorization Policy Provider](https://github.com/dotnet/aspnetcore/blob/a452f87d89b0ca70f5850a0e433604874b3fd651/src/Security/Authorization/Core/src/DefaultAuthorizationPolicyProvider.cs#L15). This provider retrieves them from [Authorization Options](https://github.com/dotnet/aspnetcore/blob/a452f87d89b0ca70f5850a0e433604874b3fd651/src/Security/Authorization/Core/src/AuthorizationOptions.cs#L14) in the DI container during the [Authorization Middleware](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Policy/src/AuthorizationMiddleware.cs#L47C5-L53C6) constructor call:
   ```csharp
   public AuthorizationMiddleware(RequestDelegate next, IAuthorizationPolicyProvider policyProvider)
   {
