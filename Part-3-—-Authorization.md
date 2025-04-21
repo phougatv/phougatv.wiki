@@ -161,9 +161,27 @@ It combines roles, claims, and custom logic into reusable policies for granular 
 
 ### 3.ii `AddAuthorization`—Registering services and policies
 The `AddAuthorization` method is called in the `ConfigureServices` method (or `Program.cs` in newer versions) to set up authorization services and register policies in the dependency injection (DI) container.
-- **Registers Authorization Services:** Calling `services.AddAuthorization()` adds essential authorization services to the DI container, such as
-  - IAuthorizationService
-  - 
+- **Registers authorization ervices:** Calling `services.AddAuthorization()` adds essential authorization services to the DI container.
+- **Defines policies:** We can define named policies using `options.AddPolicy`. Policies are reusable sets of requirements (e.g., roles, claims, or custom logic) that incoming request must meet to access resources.
+
+Here is how to register policies:
+```csharp
+builder.Services.AddAuthorization(options =>
+{
+  // Policy requiring the "Editor" role and "Department" claim with value "Finance"
+  options.AddPolicy("FinanceEditor", policy => policy
+    .RequireRole("Editor")
+    .RequireClaim("Department", "Finance"));
+
+  // Policy requiring a custom requirement (e.g., IsExecutive = true)
+  options.AddPolicy("IsExecutive", policy => policy
+    .Requirements.Add(new IsExecutive(true)));
+});
+```
+- `FinanceEditor` policy combines role-based and claim-based authorization, requiring the `"Editor"` role and a `"Department"` claim with value `"Finance"`.
+- `IsExecutive` policy uses a custom requirement (`IsExecutive`), which might involve a custom handler to verify executive status.
+
+Policies registered with `AddAuthorization` are stored in the DI container and can be referenced by name in `[Authorize]` attributes (see section 3.i).
 
 ### 3.iii `UseAuthorization`—Middleware workflow
 The authorization middleware is where the actual authorization of the incoming request takes place. This middleware uses the metadata of the authorize attribute and policies & services registered during `AddAuthorization` extension method.
