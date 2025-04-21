@@ -184,7 +184,7 @@ The authorization middleware is where the actual authorization of the incoming r
   policy = await AuthorizationPolicy.CombineAsync(_policyProvider, authorizeData, policies);
   ```
 
-- The following code handles , which allows adding custom requirements:
+- The following code handles [Authorization Requirement Data](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Core/src/IAuthorizationRequirementData.cs#L11), which allows adding custom requirements e.g., `IsExecutive = true`:
   ```csharp
   var requirementData = endpoint?.Metadata?.GetOrderedMetadata<IAuthorizationRequirementData>() ?? Array.Empty<IAuthorizationRequirementData>();
   if (requirementData.Count > 0)
@@ -205,5 +205,19 @@ The authorization middleware is where the actual authorization of the incoming r
   }
   ```
 
+- In this step, it checks if the endpoint is marked with `[AllowAnonymous]` attribute and if it is, then it allows the request to pass through to the next middleware:
+  ```csharp
+  // Allow Anonymous still wants to run authorization to populate the User but skips any failure/challenge handling
+  if (endpoint?.Metadata.GetMetadata<IAllowAnonymous>() != null)
+  {
+    await _next(context);
+    return;
+  }
+  ```
+
+- Finally, when the authorization is successful, the following code is executed and the execution is passed to the next middleware in the pipeline:
+  ```csharp
+  await authorizationMiddlewareResultHandler.HandleAsync(_next, context, policy, authorizeResult);
+  ```
 
 ## 4. Learn more
