@@ -174,15 +174,9 @@ The authorization middleware is where the actual authorization of the incoming r
   }
   ```
 
-- The metadata of `[Authorize]` attribute, applied to the endpoints, is fetched as follows:
-  ```csharp
-   var authorizeData = endpoint?.Metadata.GetOrderedMetadata<IAuthorizeData>() ?? Array.Empty<IAuthorizeData>();
-  ```
+- The metadata of `[Authorize]` attribute, applied to the endpoints, is fetched as follows: `var authorizeData = endpoint?.Metadata.GetOrderedMetadata<IAuthorizeData>() ?? Array.Empty<IAuthorizeData>();`
 
-- Here the middleware combines all the authorization data and policies into a single [Authorization Policy](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Core/src/AuthorizationPolicy.cs#L17) using:
-  ```csharp
-  policy = await AuthorizationPolicy.CombineAsync(_policyProvider, authorizeData, policies);
-  ```
+- Here the middleware combines all the authorization data and policies into a single [Authorization Policy](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Core/src/AuthorizationPolicy.cs#L17) using: `policy = await AuthorizationPolicy.CombineAsync(_policyProvider, authorizeData, policies);`
 
 - The following code handles [Authorization Requirement Data](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Core/src/IAuthorizationRequirementData.cs#L11), which allows adding custom requirements e.g., `IsExecutive = true`:
   ```csharp
