@@ -162,7 +162,7 @@ It combines roles, claims, and custom logic into reusable policies for granular 
 ### 3.ii `AddAuthorization`—Configuring services
 
 ### 3.iii `UseAuthorization`—Middleware workflow
-The authorization middleware is where the actual authorization of the incoming request takes place. This middleware uses the policies and services registered during the execution of `AddAuthorization` extension method.
+The authorization middleware is where the actual authorization of the incoming request takes place. This middleware uses the metadata of the authorize attribute and policies & services registered during `AddAuthorization` extension method.
 
 - The policies registered during the call to `AddAuthorization` extension medthod, are fetch by [Authorization Policy Provider](https://github.com/dotnet/aspnetcore/blob/a452f87d89b0ca70f5850a0e433604874b3fd651/src/Security/Authorization/Core/src/DefaultAuthorizationPolicyProvider.cs#L15), which retrieves them from the [Authorization Options]() in the DI container, during the constructor call of [Authorization Middleware](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Policy/src/AuthorizationMiddleware.cs#L47C5-L53C6):
   ```csharp
