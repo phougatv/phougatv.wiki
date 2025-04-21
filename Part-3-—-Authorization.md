@@ -155,9 +155,8 @@ It combines roles, claims, and custom logic into reusable policies for granular 
 
 ## 3. How authorization works
 ### 3.i Role of `[Authorize]` attribute
-- Attaches authorization metadata: It marks the endpoints (`controllers/action-methods`) as requiring authorization
-- Specifies Policies/Roles/Claims: Defines what requirements a request must satisfy (e.g., `[Authorize(Roles = "Admin")]`).
-
+- **Attaches authorization metadata:** It marks the endpoints (`controllers/action-methods`) as requiring authorization
+- **Specifies Policies/Roles/Claims:** Defines what requirements a request must satisfy (e.g., `[Authorize(Roles = "Admin")]`) to successfully access the requested endpoint.
 
 ### 3.ii `AddAuthorization`—Registering services and policies
 The `AddAuthorization` method is called in the `ConfigureServices` method (or `Program.cs` in newer versions) to set up authorization services and register policies in the dependency injection (DI) container.
@@ -181,7 +180,7 @@ builder.Services.AddAuthorization(options =>
 - `FinanceEditor` policy combines role-based and claim-based authorization, requiring the `"Editor"` role and a `"Department"` claim with value `"Finance"`.
 - `IsExecutive` policy uses a custom requirement (`IsExecutive`), which might involve a custom handler to verify executive status.
 
-Policies registered with `AddAuthorization` are stored in the DI container and can be referenced by name in `[Authorize]` attributes (see section 3.i).
+Policies registered with `AddAuthorization` are stored in [Authorization Options](https://github.com/dotnet/aspnetcore/blob/a452f87d89b0ca70f5850a0e433604874b3fd651/src/Security/Authorization/Core/src/AuthorizationOptions.cs#L14) in the DI container and can be referenced by name in `[Authorize]` attributes (see section 3.i).
 
 ### 3.iii `UseAuthorization`—Middleware workflow
 The authorization middleware is where the actual authorization of the incoming request takes place. This middleware uses the metadata of the authorize attribute and policies & services registered during `AddAuthorization` extension method.
