@@ -3,12 +3,25 @@
   - [Test Driven Development: By Example](https://www.goodreads.com/book/show/387190.Test_Driven_Development) by Kent Beck
   - [Agile Principles, Patterns, and Practices in C#]() by Robert C. Martin
 - Domain-Driven Design (DDD)
-  - []()
-  - []()
-  - []()
-  - []()
-  - []()
+  - [Implementing Domain-Driven Design]() by Vaughn Vernon
+  - [Domain-Driven Design]() by Eric Evans
+- Legacy Code & Refactoring
+  - [Working Effectively with Legacy Code]() by Michael C. Feathers
+  - [Refactoring]() by Martin Fowler
+- Software Design & Architecture
+  - [Clean Architecture]()
+  - [Code Complete 2]()
+  - [Designing Data Intensive Applications]()
+- Coding Practices & Readability
+  - [The Pragmatic Programmer]() by Andrew Hunt & David Thomas
+  - [Code That Fits In Your Head]() by Mark Seeman
+- .NET Internals & Performance
+  - [CLR via C#]() by Jeffrey Richter
+  - [Pro .NET Memory Management]() by Konrad Kokosa
+  - [Pro .NET Benchmarking]() by Andrey Akinshin
 
+
+<!--
 - [Implementation Patterns](https://www.goodreads.com/book/show/781559.Implementation_Patterns) by Kent Beck
 - [CLR via C#, 4th Edition](https://www.goodreads.com/book/show/16033480-clr-via-c) by Jeffrey Richter
 - [Designing Data-Intensive Applications](https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications) by Martin Kleppmann
@@ -17,7 +30,8 @@
 - [Code That Fits in Your Head: Heuristics for Software Engineering](https://www.goodreads.com/book/show/57345272-code-that-fits-in-your-head) by Mark Seemann
 - [Software Engineering at Google: Lessons Learned from Programming Over Time](https://www.goodreads.com/book/show/48816586-software-engineering-at-google)
 
-<!--
+
+
 - [System Design Interview - An Insider's Guide: Volume 1](https://www.goodreads.com/book/show/54109255-system-design-interview-an-insider-s-guide) by Alex Xu and Sahn Lam
 - [System Design Interview - An Insider's Guide: Volume 2](https://www.goodreads.com/book/show/60631342-system-design-interview-an-insider-s-guide) by Alex Xu and Sahn Lam -->
 
