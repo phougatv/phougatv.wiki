@@ -1,4 +1,4 @@
-## Software Engineering
+## ★★★ Software Engineering
 - Test-Driven Development (TDD)
   - [Test Driven Development: By Example](https://www.goodreads.com/book/show/387190.Test_Driven_Development) by Kent Beck
   - [Agile Principles, Patterns, and Practices in C#]() by Robert C. Martin
@@ -35,22 +35,25 @@
 - [System Design Interview - An Insider's Guide: Volume 1](https://www.goodreads.com/book/show/54109255-system-design-interview-an-insider-s-guide) by Alex Xu and Sahn Lam
 - [System Design Interview - An Insider's Guide: Volume 2](https://www.goodreads.com/book/show/60631342-system-design-interview-an-insider-s-guide) by Alex Xu and Sahn Lam -->
 
-## Personal Growth
+## ★★★ Personal Growth
 - [Deep Work](https://www.goodreads.com/book/show/25744928-deep-work) by Cal Newport
+- [Atomic Habits](https://www.goodreads.com/book/show/40121378-atomic-habits) by James Clear
 - [Mindset](https://www.goodreads.com/book/show/40745.Mindset) by Dr Carol S. Dweck
 - [Grit](https://www.goodreads.com/book/show/27213329-grit) by Angela Duckworth
-- [Atomic Habits](https://www.goodreads.com/book/show/40121378-atomic-habits) by James Clear
-- [Thinking, Fast and Slow]() by Daniel Kahneman
+- [Extreme Ownership](https://www.goodreads.com/book/show/23848190-extreme-ownership) by Jocko Willink
+- [Radical Candor](https://www.goodreads.com/book/show/29939161-radical-candor) by Kim Scott
+- [Thinking, Fast and Slow](https://www.goodreads.com/book/show/11468377-thinking-fast-and-slow) by Daniel Kahneman
+- [Zero to One](https://www.goodreads.com/book/show/18050143-zero-to-one) by Peter Thiel
 - [Can't Hurt Me](https://www.goodreads.com/book/show/41721428-can-t-hurt-me) by David Goggins
+- [The Obstacle Is the Way](https://www.goodreads.com/book/show/18668059-the-obstacle-is-the-way) by Ryan Holiday
+- [Man’s Search for Meaning](https://www.goodreads.com/book/show/4069.Man_s_Search_for_Meaning) by Viktor E. Frankl
+- [The Almanack of Naval Ravikant](https://www.goodreads.com/book/show/54898389-the-almanack-of-naval-ravikant) by Eric Jorgenson
+- [Drive](https://www.goodreads.com/book/show/6452796-drive) by Daniel H. Pink
+- [Range](https://www.goodreads.com/book/show/41795733-range) by David Epstein
 - [The 7 Habits of Highly Effective People](https://www.goodreads.com/book/show/2250.The_7_Habits_of_Highly_Effective_People) by Stephen R. Covey
-- [Radical Candor]() by Kim Scott
-- [Radical Respect](https://radicalrespectbook.com/the-book) by Kim Scott
-- [Man’s Search for Meaning]()
-- [The Almanack of Naval Ravikant]()
 
 
 <!--
-- [Extreme Ownership](https://www.goodreads.com/book/show/23848190-extreme-ownership) by Jocko Willink
 - [Those Who Live Without Discipline Die Without Honor](https://www.goodreads.com/book/show/223309960-those-who-live-without-discipline-die-without-honor) by Modern Arjuna
 - [Leaders Eat Last](https://www.goodreads.com/book/show/16144853-leaders-eat-last) by Simon Sinek
 - [Awaken the Giant Within](https://www.goodreads.com/book/show/180116.Awaken_the_Giant_Within) by Tony Robbins
@@ -75,7 +78,7 @@
 - [Make Your Bed](https://www.goodreads.com/book/show/31423133-make-your-bed) by William H. McRaven
 - [The Subtle Art of Not Giving A F*ck](https://www.goodreads.com/book/show/28257707-the-subtle-art-of-not-giving-a-f-ck) by Mark Manson
 - [The Almanak of Naval Ravikant](https://www.goodreads.com/book/show/54898389-the-almanack-of-naval-ravikant) by Eric Jorgenson
-- [Zero to One](https://www.goodreads.com/book/show/18050143-zero-to-one) by Peter Thiel
+
 - [Focus on What Matters](https://www.goodreads.com/book/show/230254696-focus-on-what-matters) by Darius Foroux
 - [Do It Today](https://www.goodreads.com/book/show/40601527-do-it-today) by Darius Foroux
 - [The Art of Letting Go](https://www.goodreads.com/book/show/166819698-the-art-of-letting-go) by Nick Trenton
