@@ -1,24 +1,29 @@
 ## ★ Software Engineering
 - Test-Driven Development (TDD)
   - [Test Driven Development: By Example](https://www.goodreads.com/book/show/387190.Test_Driven_Development) by Kent Beck
-  - [Agile Principles, Patterns, and Practices in C#]() by Robert C. Martin
+  - [Growing Object-Oriented Software Guided by Tests](https://www.goodreads.com/book/show/4268826-growing-object-oriented-software-guided-by-tests) by Steve Freeman, Nat Pryce
+  - [Agile Principles, Patterns, and Practices in C#](https://www.goodreads.com/book/show/84983.Agile_Principles_Patterns_and_Practices_in_C_) by Robert C. Martin
 - Domain-Driven Design (DDD)
-  - [Implementing Domain-Driven Design]() by Vaughn Vernon
-  - [Domain-Driven Design]() by Eric Evans
+  - [Implementing Domain-Driven Design](https://www.goodreads.com/book/show/15756865-implementing-domain-driven-design) by Vaughn Vernon
+  - [Domain-Driven Design](https://www.goodreads.com/book/show/179133.Domain_Driven_Design) by Eric Evans
+  - [Patterns, Principles, and Practices of Domain-Driven Design](https://www.goodreads.com/book/show/25531393-patterns-principles-and-practices-of-domain-driven-design) by Scott Millet
 - Legacy Code & Refactoring
-  - [Working Effectively with Legacy Code]() by Michael C. Feathers
-  - [Refactoring]() by Martin Fowler
+  - [Working Effectively with Legacy Code](https://www.goodreads.com/book/show/44919.Working_Effectively_with_Legacy_Code) by Michael C. Feathers
+  - [Refactoring](https://www.goodreads.com/book/show/44936.Refactoring) by Martin Fowler
+  - [Refactoring to Patterns](https://www.goodreads.com/book/show/85041.Refactoring_to_Patterns) by Joshua Kerievsky
 - Software Design & Architecture
-  - [Clean Architecture]()
-  - [Code Complete 2]()
-  - [Designing Data Intensive Applications]()
+  - [The Mythical Man-Month](https://www.goodreads.com/book/show/13629.The_Mythical_Man_Month) by Frederick P. Brooks Jr.
+  - [Clean Architecture](https://www.goodreads.com/book/show/18043011-clean-architecture) by Robert C. Martin
+  - [Clean Code](https://www.goodreads.com/book/show/3735293-clean-code) by Robert C. Martin
+  - [Code Complete 2](https://www.goodreads.com/book/show/4845.Code_Complete) by Steve McConnell
+  - [Designing Data Intensive Applications](https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications) by Martin Kleppmann
 - Coding Practices & Readability
-  - [The Pragmatic Programmer]() by Andrew Hunt & David Thomas
-  - [Code That Fits In Your Head]() by Mark Seeman
+  - [The Pragmatic Programmer](https://www.goodreads.com/book/show/4099.The_Pragmatic_Programmer) by Andrew Hunt & David Thomas
+  - [Code That Fits In Your Head](https://www.goodreads.com/book/show/57345272-code-that-fits-in-your-head) by Mark Seeman
 - .NET Internals & Performance
-  - [CLR via C#]() by Jeffrey Richter
-  - [Pro .NET Memory Management]() by Konrad Kokosa
-  - [Pro .NET Benchmarking]() by Andrey Akinshin
+  - [CLR via C#](https://www.goodreads.com/book/show/7121415-clr-via-c) by Jeffrey Richter
+  - [Pro .NET Memory Management](https://www.goodreads.com/book/show/41738065-pro-net-memory-management) by Konrad Kokosa
+  - [Pro .NET Benchmarking](https://www.goodreads.com/book/show/45159905-pro-net-benchmarking) by Andrey Akinshin
 
 
 <!--
