@@ -1,18 +1,18 @@
 Ever wondered how the request is processed before it hits a secured endpoint? What checks it must pass through to access the endpoint? <br>
 In this 3 part series, we will dissect how ASP.NET Core processes an HTTP request through 3 critical middlewares: _Routing_, _Authentication_, and _Authorization_.
 
-### [Part 1 — Routing](https://github.com/phougatv/phougatv/wiki/Part-1-%E2%80%94-Routing)
+## [Part 1 — Routing](https://github.com/phougatv/phougatv/wiki/Part-1-%E2%80%94-Routing)
 Routing is the GPS of our application. We will try to answer the following:
 - How does routing maps the incoming requests to correct endpoints?
 - How and why does it attaches endpoint specific metadata to the `HttpContext` of the request?
 
-### [Part 2 — Authentication](https://github.com/phougatv/phougatv/wiki/Part-2-%E2%80%94-Authentication)
+## [Part 2 — Authentication](https://github.com/phougatv/phougatv/wiki/Part-2-%E2%80%94-Authentication)
 Authentication establishes the identity of the incoming requests. We will learn about:
 - `AddAuthentication` extension method and its role in authentication?
 - `UseAuthentication` extension method and how does it establishes identity and sets it in the `HttpContext` of the request?
 - What happens if authentication fails?
 
-### [Part 3 — Authorization](https://github.com/phougatv/phougatv/wiki/Part-3-%E2%80%94-Authorization)
+## [Part 3 — Authorization](https://github.com/phougatv/phougatv/wiki/Part-3-%E2%80%94-Authorization)
 Authorization enforces the policies/roles/claims on an incoming request to see if it is authorized to access the endpoint. We will learn about:
 - Policies, Roles, and Claims based authorization
 - `[Authorize]` attribute
