@@ -11,6 +11,7 @@
   - [Working Effectively with Legacy Code](https://www.goodreads.com/book/show/44919.Working_Effectively_with_Legacy_Code) by Michael C. Feathers
   - [Refactoring](https://www.goodreads.com/book/show/44936.Refactoring) by Martin Fowler
   - [Refactoring to Patterns](https://www.goodreads.com/book/show/85041.Refactoring_to_Patterns) by Joshua Kerievsky
+  - [Head First Design Patterns](https://www.goodreads.com/book/show/58128.Head_First_Design_Patterns) by Eric Freeman, Bert Bates
 - Software Design & Architecture
   - [The Mythical Man-Month](https://www.goodreads.com/book/show/13629.The_Mythical_Man_Month) by Frederick P. Brooks Jr.
   - [Clean Architecture](https://www.goodreads.com/book/show/18043011-clean-architecture) by Robert C. Martin
@@ -22,9 +23,9 @@
   - [Code That Fits In Your Head](https://www.goodreads.com/book/show/57345272-code-that-fits-in-your-head) by Mark Seeman
 - .NET Internals & Performance
   - [CLR via C#](https://www.goodreads.com/book/show/7121415-clr-via-c) by Jeffrey Richter
+  - [Concurrency in C#]() by Stephen Cleary
   - [Pro .NET Memory Management](https://www.goodreads.com/book/show/41738065-pro-net-memory-management) by Konrad Kokosa
   - [Pro .NET Benchmarking](https://www.goodreads.com/book/show/45159905-pro-net-benchmarking) by Andrey Akinshin
-
 
 <!--
 - [Implementation Patterns](https://www.goodreads.com/book/show/781559.Implementation_Patterns) by Kent Beck
