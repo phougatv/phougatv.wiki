@@ -1,4 +1,4 @@
-## ★★★ Software Engineering
+## ★ Software Engineering
 - Test-Driven Development (TDD)
   - [Test Driven Development: By Example](https://www.goodreads.com/book/show/387190.Test_Driven_Development) by Kent Beck
   - [Agile Principles, Patterns, and Practices in C#]() by Robert C. Martin
@@ -35,7 +35,7 @@
 - [System Design Interview - An Insider's Guide: Volume 1](https://www.goodreads.com/book/show/54109255-system-design-interview-an-insider-s-guide) by Alex Xu and Sahn Lam
 - [System Design Interview - An Insider's Guide: Volume 2](https://www.goodreads.com/book/show/60631342-system-design-interview-an-insider-s-guide) by Alex Xu and Sahn Lam -->
 
-## ★★★ Personal Growth
+## ★ Personal Growth
 - [Deep Work](https://www.goodreads.com/book/show/25744928-deep-work) by Cal Newport
 - [Atomic Habits](https://www.goodreads.com/book/show/40121378-atomic-habits) by James Clear
 - [Mindset](https://www.goodreads.com/book/show/40745.Mindset) by Dr Carol S. Dweck
