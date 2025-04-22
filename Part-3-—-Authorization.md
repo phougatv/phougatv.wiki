@@ -22,7 +22,7 @@ Here are ways in which one can apply roles via `[Authorize]` attribute:
   }
   ```
 
-- **`Logical OR`**, user is only authorized to access the API when it has at least one role:
+- Specifying multiple roles in a single `[Authorize]` attribute (e.g., `Roles = "Hr, Manager"`) uses **`Logical OR`**—the user needs at least one role to access the endpoint:
   ```csharp
   [Route("api/[controller]")]
   [ApiController]
@@ -34,7 +34,7 @@ Here are ways in which one can apply roles via `[Authorize]` attribute:
   }
   ```
 
-- **`Logical AND`**, user is only authorized to access the API when it has both the roles:
+- Specifying a different role in multiple `[Authorize]` attribute uses **`Logical AND`**—the user needs both the roles to access the endpoint:
   ```csharp
   [Route("api/[controller]")]
   [ApiController]
@@ -79,7 +79,7 @@ A Claim is key-value pair (e.g., `Email: alice@example.com`, `Permission: Delete
   }
   ```
 
-- Create a policy for the claim: In `Program.cs`, define a policy that requires the `Department` claim. The policy is applied to an endpoint via `[Authorize]` attribute and that endpoint is only accessible by the user that has all the required claim and role of the policy.
+- Create a policy for the claim: In `Program.cs`, define a policy that requires the `Department` claim. The policy is applied to an endpoint via `[Authorize]` attribute and that endpoint is only accessible by the user that has been authenticated and has all the required claims and roles of the policy.
   ```csharp
   builder.Services.AddAuthorization(options =>
   {
@@ -128,10 +128,10 @@ It combines roles, claims, and custom logic into reusable policies for granular 
     // Combine claims and roles
     options.AddPolicy("FinanceEditor", policy => policy
       .RequireRole("Editor")
-      .RequireClaim("Department", "Finance");
+      .RequireClaim("Department", "Finance"));
 
     options.AddPolicy("IsExecutive", policy => policy
-      .Requirement.Add(new IsExecutive(true));
+      .Requirements.Add(new IsExecutive(true));
   });
   ```
 
@@ -144,9 +144,9 @@ It combines roles, claims, and custom logic into reusable policies for granular 
     return Ok();
   }
 
+  // applying multiple `[Authorize]` attributes requires the user to satisfy all policies (`logical AND`)
   [Authorize(Policy = "IsExecutive")]
   [Authorize(Policy = "FinanceEditor")]
-  // This endpoint is accessible by the user that has "Editor" role, "Department: Finance" claim, and custom "IsExecutive: true" claim
   public IActionResult DeleteFinanceDashboard()
   {
     return Ok();
@@ -155,11 +155,12 @@ It combines roles, claims, and custom logic into reusable policies for granular 
 
 ## 3. How authorization works
 ### 3.i Role of `[Authorize]` attribute
+- **Specify Authentication Schemes:** It can specify authentication schemes (e.g., `[Authorize(AuthenticationSchemes = "Bearer")]`) that must be used to authenticate the user.
 - **Attaches authorization metadata:** It marks the endpoints (`controllers/action-methods`) as requiring authorization
 - **Specifies Policies/Roles/Claims:** Defines what requirements a request must satisfy (e.g., `[Authorize(Roles = "Admin")]`) to successfully access the requested endpoint.
 
 ### 3.ii `AddAuthorization`—Registering services and policies
-The `AddAuthorization` method is called in the `ConfigureServices` method (or `Program.cs` in newer versions) to set up authorization services and register policies in the dependency injection (DI) container.
+The `AddAuthorization` method is called in the `ConfigureServices` method (or `Program.cs` in newer versions) to set up authorization services and register policies in `AuthorizationOptions` in the dependency injection (DI) container.
 - **Registers authorization ervices:** Calling `services.AddAuthorization()` adds essential authorization services to the DI container.
 - **Defines policies:** We can define named policies using `options.AddPolicy`. Policies are reusable sets of requirements (e.g., roles, claims, or custom logic) that incoming request must meet to access resources.
 
@@ -197,7 +198,11 @@ The authorization middleware is where the actual authorization of the incoming r
 
 - The metadata of `[Authorize]` attribute, applied to the endpoints, is fetched as follows: `var authorizeData = endpoint?.Metadata.GetOrderedMetadata<IAuthorizeData>() ?? Array.Empty<IAuthorizeData>();`
 
-- Here the middleware combines all the authorization data and policies into a single [Authorization Policy](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Core/src/AuthorizationPolicy.cs#L17) using: `policy = await AuthorizationPolicy.CombineAsync(_policyProvider, authorizeData, policies);`
+- This step combines all the authorization data (`[Authorize]` attributes) and explicit policies into a single [Authorization Policy](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Core/src/AuthorizationPolicy.cs#L17) using:
+```csharp
+//All requirements must be satisfied (logical AND)
+policy = await AuthorizationPolicy.CombineAsync(_policyProvider, authorizeData, policies);
+```
 
 - The following code handles [Authorization Requirement Data](https://github.com/dotnet/aspnetcore/blob/main/src/Security/Authorization/Core/src/IAuthorizationRequirementData.cs#L11), which allows adding custom requirements e.g., `IsExecutive = true`:
   ```csharp
@@ -220,7 +225,7 @@ The authorization middleware is where the actual authorization of the incoming r
   }
   ```
 
-- In this step, it checks if the endpoint is marked with `[AllowAnonymous]` attribute and if it is, then it allows the request to pass through to the next middleware:
+- In this step, it checks if the endpoint is marked with `[AllowAnonymous]` attribute and if it is, then it skips authorization (_but authentication still runs to populate the_ `HttpContext.User`) and allows the request to pass through to the next middleware:
   ```csharp
   // Allow Anonymous still wants to run authorization to populate the User but skips any failure/challenge handling
   if (endpoint?.Metadata.GetMetadata<IAllowAnonymous>() != null)
