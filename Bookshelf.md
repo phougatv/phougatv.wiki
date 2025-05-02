@@ -21,7 +21,7 @@
 - Coding Practices & Readability
   - [The Pragmatic Programmer](https://www.goodreads.com/book/show/4099.The_Pragmatic_Programmer) by Andrew Hunt & David Thomas
   - [Code That Fits In Your Head](https://www.goodreads.com/book/show/57345272-code-that-fits-in-your-head) by Mark Seeman
-- .NET Internals & Performance
+- C# .NET Internals & Performance
   - [CLR via C#](https://www.goodreads.com/book/show/7121415-clr-via-c) by Jeffrey Richter
   - [Concurrency in C#]() by Stephen Cleary
   - [Pro .NET Memory Management](https://www.goodreads.com/book/show/41738065-pro-net-memory-management) by Konrad Kokosa
