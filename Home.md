@@ -25,6 +25,9 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
     - [Middleware]()
     - [CORS - Cross Origin Resource Sharing]()
     - [MVC Filter Pipeline]()
+- CI/CD
+  - Containerization
+  - GitHub Actions
 - EF Core
 - Databases
   - SQL
