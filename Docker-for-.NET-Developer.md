@@ -7,10 +7,15 @@ Follow [How to install Linux on Windows with WSL](https://learn.microsoft.com/en
 - Ways to run multiple Linux distributions with WSL
 - and more...
 
+A few important links:
+- [WSL 2 where is Docker volume location?](https://github.com/microsoft/WSL/discussions/4176)
+- [Where Docker image is stored with Docker Desktop for Windows?](https://stackoverflow.com/questions/62380124/where-docker-image-is-stored-with-docker-desktop-for-windows)
+- [How to set up Docker within Windows System for Linux (WSL 2) on Windows 10](https://www.hanselman.com/blog/how-to-set-up-docker-within-windows-system-for-linux-wsl2-on-windows-10)
+
 ## Running Docker in WSL 2
-- Follow [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop) to learn:
-  - first help you uninstall Docker Desktop and
-  - then how to install Docker/Docker Compose v2 in WSL 2.
+Follow [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop) to learn:
+- first help you uninstall Docker Desktop and
+- then how to install Docker/Docker Compose v2 in WSL 2.
 
 ## Docker
 ### Concepts
@@ -31,6 +36,15 @@ Follow [How to install Linux on Windows with WSL](https://learn.microsoft.com/en
   - [Persisting container data](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/)
   - [Sharing local files with containers](https://docs.docker.com/get-started/docker-concepts/running-containers/sharing-local-files/)
   - [Multi-container applications](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/)
+
+### Commands and Tips
+- `docker run -d -p 8080:80 docker/welcom-to-docker`, the output from this command is the full container ID: `191e4922924082483092d320cb960e5f7160be0d8611d9e23e35e2a198cc5f97`.
+- List all running containers: `docker ps`
+- List all containers (running or stopped): `docker ps -a`
+- Stop a container: `docker stop <the-container-id>`. When referencing containers by ID, you don't need to provide the full ID. You only need to provide enough of the ID to make it unique. Since there is only one container running, it can be stopped using the `docker stop 1` command, because using `1` is enough to uniquely identify the container at this point.
+- To search for images on Docker Hub, we can use the `docker search <image_name>` command.
+- `docker pull <image_name>` to pull the image. When this command is executed, we will see multiple lines with the following format: `<Short UUID>: Download Complete`, each line represents a different downloaded layer of the image. Remember that each layer is a set of filesystem changes and provides functionality of the image.
+- `docker image ls` shows a list of Docker images currently available on our system. The `docker/welcome-to-docker` image has a total size of approximately 18.6MB. The image size represented here reflects the uncompressed size of the image, not the downloaded size of the layers.
 
 ### Workshop
 - [Part 1: Containerize an application](https://docs.docker.com/get-started/workshop/02_our_app/)
