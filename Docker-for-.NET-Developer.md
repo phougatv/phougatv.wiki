@@ -1,9 +1,3 @@
-In this post we will learn how to deploy an ASP.NET Core Web API application in Docker container.
-
-## 1. Create a simple `Hello Docker` web API
-
-
-## 2. Install Linux on Windows using WSL (Windows Subsystem for Linux)
 > [!CAUTION]
 > We need to structure the blog in such a manner that it contains all these details in an easy and understandable manner.
 > - First explain why do we need Linux installed using WSL 2 on Windows, then explain how to install it.
@@ -13,6 +7,15 @@ In this post we will learn how to deploy an ASP.NET Core Web API application in 
 > - Then explain how does the released ASP.NET Core code is deployed in the Docker containers. And which container port to map to the port of the host machine. How to find which port of the container is being used by the application? Provide links to the official documentation.
 > - Also describe the issues that we encountered while doing deploying the application and how to resolve them. How to use `docker logs <container_id>` to look for any mishaps during the start of the container from the image.
 > - Explain what are multi-stage builds, why should we care about them? What are the best practices to follow for multi-stage builds.
+
+
+
+In this post we will learn how to deploy an ASP.NET Core Web API application in Docker container.
+
+## 1. Create a simple `Hello Docker` web API
+
+
+## 2. Install Linux on Windows using WSL (Windows Subsystem for Linux)
 
 
 Follow [How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install) to learn how to:
