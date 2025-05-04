@@ -1,4 +1,4 @@
-## WSL (Windows Subsystem for Linux)
+## Install Linux on Windows using WSL (Windows Subsystem for Linux)
 Follow [How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install) to learn how to:
 - Install WSL command
 - Change the default Linux distribution installed
@@ -12,10 +12,10 @@ A few important links:
 - [Where Docker image is stored with Docker Desktop for Windows?](https://stackoverflow.com/questions/62380124/where-docker-image-is-stored-with-docker-desktop-for-windows)
 - [How to set up Docker within Windows System for Linux (WSL 2) on Windows 10](https://www.hanselman.com/blog/how-to-set-up-docker-within-windows-system-for-linux-wsl2-on-windows-10)
 
-## Running Docker in WSL 2
+## Run Docker in WSL 2
 Follow [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop) to learn:
 - first help you uninstall Docker Desktop and
-- then how to install Docker/Docker Compose v2 in WSL 2.
+- then how to install Docker/Docker Compose v2 in WSL 2
 
 ## Docker
 ### Concepts
@@ -45,7 +45,7 @@ Follow [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.co
   - `docker/welcome-to-docker` part specifies the Docker image used to create the container. Here `docker` is the repository name and `welcome-to-docker` is the image name.
   - the output from this command is the full container ID: `191e4922924082483092d320cb960e5f7160be0d8611d9e23e35e2a198cc5f97`.
 - `docker ps` — lists all running containers
-- `docker ps -a` — lists all containers both running and stopped.
+- `docker ps -a` — lists all containers both running and stopped
 - Stop a container: `docker stop <the-container-id>`. When referencing containers by ID, you don't need to provide the full ID. You only need to provide enough of the ID to make it unique. Since there is only one container running, it can be stopped using the `docker stop 1` command, because using `1` is enough to uniquely identify the container at this point.
 - To search for images on Docker Hub, we can use the `docker search <image_name>` command.
 - `docker pull <image_name>` to pull the image. When this command is executed, we will see multiple lines with the following format: `<Short UUID>: Download Complete`, each line represents a different downloaded layer of the image. Remember that each layer is a set of filesystem changes and provides functionality of the image.
