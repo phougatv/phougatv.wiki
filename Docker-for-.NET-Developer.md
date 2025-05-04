@@ -18,24 +18,35 @@ Follow [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.co
 - then how to install Docker/Docker Compose v2 in WSL 2
 
 ## Docker
-### Concepts
-- The basics
-  - [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
-  - [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)
-  - [What is a registry?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/)
-  - [What is Docker Compose?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/)
-- Building images
-  - [Understanding the image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
-  - [Writing a Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)
-  - [Build, tag, and publish and image](https://docs.docker.com/get-started/docker-concepts/building-images/build-tag-and-publish-an-image/)
-  - [Using the build cache](https://docs.docker.com/get-started/docker-concepts/building-images/using-the-build-cache/)
-  - [Multi-stage builds](https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/)
-- Running containers
-  - [Publishing and exposing ports](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/)
-  - [Overriding container defaults](https://docs.docker.com/get-started/docker-concepts/running-containers/overriding-container-defaults/)
-  - [Persisting container data](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/)
-  - [Sharing local files with containers](https://docs.docker.com/get-started/docker-concepts/running-containers/sharing-local-files/)
-  - [Multi-container applications](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/)
+### Documentation
+- Concepts
+  - The basics
+    - [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
+    - [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)
+    - [What is a registry?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/)
+    - [What is Docker Compose?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/)
+  - Building images
+    - [Understanding the image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
+    - [Writing a Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)
+    - [Build, tag, and publish and image](https://docs.docker.com/get-started/docker-concepts/building-images/build-tag-and-publish-an-image/)
+    - [Using the build cache](https://docs.docker.com/get-started/docker-concepts/building-images/using-the-build-cache/)
+    - [Multi-stage builds](https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/)
+  - Running containers
+    - [Publishing and exposing ports](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/)
+    - [Overriding container defaults](https://docs.docker.com/get-started/docker-concepts/running-containers/overriding-container-defaults/)
+    - [Persisting container data](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/)
+    - [Sharing local files with containers](https://docs.docker.com/get-started/docker-concepts/running-containers/sharing-local-files/)
+    - [Multi-container applications](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/)
+- Workshop
+  - [Part 1: Containerize an application](https://docs.docker.com/get-started/workshop/02_our_app/)
+  - [Part 2: Update the application](https://docs.docker.com/get-started/workshop/03_updating_app/)
+  - [Part 3: Share the application](https://docs.docker.com/get-started/workshop/04_sharing_app/)
+  - [Part 4: Persist the DB](https://docs.docker.com/get-started/workshop/05_persisting_data/)
+  - [Part 5: Use bind mounts](https://docs.docker.com/get-started/workshop/06_bind_mounts/)
+  - [Part 6: Multi-container apps](https://docs.docker.com/get-started/workshop/07_multi_container/)
+  - [Part 7: Use Docker Compose](https://docs.docker.com/get-started/workshop/08_using_compose/)
+  - [Part 8: Image-building best practices](https://docs.docker.com/get-started/workshop/09_image_best/)
+  - [Part 9: What next](https://docs.docker.com/get-started/workshop/10_what_next/)
 
 ### Commands
 | Command | Description |
@@ -58,14 +69,3 @@ Follow [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.co
 > - While using `docker stop <the-container-id>` command, we don't need to provide the full ID, we only need to provide enough of the ID to make it unique. Since there is only one container running, it can be stopped using the `docker stop 1` command. Because using `1` is enough to uniquely identify the container at this point.
 > - When `docker pull <image_name>` is executed, we will see multiple lines with the following format: `<Short UUID>: Download Complete`, each line represents a different downloaded layer of the image. Remember that each layer is a set of filesystem changes and provides functionality of the image.
 > - `docker image ls` command lists Docker images currently available on our system. The `welcome-to-docker` image has a total size of approximately 18.6MB. The image size represented here reflects the uncompressed size of the image, not the downloaded size of the layers.
-
-### Workshop
-- [Part 1: Containerize an application](https://docs.docker.com/get-started/workshop/02_our_app/)
-- [Part 2: Update the application](https://docs.docker.com/get-started/workshop/03_updating_app/)
-- [Part 3: Share the application](https://docs.docker.com/get-started/workshop/04_sharing_app/)
-- [Part 4: Persist the DB](https://docs.docker.com/get-started/workshop/05_persisting_data/)
-- [Part 5: Use bind mounts](https://docs.docker.com/get-started/workshop/06_bind_mounts/)
-- [Part 6: Multi-container apps](https://docs.docker.com/get-started/workshop/07_multi_container/)
-- [Part 7: Use Docker Compose](https://docs.docker.com/get-started/workshop/08_using_compose/)
-- [Part 8: Image-building best practices](https://docs.docker.com/get-started/workshop/09_image_best/)
-- [Part 9: What next](https://docs.docker.com/get-started/workshop/10_what_next/)
