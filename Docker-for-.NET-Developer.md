@@ -44,12 +44,17 @@ Follow [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.co
   - `-p 8080:80` flag configures port mapping, binding port `8080` on the host machine to port 80 inside the container. This allows external traffic directed to the host's port 8080 to be forwarded to port `80` of the container, where the application (likely a web server) is listening.
   - `docker/welcome-to-docker` part specifies the Docker image used to create the container. Here `docker` is the repository name and `welcome-to-docker` is the image name.
   - the output from this command is the full container ID: `191e4922924082483092d320cb960e5f7160be0d8611d9e23e35e2a198cc5f97`.
+
+
+
+
+
 - `docker ps` — lists all running containers
 - `docker ps -a` — lists all containers both running and stopped
-- Stop a container: `docker stop <the-container-id>`. When referencing containers by ID, you don't need to provide the full ID. You only need to provide enough of the ID to make it unique. Since there is only one container running, it can be stopped using the `docker stop 1` command, because using `1` is enough to uniquely identify the container at this point.
-- To search for images on Docker Hub, we can use the `docker search <image_name>` command.
-- `docker pull <image_name>` to pull the image. When this command is executed, we will see multiple lines with the following format: `<Short UUID>: Download Complete`, each line represents a different downloaded layer of the image. Remember that each layer is a set of filesystem changes and provides functionality of the image.
-- `docker image ls` shows a list of Docker images currently available on our system. The `docker/welcome-to-docker` image has a total size of approximately 18.6MB. The image size represented here reflects the uncompressed size of the image, not the downloaded size of the layers.
+- `docker stop <the-container-id>` — stops the container using the UUID. When referencing containers by ID, we don't need to provide the full ID, we only need to provide enough of the ID to make it unique. Since there is only one container running, it can be stopped using the `docker stop 1` command, because using `1` is enough to uniquely identify the container at this point.
+- `docker search <image_name>` — to search for images on Docker Hub
+- `docker pull <image_name>` — to pull the image. When this command is executed, we will see multiple lines with the following format: `<Short UUID>: Download Complete`, each line represents a different downloaded layer of the image. Remember that each layer is a set of filesystem changes and provides functionality of the image.
+- `docker image ls` — shows a list of Docker images currently available on our system. The `docker/welcome-to-docker` image has a total size of approximately 18.6MB. The image size represented here reflects the uncompressed size of the image, not the downloaded size of the layers.
 
 ### Workshop
 - [Part 1: Containerize an application](https://docs.docker.com/get-started/workshop/02_our_app/)
