@@ -26,7 +26,7 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
     - [CORS - Cross Origin Resource Sharing]()
     - [MVC Filter Pipeline]()
 - CI/CD
-  - [Docker for .NET Developer](https://github.com/phougatv/phougatv/wiki/Docker-for-.NET-Developer)
+  - [Docker for ASP.NET Core Web APIs](https://github.com/phougatv/phougatv/wiki/Docker-for-.NET-Developer)
   - GitHub Actions
 - EF Core
 - Databases
