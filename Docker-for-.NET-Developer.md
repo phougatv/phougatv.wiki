@@ -1,12 +1,92 @@
 > [!CAUTION]
 > We need to structure the blog in such a manner that it contains all these details in an easy and understandable manner.
-> - First explain why do we need Linux installed using WSL 2 on Windows, then explain how to install it.
+> - <strike>First explain why do we need Linux installed using WSL 2 on Windows, then explain how to install it</strike>.
 > - Then explain how to navigate to the source code folder using the Linux shell.
 > - Then explain Docker commands in detail.
 > - Then explain how to build the image from the published code.
 > - Then explain how does the released ASP.NET Core code is deployed in the Docker containers. And which container port to map to the port of the host machine. How to find which port of the container is being used by the application? Provide links to the official documentation.
 > - Also describe the issues that we encountered while doing deploying the application and how to resolve them. How to use `docker logs <container_id>` to look for any mishaps during the start of the container from the image.
 > - Explain what are multi-stage builds, why should we care about them? What are the best practices to follow for multi-stage builds.
+
+## 1. Docker
+### 1.1 Concepts & workshop
+This section contains the links to the official Docker documentation.
+- The basics
+  - [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
+  - [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)
+  - [What is a registry?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/)
+  - [What is Docker Compose?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/)
+- Building images
+  - [Understanding the image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
+  - [Writing a Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)
+  - [Build, tag, and publish and image](https://docs.docker.com/get-started/docker-concepts/building-images/build-tag-and-publish-an-image/)
+  - [Using the build cache](https://docs.docker.com/get-started/docker-concepts/building-images/using-the-build-cache/)
+  - [Multi-stage builds](https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/)
+- Running containers
+  - [Publishing and exposing ports](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/)
+  - [Overriding container defaults](https://docs.docker.com/get-started/docker-concepts/running-containers/overriding-container-defaults/)
+  - [Persisting container data](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/)
+  - [Sharing local files with containers](https://docs.docker.com/get-started/docker-concepts/running-containers/sharing-local-files/)
+  - [Multi-container applications](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/)
+- Workshop
+  - [Part 1: Containerize an application](https://docs.docker.com/get-started/workshop/02_our_app/)
+  - [Part 2: Update the application](https://docs.docker.com/get-started/workshop/03_updating_app/)
+  - [Part 3: Share the application](https://docs.docker.com/get-started/workshop/04_sharing_app/)
+  - [Part 4: Persist the DB](https://docs.docker.com/get-started/workshop/05_persisting_data/)
+  - [Part 5: Use bind mounts](https://docs.docker.com/get-started/workshop/06_bind_mounts/)
+  - [Part 6: Multi-container apps](https://docs.docker.com/get-started/workshop/07_multi_container/)
+  - [Part 7: Use Docker Compose](https://docs.docker.com/get-started/workshop/08_using_compose/)
+  - [Part 8: Image-building best practices](https://docs.docker.com/get-started/workshop/09_image_best/)
+  - [Part 9: What next](https://docs.docker.com/get-started/workshop/10_what_next/)
+
+### 1.2 Why we need Linux to install Docker
+The Docker CLI (command line) needs a background service called the Docker daemon (`dockerd`) to work. This daemon needs Linux kernel for its features like `namespaces` and `cgroups`. Windows doesn't have these natively, so using the WSL (Windows Subsystem for Linux) bridges the gap by adding a lightweight Linux kernel to Windows. This lets us install Docker Engine (CLI + Daemon) directly in a Linux environment (Ubuntu, in our case) on our Windows machine.
+
+We can browse [this blog post](https://learn.microsoft.com/en-us/windows/wsl/install) to see how to install Linux on Windows with WSL.
+
+### 1.3 Install Docker
+Go through [this blog post](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop) to successfully install Docker in WSL 2.
+In case this is the first time your installing Docker on your machine visit this post and start with Step 2. In case if your machine is using Docker Desktop
+
+### 1.4 Access file on Windows via Linux shell
+We can access `C:` drive of our Windows machine via Linux shell, as follows:
+```shell
+username@PC_name:~$ cd /mnt/c
+```
+
+And when you hit enter you can type the `ls` command, this will show us all the files and folders of our `C:` drive as follows:
+```shell
+username@PC_name:/mnt/c$ ls
+```
+
+### 1.5 Commands
+| Command | Description |
+| --- | --- |
+| `docker run -d -p 8080:80 docker/welcome-to-docker` | Creates and starts a new container from the specified image in detached mode |
+| `docker ps`                                         | Lists all running containers |
+| `docker ps -a`                                      | Lists all containers both running and stopped |
+| `docker stop <the-container-id>`                    | Stops the container with the specified UUID |
+| `docker search <image_name>`                        | Searches specified image on Docker Hub |
+| `docker pull <image_name>`                          | Pulls the image |
+| `docker image ls`                                   | Lists the Docker images currently available on our system |
+
+> [!NOTE]
+> - `docker run -d -p 8080:80 docker/welcome-to-docker` does the following
+>   - `docker run` instructs Docker to create and start a new container from the specified image (`docker/welcome-to-docker` in our case).
+>   - `-d` flag runs the container in detached mode, meaning it operates in the background rather than keeping the terminal session tied to the container's output.
+>   - `-p 8080:80` flag configures port mapping, binding port `8080` on the host machine to port 80 inside the container. This allows external traffic directed to the host's port 8080 to be forwarded to port `80` of the container, where the application (likely a web server) is listening.
+>   - `docker/welcome-to-docker` part specifies the Docker image used to create the container. Here `docker` is the repository name and `welcome-to-docker` is the image name.
+>   - the output from this command is the full container ID: `191e4922924082483092d320cb960e5f7160be0d8611d9e23e35e2a198cc5f97`.
+> - While using `docker stop <the-container-id>` command, we don't need to provide the full ID, we only need to provide enough of the ID to make it unique. Since there is only one container running, it can be stopped using the `docker stop 1` command. Because at this point, using `1` is enough to uniquely identify the container.
+> - When `docker pull <image_name>` is executed, we will see multiple lines with the following format: `<Short UUID>: Download Complete`, each line represents a different downloaded layer of the image. Remember that each layer is a set of filesystem changes and provides functionality of the image.
+> - `docker image ls` command lists Docker images currently available on our system. The `welcome-to-docker` image has a total size of approximately 18.6MB. The image size represented here reflects the uncompressed size of the image, not the downloaded size of the layers.
+
+## 2. ASP.NET Core Web API
+### 2.1 Create `Hello Docker` web API app
+### 2.2 Publish app via CLI
+### 2.3 Create Dockerfile
+
+## 3. Deploying the app in the Docker container
 
 
 
@@ -41,52 +121,7 @@ Follow [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.co
 ## Docker
 ### Documentation
 - Concepts
-  - The basics
-    - [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
-    - [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)
-    - [What is a registry?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/)
-    - [What is Docker Compose?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/)
-  - Building images
-    - [Understanding the image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
-    - [Writing a Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)
-    - [Build, tag, and publish and image](https://docs.docker.com/get-started/docker-concepts/building-images/build-tag-and-publish-an-image/)
-    - [Using the build cache](https://docs.docker.com/get-started/docker-concepts/building-images/using-the-build-cache/)
-    - [Multi-stage builds](https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/)
-  - Running containers
-    - [Publishing and exposing ports](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/)
-    - [Overriding container defaults](https://docs.docker.com/get-started/docker-concepts/running-containers/overriding-container-defaults/)
-    - [Persisting container data](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/)
-    - [Sharing local files with containers](https://docs.docker.com/get-started/docker-concepts/running-containers/sharing-local-files/)
-    - [Multi-container applications](https://docs.docker.com/get-started/docker-concepts/running-containers/multi-container-applications/)
-- Workshop
-  - [Part 1: Containerize an application](https://docs.docker.com/get-started/workshop/02_our_app/)
-  - [Part 2: Update the application](https://docs.docker.com/get-started/workshop/03_updating_app/)
-  - [Part 3: Share the application](https://docs.docker.com/get-started/workshop/04_sharing_app/)
-  - [Part 4: Persist the DB](https://docs.docker.com/get-started/workshop/05_persisting_data/)
-  - [Part 5: Use bind mounts](https://docs.docker.com/get-started/workshop/06_bind_mounts/)
-  - [Part 6: Multi-container apps](https://docs.docker.com/get-started/workshop/07_multi_container/)
-  - [Part 7: Use Docker Compose](https://docs.docker.com/get-started/workshop/08_using_compose/)
-  - [Part 8: Image-building best practices](https://docs.docker.com/get-started/workshop/09_image_best/)
-  - [Part 9: What next](https://docs.docker.com/get-started/workshop/10_what_next/)
+
+
 
 ### Commands
-| Command | Description |
-| --- | --- |
-| `docker run -d -p 8080:80 docker/welcome-to-docker` | Creates and starts a new container from the specified image in detached mode |
-| `docker ps`                                         | Lists all running containers |
-| `docker ps -a`                                      | Lists all containers both running and stopped |
-| `docker stop <the-container-id>`                    | Stops the container with the specified UUID |
-| `docker search <image_name>`                        | Searches specified image on Docker Hub |
-| `docker pull <image_name>`                          | Pulls the image |
-| `docker image ls`                                   | Lists the Docker images currently available on our system |
-
-> [!NOTE]
-> - `docker run -d -p 8080:80 docker/welcome-to-docker` does the following
->   - `docker run` instructs Docker to create and start a new container from the specified image (`docker/welcome-to-docker` in our case).
->   - `-d` flag runs the container in detached mode, meaning it operates in the background rather than keeping the terminal session tied to the container's output.
->   - `-p 8080:80` flag configures port mapping, binding port `8080` on the host machine to port 80 inside the container. This allows external traffic directed to the host's port 8080 to be forwarded to port `80` of the container, where the application (likely a web server) is listening.
->   - `docker/welcome-to-docker` part specifies the Docker image used to create the container. Here `docker` is the repository name and `welcome-to-docker` is the image name.
->   - the output from this command is the full container ID: `191e4922924082483092d320cb960e5f7160be0d8611d9e23e35e2a198cc5f97`.
-> - While using `docker stop <the-container-id>` command, we don't need to provide the full ID, we only need to provide enough of the ID to make it unique. Since there is only one container running, it can be stopped using the `docker stop 1` command. Because using `1` is enough to uniquely identify the container at this point.
-> - When `docker pull <image_name>` is executed, we will see multiple lines with the following format: `<Short UUID>: Download Complete`, each line represents a different downloaded layer of the image. Remember that each layer is a set of filesystem changes and provides functionality of the image.
-> - `docker image ls` command lists Docker images currently available on our system. The `welcome-to-docker` image has a total size of approximately 18.6MB. The image size represented here reflects the uncompressed size of the image, not the downloaded size of the layers.
