@@ -3,8 +3,10 @@
 > - <strike>First explain why do we need Linux installed using WSL 2 on Windows, then explain how to install it</strike>
 > - <strike>Then explain how to navigate to the source code folder using the Linux shell</strike>
 > - <strike>Then explain Docker commands in detail</strike>
-> - Then explain how to build the image from the published code.
-> - Then explain how does the released ASP.NET Core code is deployed in the Docker containers. And which container port to map to the port of the host machine. How to find which port of the container is being used by the application? Provide links to the official documentation.
+> - <strike>Then explain how to build the image from the published code</strike>.
+> - <strike>Then explain how does the released ASP.NET Core code is deployed in the Docker containers</strike>.
+> - <strike>And which container port to map to the port of the host machine</strike>.
+> - How to find which port of the container is being used by the application? Provide links to the official documentation.
 > - Also describe the issues that we encountered while doing deploying the application and how to resolve them. How to use `docker logs <container_id>` to look for any mishaps during the start of the container from the image.
 > - Explain what are multi-stage builds, why should we care about them? What are the best practices to follow for multi-stage builds.
 
@@ -146,14 +148,17 @@ ENTRYPOINT ["dotnet", "Hello.Docker.dll"]
 ```
 
 ## 3. Deploying the app in the Docker container
-- Open Ubuntu shell, by pressing `Win` button and typing _Ubuntu_.
-- Navigate to the folder which contains our project file—`Hello.Docker.csproj`, see section [1.4](https://github.com/phougatv/phougatv/wiki/Docker-for-.NET-Developer/#14-access-file-on-windows-via-linux-shell).
-- `docker build -t <image_name> .` (don't miss the `.` after image name) to build the image.
-- `docker run -d -p 5000:8080 <image_name>` to run the container.
-- `docker ps` list all the running containers.
+1. Open Ubuntu shell, by pressing `Win` button and typing _Ubuntu_.
+2. Navigate to the folder which contains our project file—`Hello.Docker.csproj`, see section [1.4](https://github.com/phougatv/phougatv/wiki/Docker-for-.NET-Developer/#14-access-file-on-windows-via-linux-shell).
+3. `docker build -t <image_name> .` (don't miss the `.` after image name) to build the image.
+4. `docker run -d -p 5000:8080 <image_name>` to run the container.
+5. `docker ps` list all the running containers. If it contains the details of our container, means our app code is successfully deployed in the Docker container.
+6. `docker logs <container_id>` to see the logs within the container, here we will see the port number (most likely `8080`) on which our app is listening.
+7. But in point 4, we have mapped `8080` port of the container with the `5000` port of the host machine (our laptop/desktop). So, type `http://localhost:5000/hello` in the browser and we will see the response `Hello Docker!`.
 
 ### 3.1 Likely issues
-
+#### Issue 1 — Version mismatch
+If the application is targeting `.NET 8.0`, and Dockerfile expects `.NET 9.0` as per `FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime`, the container will immediately exit, with `Exit Code 150`, as soon as it starts, because of _invalid or missing dependencies_ in the `published` folder. In this case the dependency is `.NET 8.0` which is missing.
 
 ## 4. Learn more
 - [WSL 2 where is Docker volume location?](https://github.com/microsoft/WSL/discussions/4176)
