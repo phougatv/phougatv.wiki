@@ -155,38 +155,7 @@ ENTRYPOINT ["dotnet", "Hello.Docker.dll"]
 ### 3.1 Likely issues
 
 
-In this post we will learn how to deploy an ASP.NET Core Web API application in Docker container.
-
-## 1. Create a simple `Hello Docker` web API
-
-
-## 2. Install Linux on Windows using WSL (Windows Subsystem for Linux)
-
-
-Follow [How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install) to learn how to:
-- Install WSL command
-- Change the default Linux distribution installed
-- Set up your user info
-- Check which version of WSL you are running
-- Ways to run multiple Linux distributions with WSL
-- and more...
-
-A few important links:
+## 4. Learn more
 - [WSL 2 where is Docker volume location?](https://github.com/microsoft/WSL/discussions/4176)
 - [Where Docker image is stored with Docker Desktop for Windows?](https://stackoverflow.com/questions/62380124/where-docker-image-is-stored-with-docker-desktop-for-windows)
 - [How to set up Docker within Windows System for Linux (WSL 2) on Windows 10](https://www.hanselman.com/blog/how-to-set-up-docker-within-windows-system-for-linux-wsl2-on-windows-10)
-
-## 3. Run Docker in WSL 2
-Follow [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop) to learn:
-- first help you uninstall Docker Desktop and
-- then how to install Docker/Docker Compose v2 in WSL 2
-
-## 4. 
-
-## Docker
-### Documentation
-- Concepts
-
-
-
-### Commands
