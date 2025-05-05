@@ -48,7 +48,7 @@ We will go through [How to install Linux on Windows with WSL](https://learn.micr
 We will go through [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop) to install Docker in WSL.
 In case if this is the first time we are installing Docker on our machine, start with Step 2. In case if our machine is using Docker Desktop go through the entire post.
 
-### 1.4 Access file on Windows via Linux shell
+### 1.4 Navigate file on Windows via Linux shell
 We can access `C:` drive of our Windows machine via Linux shell, as follows:
 ```shell
 username@PC_name:~$ cd /mnt/c
@@ -59,7 +59,7 @@ Upon hitting enter we will enter the `C:` drive.
 username@PC_name:/mnt/c$ 
 ```
 
-Now, we can type the `ls` command to view the contents of our `C:` drive.
+Now, we can type the `ls` command to view the contents of our `C:` drive. For more details read [this answer](https://askubuntu.com/questions/1380253/where-is-wsl-located-on-my-computer#answer-1380274) on StackExchange.
 
 ### 1.5 Commands
 | Command | Description |
@@ -148,6 +148,11 @@ ENTRYPOINT ["dotnet", "Hello.Docker.dll"]
 ## 3. Deploying the app in the Docker container
 - Open Ubuntu shell, by pressing `Win` button and typing _Ubuntu_.
 - Navigate to the folder which contains our project file—`Hello.Docker.csproj`, see section [1.4](https://github.com/phougatv/phougatv/wiki/Docker-for-.NET-Developer/#14-access-file-on-windows-via-linux-shell).
+- `docker build -t <image_name> .` (don't miss the `.` after image name) to build the image.
+- `docker run -d -p 5000:8080 <image_name>` to run the container.
+- `docker ps` list all the running containers.
+
+### 3.1 Likely issues
 
 
 In this post we will learn how to deploy an ASP.NET Core Web API application in Docker container.
