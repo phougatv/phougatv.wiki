@@ -1,8 +1,8 @@
 > [!CAUTION]
 > We need to structure the blog in such a manner that it contains all these details in an easy and understandable manner.
-> - <strike>First explain why do we need Linux installed using WSL 2 on Windows, then explain how to install it</strike>.
-> - Then explain how to navigate to the source code folder using the Linux shell.
-> - Then explain Docker commands in detail.
+> - <strike>First explain why do we need Linux installed using WSL 2 on Windows, then explain how to install it</strike>
+> - <strike>Then explain how to navigate to the source code folder using the Linux shell</strike>
+> - <strike>Then explain Docker commands in detail</strike>
 > - Then explain how to build the image from the published code.
 > - Then explain how does the released ASP.NET Core code is deployed in the Docker containers. And which container port to map to the port of the host machine. How to find which port of the container is being used by the application? Provide links to the official documentation.
 > - Also describe the issues that we encountered while doing deploying the application and how to resolve them. How to use `docker logs <container_id>` to look for any mishaps during the start of the container from the image.
@@ -42,11 +42,11 @@ This section contains the links to the official Docker documentation.
 ### 1.2 Why we need Linux to install Docker
 The Docker CLI (command line) needs a background service called the Docker daemon (`dockerd`) to work. This daemon needs Linux kernel for its features like `namespaces` and `cgroups`. Windows doesn't have these natively, so using the WSL (Windows Subsystem for Linux) bridges the gap by adding a lightweight Linux kernel to Windows. This lets us install Docker Engine (CLI + Daemon) directly in a Linux environment (Ubuntu, in our case) on our Windows machine.
 
-We can browse [this blog post](https://learn.microsoft.com/en-us/windows/wsl/install) to see how to install Linux on Windows with WSL.
+We will go through [How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install) blog post to install Linux on Windows.
 
 ### 1.3 Install Docker
-Go through [this blog post](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop) to successfully install Docker in WSL 2.
-In case this is the first time your installing Docker on your machine visit this post and start with Step 2. In case if your machine is using Docker Desktop
+We will go through [Install Docker in WSL 2 without Docker Desktop](https://nickjanetakis.com/blog/install-docker-in-wsl-2-without-docker-desktop) to install Docker in WSL.
+In case if this is the first time we are installing Docker on our machine, start with Step 2. In case if our machine is using Docker Desktop go through the entire post.
 
 ### 1.4 Access file on Windows via Linux shell
 We can access `C:` drive of our Windows machine via Linux shell, as follows:
@@ -54,10 +54,12 @@ We can access `C:` drive of our Windows machine via Linux shell, as follows:
 username@PC_name:~$ cd /mnt/c
 ```
 
-And when you hit enter you can type the `ls` command, this will show us all the files and folders of our `C:` drive as follows:
+Upon hitting enter we will enter the `C:` drive.
 ```shell
-username@PC_name:/mnt/c$ ls
+username@PC_name:/mnt/c$ 
 ```
+
+Now, we can type the `ls` command to view the contents of our `C:` drive.
 
 ### 1.5 Commands
 | Command | Description |
@@ -83,11 +85,69 @@ username@PC_name:/mnt/c$ ls
 
 ## 2. ASP.NET Core Web API
 ### 2.1 Create `Hello Docker` web API app
+We will create an ASP.NET Core web API application and remove all the existing APIs and create the following controller class:
+```csharp
+namespace Hello.Docker.Controllers;
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("hello")]
+public class HelloController : ControllerBase
+{
+  [HttpGet]
+  public ObjectResult GetHelloDocker() => Ok("Hello Docker!");
+}
+```
+
+Execute the application in the Visual Studio and hit the `https://localhost:<port_number>/hello` URL to see if it returns `Hello Docker!`.
+
+> [!IMPORTANT]
+> I named the project `Hello.Docker` thus the resulting name of the project file is `Hello.Docker.csproj`. It is important because when we publish (using `dotnet publish` command) this project, a `Hello.Docker.dll` will be generated, along with other files and folders, which will be used as the entry point in Dockerfile.
+
 ### 2.2 Publish app via CLI
+In case you want to read in detail, browse the blog post: [Run an ASP.NET Core app in Docker containers](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/docker/building-net-docker-images?view=aspnetcore-9.0) on MSDN.
+
+We will build and run manually (on our Windows machine and not WSL).
+- Open _Powershell_ or _CMD_ and navigate to the folder which contains the project (`Hello.Docker.csproj` file).
+- Run the [dotnet publish](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish) command:
+  ```bat
+  dotnet publish -c Release -o published
+  ```
+  The command arguments:
+    - Build the app in release mode (the default is debug mode).
+    - Create the assets in the _published_ folder.
+- Run the app
+  ```bat
+  dotnet published\Hello.Docker.dll
+  ```
+- We will see a separate shell open up with the following info on it:
+  ```bat
+  info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:<port_number>
+  info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+  info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+  info: Microsoft.Hosting.Lifetime[0]
+      Content root path: <your_drive_name>k:\hello-docker\Hello.Docker
+  ```
+  Now, we can type the URL: `http://localhost:<port_number>/hello` in the browser and hit it to see the response: **Hello Docker!**.
+
 ### 2.3 Create Dockerfile
+> [!IMPORTANT]
+> Dockerfile has no extension, just the name.
+
+In our app's Solution Explorer in the Visual Studio, we will right-click the project (`Hello.Docker`) and click on `Add -> New Item` and type the name Dockerfile, without any extension, only the name and paste the following:
+```Containerfile
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+WORKDIR /app
+COPY published/ ./
+ENTRYPOINT ["dotnet", "Hello.Docker.dll"]
+```
 
 ## 3. Deploying the app in the Docker container
-
+- Open Ubuntu shell, by pressing `Win` button and typing _Ubuntu_.
+- Navigate to the folder which contains our project file—`Hello.Docker.csproj`, see section [1.4](https://github.com/phougatv/phougatv/wiki/Docker-for-.NET-Developer/#14-access-file-on-windows-via-linux-shell).
 
 
 In this post we will learn how to deploy an ASP.NET Core Web API application in Docker container.
