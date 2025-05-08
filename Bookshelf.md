@@ -1,8 +1,18 @@
 ## ★ Software Engineering ★
+- C# .NET Internals & Performance
+  - [CLR via C#](https://www.goodreads.com/book/show/7121415-clr-via-c) by Jeffrey Richter
+  - [Concurrency in C#]() by Stephen Cleary
+  - [C# in Depth]() by Jon Skeet
+  - [Pro .NET Memory Management](https://www.goodreads.com/book/show/41738065-pro-net-memory-management) by Konrad Kokosa
+  - [Pro .NET Benchmarking](https://www.goodreads.com/book/show/45159905-pro-net-benchmarking) by Andrey Akinshin
+  - [Dependency Injection Principles, Practices, Patterns]() by Steven van Deursen and Mark Seemann
+- ASP.NET Core & Web Development
+  - Pro ASP.NET Core 8 by Adam Freeman
+  - ASP.NET Core in Action by Andrew Lock
+  - ASP.NET 8 Best Practices by Jonathan Danylko
 - Test-Driven Development (TDD)
   - [Test Driven Development: By Example](https://www.goodreads.com/book/show/387190.Test_Driven_Development) by Kent Beck
   - [Growing Object-Oriented Software Guided by Tests](https://www.goodreads.com/book/show/4268826-growing-object-oriented-software-guided-by-tests) by Steve Freeman, Nat Pryce
-  - [Agile Principles, Patterns, and Practices in C#](https://www.goodreads.com/book/show/84983.Agile_Principles_Patterns_and_Practices_in_C_) by Robert C. Martin
 - Domain-Driven Design (DDD)
   - [Implementing Domain-Driven Design](https://www.goodreads.com/book/show/15756865-implementing-domain-driven-design) by Vaughn Vernon
   - [Domain-Driven Design](https://www.goodreads.com/book/show/179133.Domain_Driven_Design) by Eric Evans
@@ -11,23 +21,36 @@
   - [Working Effectively with Legacy Code](https://www.goodreads.com/book/show/44919.Working_Effectively_with_Legacy_Code) by Michael C. Feathers
   - [Refactoring](https://www.goodreads.com/book/show/44936.Refactoring) by Martin Fowler
   - [Refactoring to Patterns](https://www.goodreads.com/book/show/85041.Refactoring_to_Patterns) by Joshua Kerievsky
-  - [Head First Design Patterns](https://www.goodreads.com/book/show/58128.Head_First_Design_Patterns) by Eric Freeman, Bert Bates
 - Software Design & Architecture
-  - [The Mythical Man-Month](https://www.goodreads.com/book/show/13629.The_Mythical_Man_Month) by Frederick P. Brooks Jr.
-  - [Clean Architecture](https://www.goodreads.com/book/show/18043011-clean-architecture) by Robert C. Martin
   - [Clean Code](https://www.goodreads.com/book/show/3735293-clean-code) by Robert C. Martin
+  - [Clean Architecture](https://www.goodreads.com/book/show/18043011-clean-architecture) by Robert C. Martin
   - [Code Complete 2](https://www.goodreads.com/book/show/4845.Code_Complete) by Steve McConnell
   - [Designing Data Intensive Applications](https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications) by Martin Kleppmann
+  - [Patterns of Enterprise Application Architecture]() by Martin Fowler
+- Design Patterns
+  - [Head First Design Patterns](https://www.goodreads.com/book/show/58128.Head_First_Design_Patterns) by Eric Freeman, Bert Bates
+- Microservices
+  - [Building Microservices]() by Sam Newman
+  - [Microservices Patterns]() by Chris Richardson
+  - [Building Event-Driven Microservices]() by Adam Bellemare
+- Coding Practices & Readability
+  - [The Pragmatic Programmer]() by Hunt/Thomas
+  - [Code That Fits in Your Head]() by Mark Seemann
+- Data Structures & Algorithms
+  - Introduction to Algorithms (CLRS)
+  - Grokking Algorithms (Aditya Bhargava)
+
+<!--
+  - [Agile Principles, Patterns, and Practices in C#](https://www.goodreads.com/book/show/84983.Agile_Principles_Patterns_and_Practices_in_C_) by Robert C. Martin
+
+  - [The Mythical Man-Month](https://www.goodreads.com/book/show/13629.The_Mythical_Man_Month) by Frederick P. Brooks Jr.
+
+
 - Coding Practices & Readability
   - [The Pragmatic Programmer](https://www.goodreads.com/book/show/4099.The_Pragmatic_Programmer) by Andrew Hunt & David Thomas
   - [Code That Fits In Your Head](https://www.goodreads.com/book/show/57345272-code-that-fits-in-your-head) by Mark Seeman
-- C# .NET Internals & Performance
-  - [CLR via C#](https://www.goodreads.com/book/show/7121415-clr-via-c) by Jeffrey Richter
-  - [Concurrency in C#]() by Stephen Cleary
-  - [Pro .NET Memory Management](https://www.goodreads.com/book/show/41738065-pro-net-memory-management) by Konrad Kokosa
-  - [Pro .NET Benchmarking](https://www.goodreads.com/book/show/45159905-pro-net-benchmarking) by Andrey Akinshin
 
-<!--
+
 - [Implementation Patterns](https://www.goodreads.com/book/show/781559.Implementation_Patterns) by Kent Beck
 - [CLR via C#, 4th Edition](https://www.goodreads.com/book/show/16033480-clr-via-c) by Jeffrey Richter
 - [Designing Data-Intensive Applications](https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications) by Martin Kleppmann
