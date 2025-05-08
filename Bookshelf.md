@@ -3,8 +3,10 @@
   - [CLR via C#](https://www.goodreads.com/book/show/7121415-clr-via-c) by Jeffrey Richter
   - [Concurrency in C#]() by Stephen Cleary
   - [C# in Depth]() by Jon Skeet
+  - [Pro .NET Performance]() by Sasha Goldshtein
   - [Pro .NET Memory Management](https://www.goodreads.com/book/show/41738065-pro-net-memory-management) by Konrad Kokosa
   - [Pro .NET Benchmarking](https://www.goodreads.com/book/show/45159905-pro-net-benchmarking) by Andrey Akinshin
+  - [Writing High Performance .NET Code]() by Ben Watson
   - [Dependency Injection Principles, Practices, Patterns]() by Steven van Deursen and Mark Seemann
 - ASP.NET Core & Web Development
   - Pro ASP.NET Core 8 by Adam Freeman
