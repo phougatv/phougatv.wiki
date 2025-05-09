@@ -9,12 +9,12 @@
 | [Pro .NET Memory Management][4] | 2nd | Konrad Kokosa | | |
 | [Pro .NET Benchmarking][5] | 1st | Andrey Akinshin | | |
 | [Writing High Performance .NET Code][6] | 2nd | Ben Watson | | |
-| [Dependency Injection Principles, Practices, Patterns][7] | 1st | Steven van Deursen and Mark Seemann | | |
+| [Dependency Injection Principles, Practices, Patterns][7] | 1st | Steven van Deursen and Mark Seemann | Manning | 9781617294730 |
 
 ### 2. ASP.NET Core & Web Development
 | Title | Edition | Author | Publisher | ISBN |
 | --- | --- | --- | --- | --- |
-| [Pro ASP.NET Core 7][8] | 10th | Adam Freeman | | |
+| [Pro ASP.NET Core 7][8] | 10th | Adam Freeman | Manning | 9781633437821 |
 | [ASP.NET Core in Action][9] | | Andrew Lock | | |
 | [ASP.NET 8 Best Practices][10] | | Jonathan Danylko | | |
 
