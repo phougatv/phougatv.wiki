@@ -1,48 +1,75 @@
 ## ★ Software Engineering ★
-### C# .NET Internals & Performance
+### 1. C# .NET Internals & Performance
 | Title | Edition | Author | Publisher | ISBN |
 | --- | --- | --- | --- | --- |
 | [CLR via C#][1] | 4th (2012) | Jeffrey Richter | Microsoft Press | 978-0735667457 |
-| [Concurrency in C#][2] | Stephen Cleary | | |
-| [C# in Depth][] | Jon Skeet | | |
-| [Pro .NET Performance][3] | Sasha Goldshtein | | |
-  - [Pro .NET Memory Management](https://www.goodreads.com/book/show/41738065-pro-net-memory-management) by Konrad Kokosa
-  - [Pro .NET Benchmarking](https://www.goodreads.com/book/show/45159905-pro-net-benchmarking) by Andrey Akinshin
-  - [Writing High Performance .NET Code](https://www.goodreads.com/book/show/39322101-writing-high-performance-net-code) by Ben Watson
-  - [Dependency Injection Principles, Practices, Patterns](https://www.goodreads.com/book/show/44416307-dependency-injection-principles-practices-and-patterns) by Steven van Deursen and Mark Seemann
-- ASP.NET Core & Web Development
-  - [Pro ASP.NET Core 8](https://www.manning.com/books/pro-aspdotnet-core-7-tenth-edition) by Adam Freeman
-  - [ASP.NET Core in Action](https://www.manning.com/books/asp-net-core-in-action-third-edition) by Andrew Lock
-  - [ASP.NET 8 Best Practices](https://www.packtpub.com/en-us/product/aspnet-8-best-practices-9781837632121) by Jonathan Danylko
-- Test-Driven Development (TDD)
-  - [Test Driven Development: By Example](https://www.goodreads.com/book/show/387190.Test_Driven_Development) by Kent Beck
-  - [Growing Object-Oriented Software Guided by Tests](https://www.goodreads.com/book/show/4268826-growing-object-oriented-software-guided-by-tests) by Steve Freeman, Nat Pryce
-- Domain-Driven Design (DDD)
-  - [Implementing Domain-Driven Design](https://www.goodreads.com/book/show/15756865-implementing-domain-driven-design) by Vaughn Vernon
-  - [Domain-Driven Design](https://www.goodreads.com/book/show/179133.Domain_Driven_Design) by Eric Evans
-  - [Patterns, Principles, and Practices of Domain-Driven Design](https://www.goodreads.com/book/show/25531393-patterns-principles-and-practices-of-domain-driven-design) by Scott Millet
-- Legacy Code & Refactoring
-  - [Working Effectively with Legacy Code](https://www.goodreads.com/book/show/44919.Working_Effectively_with_Legacy_Code) by Michael C. Feathers
-  - [Refactoring](https://www.goodreads.com/book/show/44936.Refactoring) by Martin Fowler
-  - [Refactoring to Patterns](https://www.goodreads.com/book/show/85041.Refactoring_to_Patterns) by Joshua Kerievsky
-- Software Design & Architecture
-  - [Clean Code](https://www.goodreads.com/book/show/3735293-clean-code) by Robert C. Martin
-  - [Clean Architecture](https://www.goodreads.com/book/show/18043011-clean-architecture) by Robert C. Martin
-  - [Code Complete 2](https://www.goodreads.com/book/show/4845.Code_Complete) by Steve McConnell
-  - [Designing Data Intensive Applications](https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications) by Martin Kleppmann
-  - [Patterns of Enterprise Application Architecture](https://www.informit.com/store/patterns-of-enterprise-application-architecture-9780321127426) by Martin Fowler
-- Design Patterns
-  - [Head First Design Patterns](https://www.goodreads.com/book/show/58128.Head_First_Design_Patterns) by Eric Freeman, Bert Bates
-- Microservices
-  - [Building Microservices](https://www.oreilly.com/library/view/building-microservices-2nd/9781492034018/) by Sam Newman
-  - [Microservices Patterns](https://microservices.io/book) by Chris Richardson
-  - [Building Event-Driven Microservices](https://www.oreilly.com/library/view/building-event-driven-microservices/9781492057888/) by Adam Bellemare
-- Coding Practices & Readability
-  - [The Pragmatic Programmer](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/) by Hunt/Thomas
-  - [Code That Fits in Your Head](https://blog.ploeh.dk/2021/06/14/new-book-code-that-fits-in-your-head/) by Mark Seemann
-- Data Structures & Algorithms
-  - [Introduction to Algorithms](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/) by CLRS
-  - [Grokking Algorithms](https://www.manning.com/books/grokking-algorithms) by Aditya Bhargava
+| [Concurrency in C#][2] | | Stephen Cleary | | |
+| [C# in Depth][32] | | Jon Skeet | | |
+| [Pro .NET Performance][3] | | Sasha Goldshtein | | |
+| [Pro .NET Memory Management][4] | | Konrad Kokosa | | |
+| [Pro .NET Benchmarking][5] | | Andrey Akinshin | | |
+| [Writing High Performance .NET Code][6] | | Ben Watson | | |
+| [Dependency Injection Principles, Practices, Patterns][7] | | Steven van Deursen and Mark Seemann | | |
+
+### 2. ASP.NET Core & Web Development
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [Pro ASP.NET Core 7][8] | | Adam Freeman | | |
+| [ASP.NET Core in Action][9] | | Andrew Lock | | |
+| [ASP.NET 8 Best Practices][10] | | Jonathan Danylko | | |
+
+### 3. Test-Driven Development (TDD)
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [Test Driven Development: By Example][11] | | Kent Beck | | |
+| [Growing Object-Oriented Software Guided by Tests][12] | | Steve Freeman, Nat Pryce | | |
+
+### 4. Domain-Driven Design (DDD)
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [Implementing Domain-Driven Design][13] | | Vaughn Vernon | | |
+| [Domain-Driven Design][14] | | Eric Evans | | |
+| [Patterns, Principles, and Practices of Domain-Driven Design][15] | | Scott Millet | | |
+
+### 5. Legacy Code & Refactoring
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [Working Effectively with Legacy Code][16] | | Michael C. Feathers | | |
+| [Refactoring][17] | | Martin Fowler | | |
+| [Refactoring to Patterns][18] | | Joshua Kerievsky | | |
+
+### 6. Software Design & Architecture
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [Clean Code][19] | | Robert C. Martin | | |
+| [Clean Architecture][20] | | Robert C. Martin | | |
+| [Code Complete 2][21] | | Steve McConnell | | |
+| [Designing Data Intensive Applications][22] | | Martin Kleppmann | | |
+| [Patterns of Enterprise Application Architecture][23] | | Martin Fowler | | |
+
+### 7. Design Patterns
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [Head First Design Patterns][24] | | Eric Freeman, Bert Bates | | |
+
+### 8. Microservices
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [Building Microservices][25] | | Sam Newman | | |
+| [Microservices Patterns][26] | | Chris Richardson | | |
+| [Building Event-Driven Microservices][27] | | Adam Bellemare | | |
+
+### 9. Coding Practices & Readability
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [The Pragmatic Programmer][28] | | Hunt/Thomas | | |
+| [Code That Fits in Your Head][29] | | Mark Seemann | | |
+
+### 10. Data Structures & Algorithms
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [Introduction to Algorithms][30] | | CLRS | | |
+| [Grokking Algorithms][31] | | Aditya Bhargava | | |
 
 <!--
   - [Agile Principles, Patterns, and Practices in C#](https://www.goodreads.com/book/show/84983.Agile_Principles_Patterns_and_Practices_in_C_) by Robert C. Martin
@@ -121,13 +148,35 @@
 
 
 <!-- Links -->
-[1]:https://www.goodreads.com/book/show/7121415-clr-via-c
-[2]:
+[1]:https://www.microsoftpressstore.com/store/clr-via-c-sharp-9780735667457
+[2]:https://stephencleary.com/book/
 [3]:https://www.goodreads.com/book/show/15870849-pro-net-performance
-[4]:
-[4]:
-[4]:
-[4]:
-[4]:
-[4]:
-[4]:
+[4]:https://www.goodreads.com/book/show/41738065-pro-net-memory-management
+[5]:https://www.goodreads.com/book/show/45159905-pro-net-benchmarking
+[6]:https://www.goodreads.com/book/show/39322101-writing-high-performance-net-code
+[7]:https://www.goodreads.com/book/show/44416307-dependency-injection-principles-practices-and-patterns
+[8]:https://www.manning.com/books/pro-aspdotnet-core-7-tenth-edition
+[9]:https://www.manning.com/books/asp-net-core-in-action-third-edition
+[10]:https://www.packtpub.com/en-us/product/aspnet-8-best-practices-9781837632121
+[11]:https://www.goodreads.com/book/show/387190.Test_Driven_Development
+[12]:https://www.goodreads.com/book/show/4268826-growing-object-oriented-software-guided-by-tests
+[13]:https://www.goodreads.com/book/show/15756865-implementing-domain-driven-design
+[14]:https://www.goodreads.com/book/show/179133.Domain_Driven_Design
+[15]:https://www.goodreads.com/book/show/25531393-patterns-principles-and-practices-of-domain-driven-design
+[16]:https://www.goodreads.com/book/show/44919.Working_Effectively_with_Legacy_Code
+[17]:https://www.goodreads.com/book/show/44936.Refactoring
+[18]:https://www.goodreads.com/book/show/85041.Refactoring_to_Patterns
+[19]:https://www.goodreads.com/book/show/3735293-clean-code
+[20]:https://www.goodreads.com/book/show/18043011-clean-architecture
+[21]:https://www.goodreads.com/book/show/4845.Code_Complete
+[22]:https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications
+[23]:https://www.informit.com/store/patterns-of-enterprise-application-architecture-9780321127426
+[24]:https://www.goodreads.com/book/show/58128.Head_First_Design_Patterns
+[25]:https://www.oreilly.com/library/view/building-microservices-2nd/9781492034018/
+[26]:https://microservices.io/book
+[27]:https://www.oreilly.com/library/view/building-event-driven-microservices/9781492057888/
+[28]:https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/
+[29]:https://blog.ploeh.dk/2021/06/14/new-book-code-that-fits-in-your-head/
+[30]:https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+[31]:https://www.manning.com/books/grokking-algorithms
+[32]:https://csharpindepth.com/
