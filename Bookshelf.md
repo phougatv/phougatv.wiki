@@ -3,12 +3,12 @@
 | Title | Edition | Author | Publisher | ISBN |
 | --- | --- | --- | --- | --- |
 | [CLR via C#][1] | 4th (2012) | Jeffrey Richter | Microsoft Press | 978-0735667457 |
-| [Concurrency in C#][2] | | Stephen Cleary | | |
-| [C# in Depth][32] | | Jon Skeet | | |
-| [Pro .NET Performance][3] | | Sasha Goldshtein | | |
-| [Pro .NET Memory Management][4] | | Konrad Kokosa | | |
-| [Pro .NET Benchmarking][5] | | Andrey Akinshin | | |
-| [Writing High Performance .NET Code][6] | | Ben Watson | | |
+| [Concurrency in C#][2] | 2nd (2019) | Stephen Cleary | | |
+| [C# in Depth][32] | 4th (2019) | Jon Skeet | | |
+| [Pro .NET Performance][3] | 1st (2013) | Sasha Goldshtein | | |
+| [Pro .NET Memory Management][4] | 2nd (2024) | Konrad Kokosa | | |
+| [Pro .NET Benchmarking][5] | 1st (2019) | Andrey Akinshin | | |
+| [Writing High Performance .NET Code][6] | 2nd (2018) | Ben Watson | | |
 | [Dependency Injection Principles, Practices, Patterns][7] | | Steven van Deursen and Mark Seemann | | |
 
 ### 2. ASP.NET Core & Web Development
@@ -152,7 +152,7 @@
 [2]:https://stephencleary.com/book/
 [3]:https://www.goodreads.com/book/show/15870849-pro-net-performance
 [4]:https://www.goodreads.com/book/show/41738065-pro-net-memory-management
-[5]:https://www.goodreads.com/book/show/45159905-pro-net-benchmarking
+[5]:https://aakinshin.net/prodotnetbenchmarking/
 [6]:https://www.goodreads.com/book/show/39322101-writing-high-performance-net-code
 [7]:https://www.goodreads.com/book/show/44416307-dependency-injection-principles-practices-and-patterns
 [8]:https://www.manning.com/books/pro-aspdotnet-core-7-tenth-edition
