@@ -2,19 +2,19 @@
 ### 1. C# .NET Internals & Performance
 | Title | Edition | Author | Publisher | ISBN |
 | --- | --- | --- | --- | --- |
-| [CLR via C#][1] | 4th (2012) | Jeffrey Richter | Microsoft Press | 978-0735667457 |
-| [Concurrency in C#][2] | 2nd (2019) | Stephen Cleary | | |
-| [C# in Depth][32] | 4th (2019) | Jon Skeet | | |
-| [Pro .NET Performance][3] | 1st (2013) | Sasha Goldshtein | | |
-| [Pro .NET Memory Management][4] | 2nd (2024) | Konrad Kokosa | | |
-| [Pro .NET Benchmarking][5] | 1st (2019) | Andrey Akinshin | | |
-| [Writing High Performance .NET Code][6] | 2nd (2018) | Ben Watson | | |
-| [Dependency Injection Principles, Practices, Patterns][7] | 1st (2019) | Steven van Deursen and Mark Seemann | | |
+| [CLR via C#][1] | 4th | Jeffrey Richter | Microsoft Press | 978-0735667457 |
+| [Concurrency in C#][2] | 2nd | Stephen Cleary | | |
+| [C# in Depth][32] | 4th  | Jon Skeet | | |
+| [Pro .NET Performance][3] | 1st | Sasha Goldshtein | | |
+| [Pro .NET Memory Management][4] | 2nd | Konrad Kokosa | | |
+| [Pro .NET Benchmarking][5] | 1st | Andrey Akinshin | | |
+| [Writing High Performance .NET Code][6] | 2nd | Ben Watson | | |
+| [Dependency Injection Principles, Practices, Patterns][7] | 1st | Steven van Deursen and Mark Seemann | | |
 
 ### 2. ASP.NET Core & Web Development
 | Title | Edition | Author | Publisher | ISBN |
 | --- | --- | --- | --- | --- |
-| [Pro ASP.NET Core 7][8] | 10th (2023) | Adam Freeman | | |
+| [Pro ASP.NET Core 7][8] | 10th | Adam Freeman | | |
 | [ASP.NET Core in Action][9] | | Andrew Lock | | |
 | [ASP.NET 8 Best Practices][10] | | Jonathan Danylko | | |
 
