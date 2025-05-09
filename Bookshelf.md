@@ -14,7 +14,7 @@
 ### 2. ASP.NET Core & Web Development
 | Title | Edition | Author | Publisher | ISBN |
 | --- | --- | --- | --- | --- |
-| [Pro ASP.NET Core 7][8] | | Adam Freeman | | |
+| [Pro ASP.NET Core 7][8] | 10th (2023) | Adam Freeman | | |
 | [ASP.NET Core in Action][9] | | Andrew Lock | | |
 | [ASP.NET 8 Best Practices][10] | | Jonathan Danylko | | |
 
