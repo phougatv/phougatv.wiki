@@ -9,7 +9,7 @@
 | [Pro .NET Memory Management][4] | 2nd (2024) | Konrad Kokosa | | |
 | [Pro .NET Benchmarking][5] | 1st (2019) | Andrey Akinshin | | |
 | [Writing High Performance .NET Code][6] | 2nd (2018) | Ben Watson | | |
-| [Dependency Injection Principles, Practices, Patterns][7] | | Steven van Deursen and Mark Seemann | | |
+| [Dependency Injection Principles, Practices, Patterns][7] | 1st (2019) | Steven van Deursen and Mark Seemann | | |
 
 ### 2. ASP.NET Core & Web Development
 | Title | Edition | Author | Publisher | ISBN |
