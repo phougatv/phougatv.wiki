@@ -1,9 +1,11 @@
 ## ★ Software Engineering ★
-- C# .NET Internals & Performance
-  - [CLR via C#](https://www.goodreads.com/book/show/7121415-clr-via-c) by Jeffrey Richter
-  - [Concurrency in C#]() by Stephen Cleary
-  - [C# in Depth]() by Jon Skeet
-  - [Pro .NET Performance](https://www.goodreads.com/book/show/15870849-pro-net-performance) by Sasha Goldshtein
+### C# .NET Internals & Performance
+| Title | Edition | Author | Publisher | ISBN |
+| --- | --- | --- | --- | --- |
+| [CLR via C#][1] | 4th (2012) | Jeffrey Richter | Microsoft Press | 978-0735667457 |
+| [Concurrency in C#][2] | Stephen Cleary | | |
+| [C# in Depth][] | Jon Skeet | | |
+| [Pro .NET Performance][3] | Sasha Goldshtein | | |
   - [Pro .NET Memory Management](https://www.goodreads.com/book/show/41738065-pro-net-memory-management) by Konrad Kokosa
   - [Pro .NET Benchmarking](https://www.goodreads.com/book/show/45159905-pro-net-benchmarking) by Andrey Akinshin
   - [Writing High Performance .NET Code](https://www.goodreads.com/book/show/39322101-writing-high-performance-net-code) by Ben Watson
@@ -115,3 +117,17 @@
 - [The Art of Letting Go](https://www.goodreads.com/book/show/166819698-the-art-of-letting-go) by Nick Trenton
 - [Think Straight](https://www.goodreads.com/book/show/36640169-think-straight) by Darius Foroux
 -->
+
+
+
+<!-- Links -->
+[1]:https://www.goodreads.com/book/show/7121415-clr-via-c
+[2]:
+[3]:https://www.goodreads.com/book/show/15870849-pro-net-performance
+[4]:
+[4]:
+[4]:
+[4]:
+[4]:
+[4]:
+[4]:
