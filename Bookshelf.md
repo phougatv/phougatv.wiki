@@ -154,7 +154,7 @@
 [4]:https://www.goodreads.com/book/show/41738065-pro-net-memory-management
 [5]:https://aakinshin.net/prodotnetbenchmarking/
 [6]:https://www.goodreads.com/book/show/39322101-writing-high-performance-net-code
-[7]:https://www.goodreads.com/book/show/44416307-dependency-injection-principles-practices-and-patterns
+[7]:https://www.manning.com/books/dependency-injection-principles-practices-patterns
 [8]:https://www.manning.com/books/pro-aspdotnet-core-7-tenth-edition
 [9]:https://www.manning.com/books/asp-net-core-in-action-third-edition
 [10]:https://www.packtpub.com/en-us/product/aspnet-8-best-practices-9781837632121
