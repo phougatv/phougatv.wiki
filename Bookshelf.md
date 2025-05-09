@@ -3,15 +3,15 @@
   - [CLR via C#](https://www.goodreads.com/book/show/7121415-clr-via-c) by Jeffrey Richter
   - [Concurrency in C#]() by Stephen Cleary
   - [C# in Depth]() by Jon Skeet
-  - [Pro .NET Performance]() by Sasha Goldshtein
+  - [Pro .NET Performance](https://www.goodreads.com/book/show/15870849-pro-net-performance) by Sasha Goldshtein
   - [Pro .NET Memory Management](https://www.goodreads.com/book/show/41738065-pro-net-memory-management) by Konrad Kokosa
   - [Pro .NET Benchmarking](https://www.goodreads.com/book/show/45159905-pro-net-benchmarking) by Andrey Akinshin
-  - [Writing High Performance .NET Code]() by Ben Watson
-  - [Dependency Injection Principles, Practices, Patterns]() by Steven van Deursen and Mark Seemann
+  - [Writing High Performance .NET Code](https://www.goodreads.com/book/show/39322101-writing-high-performance-net-code) by Ben Watson
+  - [Dependency Injection Principles, Practices, Patterns](https://www.goodreads.com/book/show/44416307-dependency-injection-principles-practices-and-patterns) by Steven van Deursen and Mark Seemann
 - ASP.NET Core & Web Development
-  - Pro ASP.NET Core 8 by Adam Freeman
-  - ASP.NET Core in Action by Andrew Lock
-  - ASP.NET 8 Best Practices by Jonathan Danylko
+  - [Pro ASP.NET Core 8](https://www.manning.com/books/pro-aspdotnet-core-7-tenth-edition) by Adam Freeman
+  - [ASP.NET Core in Action](https://www.manning.com/books/asp-net-core-in-action-third-edition) by Andrew Lock
+  - [ASP.NET 8 Best Practices](https://www.packtpub.com/en-us/product/aspnet-8-best-practices-9781837632121) by Jonathan Danylko
 - Test-Driven Development (TDD)
   - [Test Driven Development: By Example](https://www.goodreads.com/book/show/387190.Test_Driven_Development) by Kent Beck
   - [Growing Object-Oriented Software Guided by Tests](https://www.goodreads.com/book/show/4268826-growing-object-oriented-software-guided-by-tests) by Steve Freeman, Nat Pryce
@@ -28,19 +28,19 @@
   - [Clean Architecture](https://www.goodreads.com/book/show/18043011-clean-architecture) by Robert C. Martin
   - [Code Complete 2](https://www.goodreads.com/book/show/4845.Code_Complete) by Steve McConnell
   - [Designing Data Intensive Applications](https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications) by Martin Kleppmann
-  - [Patterns of Enterprise Application Architecture]() by Martin Fowler
+  - [Patterns of Enterprise Application Architecture](https://www.informit.com/store/patterns-of-enterprise-application-architecture-9780321127426) by Martin Fowler
 - Design Patterns
   - [Head First Design Patterns](https://www.goodreads.com/book/show/58128.Head_First_Design_Patterns) by Eric Freeman, Bert Bates
 - Microservices
-  - [Building Microservices]() by Sam Newman
-  - [Microservices Patterns]() by Chris Richardson
-  - [Building Event-Driven Microservices]() by Adam Bellemare
+  - [Building Microservices](https://www.oreilly.com/library/view/building-microservices-2nd/9781492034018/) by Sam Newman
+  - [Microservices Patterns](https://microservices.io/book) by Chris Richardson
+  - [Building Event-Driven Microservices](https://www.oreilly.com/library/view/building-event-driven-microservices/9781492057888/) by Adam Bellemare
 - Coding Practices & Readability
-  - [The Pragmatic Programmer]() by Hunt/Thomas
-  - [Code That Fits in Your Head]() by Mark Seemann
+  - [The Pragmatic Programmer](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/) by Hunt/Thomas
+  - [Code That Fits in Your Head](https://blog.ploeh.dk/2021/06/14/new-book-code-that-fits-in-your-head/) by Mark Seemann
 - Data Structures & Algorithms
-  - Introduction to Algorithms (CLRS)
-  - Grokking Algorithms (Aditya Bhargava)
+  - [Introduction to Algorithms](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/) by CLRS
+  - [Grokking Algorithms](https://www.manning.com/books/grokking-algorithms) by Aditya Bhargava
 
 <!--
   - [Agile Principles, Patterns, and Practices in C#](https://www.goodreads.com/book/show/84983.Agile_Principles_Patterns_and_Practices_in_C_) by Robert C. Martin
