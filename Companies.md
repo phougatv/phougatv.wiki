@@ -1,0 +1,28 @@
+- Trading, Banking & Finance
+  - Deutsche
+  - Morgan Stanley
+  - JP Morgan
+  - HDFC
+  - ICICI
+  - Axis
+- Airline
+  - Boeing
+  - Airbus
+  - Sabre
+  - Amadeus
+- Defence
+  - Raytheon
+  - Lockheed
+- Healthcare
+  - Optum
+- Telecomm
+- Travel & Booking
+  - Expedia Group
+  - Booking.com
+  - Agoda
+  - EaseMyTrip
+- Service-based
+  - Thoughtworks
+  - Genpact
+  - Nagarro
+  - Publicis Sapient
