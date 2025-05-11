@@ -2,26 +2,41 @@
   - Deutsche
   - Morgan Stanley
   - JP Morgan
+  - Visa
+  - Mastercard
   - HDFC
   - ICICI
   - Axis
+- Energy & Industrial
+  - Honeywell
+  - ABB
+  - Siemens
 - Airline
   - Boeing
   - Airbus
-  - Sabre
-  - Amadeus
 - Defence
   - Raytheon
   - Lockheed
 - Healthcare
   - Optum
+  - Siemens Healthineers
 - Telecomm
-- Travel & Booking
+- Travel, Booking & Airline Tech
+  - Sabre
+  - Amadeus
   - Expedia Group
   - Booking.com
   - Agoda
   - EaseMyTrip
-- Service-based
+- Consulting
+  - McKinsey
+  - Bain & Company
+  - BCG
+  - EY
+  - Deloitte
+  - PWC
+  - KPMG
+- IT Services
   - Thoughtworks
   - Genpact
   - Nagarro
