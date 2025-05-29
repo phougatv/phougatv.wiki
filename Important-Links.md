@@ -25,3 +25,10 @@
   - [Starting a GC Heap Analysis](https://htmlpreview.github.io/?https://github.com/Microsoft/perfview/blob/main/src/PerfView/SupportFiles/UsersGuide.htm#StartingAnAnalysisGCHeap)
   - [Collecting Stacks at GC Allocation](https://htmlpreview.github.io/?https://github.com/Microsoft/perfview/blob/main/src/PerfView/SupportFiles/UsersGuide.htm#GCHeapNetMemStacks)
 - [Understanding Perf Data](https://htmlpreview.github.io/?https://github.com/Microsoft/perfview/blob/main/src/PerfView/SupportFiles/UsersGuide.htm#UnderstandingPerfData)
+
+## Azure
+### Messaging Service
+- [Choosing the right Azure messaging service for your data](https://azure.microsoft.com/en-us/blog/events-data-points-and-messages-choosing-the-right-azure-messaging-service-for-your-data/)
+- [Choose between Azure messaging services — Event Grid, Event Hubs, and Service Bus](https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services)
+- [Unsure if I should use Event Hubs or Event Grid](https://learn.microsoft.com/en-us/answers/questions/1864568/im-unsure-if-i-should-use-azure-event-hub-or-azure)
+- [Azure Event Hub and Azure Event Grid](https://www.linkedin.com/pulse/azure-event-hub-grid-sandeep-rastogi/)
