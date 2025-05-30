@@ -1,7 +1,18 @@
-## C# .NET
+This page contains important links to various blogs, articles and videos. These external links cover a wide range of topics, such as:
+- C#
+- .NET and its performance and memory efficiency
+- ASP.NET Core
+- SQL Server and its performance
+- REST APIs / Web APIs
+- Design Patterns
+- Data Structures and Algorithms
+- Azure
+- AWS
+
+## C#
 - [Avoid C# 9 Record Gotchas](https://khalidabuhakmeh.com/avoid-csharp-9-record-gotchas)
 
-## Performance & Memory in .NET
+## .NET — Performance & Memory
 - [Sasha Goldshtein — Making .NET applications faster](https://www.youtube.com/watch?v=jz3SvJhdtEw)
 - 📺[Sasha Goldshtein — Profiling and Debugging .NET Core Apps on Linux](https://www.youtube.com/watch?v=OSNL_d11Igc)
 - 📺[Sasha Goldshtein — Automating Problem Analysis and Triage](https://www.youtube.com/watch?v=ROC7dojVM7M)
@@ -26,7 +37,7 @@
   - [Collecting Stacks at GC Allocation](https://htmlpreview.github.io/?https://github.com/Microsoft/perfview/blob/main/src/PerfView/SupportFiles/UsersGuide.htm#GCHeapNetMemStacks)
 - [Understanding Perf Data](https://htmlpreview.github.io/?https://github.com/Microsoft/perfview/blob/main/src/PerfView/SupportFiles/UsersGuide.htm#UnderstandingPerfData)
 
-## Azure
+## AZURE
 ### Messaging Service
 - [Choosing the right Azure messaging service for your data](https://azure.microsoft.com/en-us/blog/events-data-points-and-messages-choosing-the-right-azure-messaging-service-for-your-data/)
 - [Choose between Azure messaging services — Event Grid, Event Hubs, and Service Bus](https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services)
