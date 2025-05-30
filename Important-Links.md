@@ -12,7 +12,7 @@ This page contains important links to various blogs, articles and videos. These 
 ## C#
 - [Avoid C# 9 Record Gotchas](https://khalidabuhakmeh.com/avoid-csharp-9-record-gotchas)
 
-## .NET — Performance & Memory
+## .NET — PERFORMANCE & MEMORY
 - [Sasha Goldshtein — Making .NET applications faster](https://www.youtube.com/watch?v=jz3SvJhdtEw)
 - 📺[Sasha Goldshtein — Profiling and Debugging .NET Core Apps on Linux](https://www.youtube.com/watch?v=OSNL_d11Igc)
 - 📺[Sasha Goldshtein — Automating Problem Analysis and Triage](https://www.youtube.com/watch?v=ROC7dojVM7M)
