@@ -1,4 +1,25 @@
 ## C# .NET
+### Generics
+- **What fundamental problems do generics solve in .NET?**
+  - How do non-generic collections (e.g., `ArrayList`) compromise type safety and performance?
+  - What role do generics play in eliminating runtime casting and type checks?
+  - How do generics enable code reusability without sacrificing type-specific behavior?
+- **How does the JIT compiler handle generics for value types vs. reference types?**
+  - Why does the JIT generate unique machine code for each value type used in a generic (e.g., `List<int>` vs. `List<long>`)?
+  - Why can reference types (e.g., `List<string>`, `List<FileStream>`) share the same JIT-compiled code?
+  - What memory layout differences exist between a generic collection storing `int` versus `string`?
+- **How do generic constraints enhance type safety and expressiveness?**
+  - What operations become possible when applying `where T : IComparable` that aren't allowed without constraints?
+  - How does the new() constraint prevent runtime errors when invoking new T()?
+  - Why would a `where T : struct` constraint be incompatible with `class`-based types?
+- **Why are generic collections superior to non-generic alternatives?**
+  - How does `Dictionary<TKey, TValue>` prevent `InvalidCastException` compared to `Hashtable`?
+  - Why does adding an int to `List<int>` avoid heap allocations, while `ArrayList` causes boxing?
+  - How do generic collections optimize memory usage for large datasets of value types?
+- **How do generics unify type-safe patterns across interfaces, delegates, and methods?**
+  - How does `IEnumerable<T>` enable compile-time validation of collection processing?
+  - Why is `Func<TResult>` more efficient than a custom delegate for return-type polymorphism?
+  - How can a generic method like `Swap<T>(ref T a, ref T b)` operate on both int and string without overloads?
 
 ## ASP.NET Core
 
