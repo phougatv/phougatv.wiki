@@ -1,7 +1,11 @@
-Interview Q&A
+## Multi-threading
+- During a high-volume SWIFT payment batch, two concurrent threads read an account balance as $10,000. One initiates a $9,000 corporate payment while the other processes a $8,000 transfer. Both succeed, leaving a negative balance. How would you:
+  - Reproduce this using a unit test with `Parallel.For`
+  - Fix it using both `Interlocked.CompareExchange` and pessimistic locking
+  - Prevent it through database-level concurrency control?
+- 
 
----
-
+<!--
 #### 1. What is the purpose of the `Program.cs` file in an ASP.NET Core application, and how does it set up the application host?
 #### 2. How does the ASP.NET Core request pipeline work, and what role do middleware components play?
 #### 3. What is the difference between IHost and IWebHost in ASP.NET Core?
@@ -9,7 +13,7 @@ Interview Q&A
 #### 5. What is the Startup.cs file (or its equivalent in newer versions), and what are its key responsibilities?
 #### 6. How does dependency injection work in ASP.NET Core, and why is it built into the framework?
 #### 7. What is the purpose of the appsettings.json file, and how can you access its values in code?
-
+-->
 
 <!--
 - How would you add a custom middleware to log incoming requests and their response times? What considerations ensure it doesn’t impact performance?
