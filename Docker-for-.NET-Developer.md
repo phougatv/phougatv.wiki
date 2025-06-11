@@ -164,3 +164,7 @@ If the application is targeting `.NET 8.0`, and Dockerfile expects `.NET 9.0` as
 - [WSL 2 where is Docker volume location?](https://github.com/microsoft/WSL/discussions/4176)
 - [Where Docker image is stored with Docker Desktop for Windows?](https://stackoverflow.com/questions/62380124/where-docker-image-is-stored-with-docker-desktop-for-windows)
 - [How to set up Docker within Windows System for Linux (WSL 2) on Windows 10](https://www.hanselman.com/blog/how-to-set-up-docker-within-windows-system-for-linux-wsl2-on-windows-10)
+- 📺 [Chiselled Ubuntu Containers](https://www.youtube.com/watch?v=o8NILnbjhQ4)
+- 📺 [.NET Containers advancements in .NET 8 | .NET Conf 2023](https://www.youtube.com/watch?v=scIAwLrruMY)
+- 📺 [.NET in Ubuntu and Chiseled Containers — Canonical & Microsoft](https://www.youtube.com/watch?v=pnsYc8GskCw)
+- [Container workshop](https://github.com/richlander/container-workshop)
