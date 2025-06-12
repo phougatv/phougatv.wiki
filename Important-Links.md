@@ -69,7 +69,5 @@ This page contains important links to various blogs, articles and videos. These 
   - [Tracing and tuning queries using indexes](https://www.sqlshack.com/tracing-and-tuning-queries-using-sql-server-indexes/)
   - [Gathering indexes statistics and usage information](https://www.sqlshack.com/gathering-sql-server-indexes-statistics-and-usage-information/)
   - [Maintaining indexes](https://www.sqlshack.com/maintaining-sql-server-indexes/)
-
-
 - [Top 10 questions and answers about SQL Server Indexes](https://www.sqlshack.com/top-10-questions-answers-sql-server-indexes/)
 - [Top 25 SQL interview questions and answers about indexes](https://www.sqlshack.com/top-25-sql-interview-questions-and-answers-about-indexes/)
