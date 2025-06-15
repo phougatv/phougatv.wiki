@@ -9,6 +9,28 @@ This page contains important links to various blogs, articles and videos. These 
 - Azure
 - AWS
 
+## Angular
+- [Angular Interview Questions & Answers](https://github.com/sudheerj/angular-interview-questions?tab=readme-ov-file)
+
+## Security
+- [OAuth 2.0](https://oauth.net/2/)
+- [An Introduction to OAuth 2](https://www.digitalocean.com/community/tutorials/an-introduction-to-oauth-2)
+
+## Microservices
+- [Exactly-Once Semantics Are Possible: Here’s How Kafka Does It](https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/)
+- [Transactional Outbox pattern with Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-outbox-cosmos)
+- [Duplicate detection](https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection)
+- [Caching guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching)
+- [Idempotency Patterns](https://blog.jonathanoliver.com/idempotency-patterns/)
+
+## DDD
+- [Strategic Domain Driven Design with Context Mapping](https://www.infoq.com/articles/ddd-contextmapping/)
+- [Identify domain-model boundaries for each microservice](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/architect-microservice-container-applications/identify-microservice-domain-model-boundaries)
+- [Using tactical DDD to design microservices](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-ddd)
+- [Real-world Examples of Multithreading in .NET Applications](https://www.nilebits.com/blog/2023/10/real-world-examples-of-multithreading-in-net-applications/)
+- [A better domain events pattern](https://lostechies.com/jimmybogard/2014/05/13/a-better-domain-events-pattern/)
+
+
 ## C#
 - [Avoid C# 9 Record Gotchas](https://khalidabuhakmeh.com/avoid-csharp-9-record-gotchas)
 
@@ -16,6 +38,13 @@ This page contains important links to various blogs, articles and videos. These 
 - [Sasha Goldshtein — Making .NET applications faster](https://www.youtube.com/watch?v=jz3SvJhdtEw)
 - 📺[Sasha Goldshtein — Profiling and Debugging .NET Core Apps on Linux](https://www.youtube.com/watch?v=OSNL_d11Igc)
 - 📺[Sasha Goldshtein — Automating Problem Analysis and Triage](https://www.youtube.com/watch?v=ROC7dojVM7M)
+
+### Asynchronous, Multithreading, and Parallel Programming
+- [Advanced Techniques To Avoid And Detect Deadlocks In .NET Apps](https://learn.microsoft.com/en-us/archive/msdn-magazine/2006/april/avoiding-and-detecting-deadlocks-in-net-apps-with-csharp-and-c)
+- [Solving 11 likely problems in your multithreaded code](https://learn.microsoft.com/en-us/archive/msdn-magazine/2008/october/concurrency-hazards-solving-problems-in-your-multithreaded-code)
+- [Async/Await - Best Practices in Asynchronous Programming](https://learn.microsoft.com/en-us/archive/msdn-magazine/2013/march/async-await-best-practices-in-asynchronous-programming)
+- [ConfigureAwait FAQ](https://devblogs.microsoft.com/dotnet/configureawait-faq/)
+- []()
 
 ### Benchmark .NET (library)
 - [Benchmark .NET — Good Practices](https://benchmarkdotnet.org/articles/guides/good-practices.html)
@@ -45,6 +74,11 @@ This page contains important links to various blogs, articles and videos. These 
 - [Azure Event Hub and Azure Event Grid](https://www.linkedin.com/pulse/azure-event-hub-grid-sandeep-rastogi/)
 
 ## SQL SERVER
+- [Query Optimization in SQL Server for beginners](https://www.sqlshack.com/query-optimization-in-sql-server-for-beginners/)
+- [Query Optimization Myths](https://www.sqlshack.com/query-optimization-myths/)
+- [SQL Query Optimization Techniques in SQL Server: Parameter Sniffing](https://www.sqlshack.com/query-optimization-techniques-in-sql-server-parameter-sniffing/)
+- [Query optimization techniques in SQL Server: tips and tricks](https://www.sqlshack.com/query-optimization-techniques-in-sql-server-tips-and-tricks/)
+- [Query optimization techniques in SQL Server: the basics](https://www.sqlshack.com/query-optimization-techniques-in-sql-server-the-basics/)
 - Execution Plan Series
   - [Overview](https://www.sqlshack.com/sql-server-execution-plans-overview/)
   - [Types](https://www.sqlshack.com/sql-server-execution-plans-types/)
