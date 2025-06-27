@@ -160,6 +160,8 @@ ENTRYPOINT ["dotnet", "Hello.Docker.dll"]
 #### Issue 1 — Version mismatch
 If the application is targeting `.NET 8.0`, and Dockerfile expects `.NET 9.0` as per `FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime`, the container will immediately exit, with `Exit Code 150`, as soon as it starts, because of _invalid or missing dependencies_ in the `published` folder. In this case the dependency is `.NET 8.0` which is missing.
 
+[Default ASP.NET Core port changed from 80 to 8080](https://learn.microsoft.com/en-us/dotnet/core/compatibility/containers/8.0/aspnet-port)
+
 ## 4. Learn more
 - [WSL 2 where is Docker volume location?](https://github.com/microsoft/WSL/discussions/4176)
 - [Where Docker image is stored with Docker Desktop for Windows?](https://stackoverflow.com/questions/62380124/where-docker-image-is-stored-with-docker-desktop-for-windows)
