@@ -40,7 +40,7 @@
 - Video Streaming Platforms
 
 ## Real-World Applications
-- [URL Shortener]()
+- [URL Shortener](https://github.com/phougatv/phougatv/wiki/URL-Shortener)
 - Social Media Platform
   - Facebook
   - Twitter
