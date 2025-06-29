@@ -40,6 +40,7 @@
 - Video Streaming Platforms
 
 ## Real-World Applications
+- [URL Shortener]()
 - Social Media Platform
   - Facebook
   - Twitter
