@@ -16,6 +16,10 @@ Welcome to my wiki! This is a collection of my work, including blog posts, perso
   - [Creational](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Creational)
   - [Behavioral](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Behavioral)
   - [Structural](https://github.com/phougatv/phougatv/wiki/Design-Patterns-%E2%80%90-Structural)
+- REST API
+  - REST vs RESTful vs Web APIs
+  - Best Practices to develop RESTful APIs using ASP.NET Core
+  - 
 - C# .NET
   - [Debug memory issues in production]()
 - ASP.NET Core
